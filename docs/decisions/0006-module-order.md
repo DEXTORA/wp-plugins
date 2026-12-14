@@ -1,6 +1,6 @@
 # 0006. Module order
 
-- Status: Accepted
+- Status: Accepted (slugs and names amended by [ADR 0010](0010-geo-markets-in-slugs-and-catalog.md))
 - Date: 2026-12-14
 - Decided by: owner
 

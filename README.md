@@ -7,19 +7,21 @@ Status: **specification only**. There is no plugin code yet.
 
 ## Plugins
 
-| Plugin (proposed) | Slug | What it does | Phase |
+| Plugin | Slug | What it does | Phase |
 |---|---|---|---|
 | DEXTORA | `dextora` | Core: DEXTORA admin menu, module catalog, settings framework, log, diagnostics, onboarding, opt-in telemetry, shared PHP library | 1 |
-| DEXTORA B2B for Ukraine | `dextora-b2b` | EDRPOU / RNOKPP fields with checksums, company name, +380 phone check, invoice PDF with the NBU payment QR code | 1 |
+| DEXTORA B2B for Ukraine | `dextora-ua-b2b` | EDRPOU / RNOKPP fields with checksums, company name, +380 phone check, invoice PDF with the NBU payment QR code | 1 |
 | DEXTORA Payments for WayForPay | `dextora-wayforpay` | WayForPay gateway: hosted page, callbacks, refunds, HPOS, block checkout | 2 |
-| DEXTORA Installments for Ukrainian Banks | `dextora-installments` | PrivatBank "Оплата частинами", monobank "Покупка частинами", A-Bank (when the API is available) | 3 |
-| DEXTORA Delivery for Ukraine | `dextora-delivery` | Nova Poshta, Rozetka Delivery, Meest: points, waybills, bulk, labels, prices, tracking, statuses | 4 |
+| DEXTORA Installments for Ukraine | `dextora-ua-installments` | PrivatBank "Оплата частинами", monobank "Покупка частинами", A-Bank (when the API is available) | 3 |
+| DEXTORA Delivery for Ukraine | `dextora-ua-delivery` | Nova Poshta, Rozetka Delivery, Meest: points, waybills, bulk, labels, prices, tracking, statuses | 4 |
 | DEXTORA Assistant | `dextora-assistant` | Connector to the DEXTORA Assistant SaaS: chat widget, secure connect, catalog sync for CRM | 5 |
-| DEXTORA IBAN Payments with Auto-Confirm | `dextora-iban-payments` | Bank transfer by invoice and NBU QR; automatic order confirmation from the monobank or PrivatBank statement | 6 |
-| DEXTORA CRM Bridge | `dextora-crm-bridge` | Orders and leads to KeyCRM, SalesDrive, LP-CRM; website forms to Binotel and Ringostat | 7 |
-| DEXTORA PRRO for Checkbox and Vchasno.Kasa | `dextora-prro` | Fiscal receipts; UKTZED and tax codes free | 8 |
+| DEXTORA IBAN Payments for Ukraine | `dextora-ua-iban-payments` | Bank transfer by invoice and NBU QR; automatic order confirmation from the monobank or PrivatBank statement | 6 |
+| DEXTORA CRM Bridge for Ukraine | `dextora-ua-crm-bridge` | Orders and leads to KeyCRM, SalesDrive, LP-CRM; website forms to Binotel and Ringostat | 7 |
+| DEXTORA PRRO for Ukraine | `dextora-ua-prro` | Fiscal receipts through Checkbox and Vchasno.Kasa; UKTZED and tax codes free | 8 |
 | DEXTORA Sync for Dilovod | `dextora-dilovod` | Products, stock, prices and orders with Dilovod | 9 |
-| DEXTORA NBU Pricing | `dextora-nbu-pricing` | Prices in USD/EUR, sale in UAH at the NBU rate + margin | 10 |
+| DEXTORA NBU Pricing for Ukraine | `dextora-ua-nbu-pricing` | Prices in USD/EUR, sale in UAH at the NBU rate + margin | 10 |
+
+Slugs and names follow [ADR 0010](docs/decisions/0010-geo-markets-in-slugs-and-catalog.md): `dextora-<cc>-<function>` and "DEXTORA <Function> for <Country>" for country-specific modules; provider-named and market-agnostic plugins have no market code. The core catalog shows the modules of the store country first.
 
 All plugins are free in full: no Pro version, no locked features. Updates come only from wordpress.org.
 
@@ -45,13 +47,13 @@ All plugins are free in full: no Pro version, no locked features. Updates come o
 
 ### Module specs
 
-[B2B](docs/modules/b2b.md) · [WayForPay](docs/modules/wayforpay.md) · [Installments](docs/modules/installments.md) · [Delivery](docs/modules/delivery.md) · [Assistant](docs/modules/assistant.md) · [IBAN payments](docs/modules/iban-payments.md) · [CRM bridge](docs/modules/crm-bridge.md) · [PRRO](docs/modules/prro.md) · [Dilovod](docs/modules/dilovod.md) · [NBU pricing](docs/modules/nbu-pricing.md)
+[B2B](docs/modules/ua-b2b.md) · [WayForPay](docs/modules/wayforpay.md) · [Installments](docs/modules/ua-installments.md) · [Delivery](docs/modules/ua-delivery.md) · [Assistant](docs/modules/assistant.md) · [IBAN payments](docs/modules/ua-iban-payments.md) · [CRM bridge](docs/modules/ua-crm-bridge.md) · [PRRO](docs/modules/ua-prro.md) · [Dilovod](docs/modules/dilovod.md) · [NBU pricing](docs/modules/ua-nbu-pricing.md)
 
 All modules, wave-3 candidates and skipped niches: [docs/MODULES-REGISTRY.md](docs/MODULES-REGISTRY.md).
 
 ### Decisions, plan, questions
 
-- [docs/decisions/](docs/decisions/) — ADR 0001–0009 (owner decisions of 2026-12-14)
+- [docs/decisions/](docs/decisions/) — ADR 0001–0010 (owner decisions of 2026-12-14; geo slugs: ADR 0010)
 - [docs/MODULES-REGISTRY.md](docs/MODULES-REGISTRY.md) — planned modules, candidates, skipped niches
 - [docs/ROADMAP.md](docs/ROADMAP.md) — phases 0–10 and exit criteria (all security gates required)
 - [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) — resolved by ADR 0009; owner actions left

@@ -30,7 +30,7 @@ Exit criteria:
 Deliverables:
 
 - `dextora` 1.0: admin shell, catalog, settings framework, secrets store, log and viewer, diagnostics and Site Health, onboarding wizard (with telemetry consent step), opt-in telemetry, PHP library, core API 1.0.
-- `dextora-b2b` 1.0 ([modules/b2b.md](modules/b2b.md)).
+- `dextora-ua-b2b` 1.0 ([modules/ua-b2b.md](modules/ua-b2b.md)).
 - readme.txt, assets, `.pot` files; user docs drafted (not published).
 
 Exit criteria:
@@ -54,7 +54,7 @@ Exit criteria:
 
 ## Phase 3 — Installments
 
-Deliverables: `dextora-installments` 1.0 with the providers that have confirmed API access ([modules/installments.md](modules/installments.md)).
+Deliverables: `dextora-ua-installments` 1.0 with the providers that have confirmed API access ([modules/ua-installments.md](modules/ua-installments.md)).
 
 Exit criteria:
 
@@ -65,7 +65,7 @@ Exit criteria:
 
 ## Phase 4 — Delivery
 
-Deliverables: `dextora-delivery` 1.0 with Nova Poshta, Rozetka Delivery and Meest where access is confirmed ([modules/delivery.md](modules/delivery.md)).
+Deliverables: `dextora-ua-delivery` 1.0 with Nova Poshta, Rozetka Delivery and Meest where access is confirmed ([modules/ua-delivery.md](modules/ua-delivery.md)).
 
 Exit criteria:
 
@@ -88,11 +88,11 @@ Exit criteria:
 
 | Phase | Module | Spec | G4 applies |
 |---|---|---|---|
-| 6 | `dextora-iban-payments` | [modules/iban-payments.md](modules/iban-payments.md) | yes (order payment state, bank tokens) |
-| 7 | `dextora-crm-bridge` | [modules/crm-bridge.md](modules/crm-bridge.md) | yes (personal data to third parties, API keys) |
-| 8 | `dextora-prro` | [modules/prro.md](modules/prro.md) | yes (fiscal receipts, cashier credentials) |
+| 6 | `dextora-ua-iban-payments` | [modules/ua-iban-payments.md](modules/ua-iban-payments.md) | yes (order payment state, bank tokens) |
+| 7 | `dextora-ua-crm-bridge` | [modules/ua-crm-bridge.md](modules/ua-crm-bridge.md) | yes (personal data to third parties, API keys) |
+| 8 | `dextora-ua-prro` | [modules/ua-prro.md](modules/ua-prro.md) | yes (fiscal receipts, cashier credentials) |
 | 9 | `dextora-dilovod` | [modules/dilovod.md](modules/dilovod.md) | yes (writes stock and prices) |
-| 10 | `dextora-nbu-pricing` | [modules/nbu-pricing.md](modules/nbu-pricing.md) | no (public rate data, no secrets) |
+| 10 | `dextora-ua-nbu-pricing` | [modules/ua-nbu-pricing.md](modules/ua-nbu-pricing.md) | no (public rate data, no secrets) |
 
 Deliverables per phase: the module 1.0 as in its spec; core API minor additions if needed.
 
@@ -103,7 +103,7 @@ Exit criteria for each of the phases 6–10:
 3. The test plan of the spec passes, classic and block checkout where the module touches checkout.
 4. Plugin approved on wordpress.org.
 
-The B2B v1.x feature "EDRPOU autofill" ([modules/b2b.md §16](modules/b2b.md#16-v1x-edrpou-autofill-bring-your-own-key)) can ship in any phase after phase 1. It passes G1–G3 and G5 like any release.
+The B2B v1.x feature "EDRPOU autofill" ([modules/ua-b2b.md §16](modules/ua-b2b.md#16-v1x-edrpou-autofill-bring-your-own-key)) can ship in any phase after phase 1. It passes G1–G3 and G5 like any release.
 
 ## After each release
 

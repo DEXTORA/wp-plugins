@@ -1,14 +1,15 @@
-# Module: DEXTORA PRRO for Checkbox and Vchasno.Kasa (`dextora-prro`)
+# Module: DEXTORA PRRO for Ukraine (`dextora-ua-prro`)
 
 | Item | Value |
 |---|---|
-| Module id | `prro` |
-| Proposed slug / name | `dextora-prro` / DEXTORA PRRO for Checkbox and Vchasno.Kasa (owner confirms) |
+| Module id | `ua-prro` |
+| Slug / name (ADR 0010) | `dextora-ua-prro` / DEXTORA PRRO for Ukraine |
 | Requires Plugins | `dextora`, `woocommerce` |
+| Markets | `ua` |
 | Core API | `1.x` minimum |
 | Roadmap phase | 8 (ADR 0008) |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ ; ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ |
-| Threat model (G0) | `docs/modules/prro-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/modules/ua-prro-threat-model.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).
@@ -135,7 +136,7 @@ Checkbox `callback_url` exists on the sell request [S130]; v1 uses polling only 
 | Order meta | `_dextora_prro_receipt_id`, `_dextora_prro_fiscal_code`, `_dextora_prro_fiscal_date`, `_dextora_prro_url`, `_dextora_prro_status` | sell receipt | no |
 | Order meta | `_dextora_prro_return_*` | return receipts (list) | no |
 | Product meta | `_dextora_prro_uktzed`, `_dextora_prro_tax`, `_dextora_prro_excise` | fiscal data | no |
-| Secrets | `dextora_prro_secrets` | license key, cashier password or PIN, token, Vchasno proxy token | n/a |
+| Secrets | `dextora_ua_prro_secrets` | license key, cashier password or PIN, token, Vchasno proxy token | n/a |
 | Transient | cashier access token | until expiry | n/a |
 
 ## 10. External services disclosure (readme.txt)

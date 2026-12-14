@@ -35,18 +35,26 @@ Exception: WooCommerce gateway and shipping method settings (enable, title, desc
 | Screen | Main components |
 |---|---|
 | Dashboard | Module status cards, "needs attention" list, diagnostics summary, "Need custom work? DEXTORA" link (BUSINESS-FIT.md) |
-| Modules (catalog) | Filter tabs (all, installed, active), module card (icon, name, text, status badge, main action, docs link), action progress, error state |
+| Modules (catalog) | Filter tabs (all, installed, active), category filters, **market filter** (§3.1), module card (icon, name, text, market badge, status badge, main action, docs link), action progress, error state |
 | Module screen | Tabs per settings section, typed fields (MODULE-API.md §6), secret field, copyable read-only field (callback URLs), save bar with dirty state, inline errors, "Need setup or custom work?" block, module panels (MODULE-API.md §9) |
 | Logs | Table (time, level, module, code, message, order link), filters (module, level, date, order id, request id), detail drawer with JSON context, export CSV (redacted), clear by module |
 | Diagnostics | Check list (pass/warn/fail, text, fix link), "Run remote checks", "Copy support report" |
 | Settings (core) | Log retention, debug, data on uninstall, encryption key status, telemetry checkbox (TELEMETRY.md) |
-| Onboarding wizard | Steps: welcome → shop profile (country, currency, checkout type found) → choose modules (install/activate) → set up each module (embedded module form) → "Help improve DEXTORA" (telemetry consent, TELEMETRY.md) → finish checklist. Skippable. Shown once after first activation, then from the Dashboard. |
+| Onboarding wizard | Steps: welcome → shop profile (country from `woocommerce_default_country`, currency, checkout type found; the admin can change the country) → choose modules: the wizard proposes the module set for the store country (§3.1), with checkboxes; install/activate → set up each module (embedded module form) → "Help improve DEXTORA" (telemetry consent, TELEMETRY.md) → finish checklist. Skippable. Shown once after first activation, then from the Dashboard. |
+
+### 3.1 Market filter
+
+- The core reads the store country (ARCHITECTURE.md §7). The catalog shows the modules of that market first, then market-agnostic modules (`*`).
+- A filter control "Market" has the values: the store market (default, e.g. "Ukraine"), "All markets", and each market code that has modules (with a count). EU members also see `eu` modules.
+- Each module card shows a market badge ("UA", "EU", "All").
+- The wizard step "Choose modules" proposes the modules of the store market that fit the shop profile (for example B2B, delivery, PRRO for `ua`). Nothing is pre-installed without a click.
+- Figma: screen 01 (catalog) has category filters only. **Add the market filter and the market badge in the Figma page "WP Plugins · Admin"** before build (design task).
 
 Order screen boxes (WooCommerce order edit, HPOS and legacy): one box per module, same component set (key-value list, status badge, action buttons, last events).
 
 ## 4. Component list (for Figma)
 
-Button (primary, secondary, tertiary, destructive; sizes; loading), icon button, status badge (success, warning, error, info, neutral), card, module card, tabs, text field, textarea, number field, money field, select, combobox with search, multiselect, toggle, checkbox, radio group, secret field (set/not set, replace, remove, locked by wp-config), copyable field, notice (info, success, warning, error; dismissible), table with filters and pagination, drawer, modal confirm (with typed confirmation for destructive actions), stepper (wizard), progress bar, skeleton, empty state, key-value list, timeline (status history), tooltip (never the only source of information).
+Button (primary, secondary, tertiary, destructive; sizes; loading), icon button, status badge (success, warning, error, info, neutral), card, module card (with market badge), market filter (segmented control or select with counts), tabs, text field, textarea, number field, money field, select, combobox with search, multiselect, toggle, checkbox, radio group, secret field (set/not set, replace, remove, locked by wp-config), copyable field, notice (info, success, warning, error; dismissible), table with filters and pagination, drawer, modal confirm (with typed confirmation for destructive actions), stepper (wizard), progress bar, skeleton, empty state, key-value list, timeline (status history), tooltip (never the only source of information).
 
 ## 5. Accessibility (WCAG 2.2 AA)
 

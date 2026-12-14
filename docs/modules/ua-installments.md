@@ -1,14 +1,15 @@
-# Module: DEXTORA Installments for Ukrainian Banks (`dextora-installments`)
+# Module: DEXTORA Installments for Ukraine (`dextora-ua-installments`)
 
 | Item | Value |
 |---|---|
-| Module id | `installments` |
-| Proposed slug / name | `dextora-installments` / DEXTORA Installments for Ukrainian Banks (owner confirms) |
+| Module id | `ua-installments` |
+| Slug / name (ADR 0010) | `dextora-ua-installments` / DEXTORA Installments for Ukraine |
 | Requires Plugins | `dextora`, `woocommerce` |
+| Markets | `ua` |
 | Core API | `1.0` minimum (+ minor additions if needed) |
 | Roadmap phase | 3 |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/modules/installments-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/modules/ua-installments-threat-model.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).
@@ -214,7 +215,7 @@ Common handler rules (same as WayForPay §8): raw body, size limit, JSON only, `
 | Order meta | `_dextora_inst_state`, `_dextora_inst_sub_state` | last state |
 | Order meta | `_dextora_inst_history` | last 20 events |
 | Order meta | `_dextora_inst_return_ids` | monobank `store_return_id` list |
-| Secrets | `dextora_installments_secrets` | per provider |
+| Secrets | `dextora_ua_installments_secrets` | per provider |
 
 ## 10. External services disclosure (readme.txt)
 

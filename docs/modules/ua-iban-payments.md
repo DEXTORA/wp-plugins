@@ -1,14 +1,15 @@
-# Module: DEXTORA IBAN Payments with Auto-Confirm (`dextora-iban-payments`)
+# Module: DEXTORA IBAN Payments for Ukraine (`dextora-ua-iban-payments`)
 
 | Item | Value |
 |---|---|
-| Module id | `iban-payments` |
-| Proposed slug / name | `dextora-iban-payments` / DEXTORA IBAN Payments with Auto-Confirm (owner confirms) |
-| Requires Plugins | `dextora`, `woocommerce`, `dextora-b2b` (invoice and NBU QR; see open question 1) |
+| Module id | `ua-iban-payments` |
+| Slug / name (ADR 0010) | `dextora-ua-iban-payments` / DEXTORA IBAN Payments for Ukraine |
+| Requires Plugins | `dextora`, `woocommerce` (the NBU QR builder is in the core library, ADR 0009) |
+| Markets | `ua` |
 | Core API | `1.x` minimum |
 | Roadmap phase | 6 (ADR 0008) |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ |
-| Threat model (G0) | `docs/modules/iban-payments-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/modules/ua-iban-payments-threat-model.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).
@@ -21,7 +22,7 @@ Many Ukrainian shops take payment by bank transfer to their IBAN. Today the mana
 
 | Feature | Description |
 |---|---|
-| Payment method "Bank transfer (IBAN)" | For all buyers (not only business). Shows IBAN, recipient, amount, purpose and the NBU QR code on the thank-you page and in e-mails; the PDF invoice when B2B is active (reuse of B2B §7.4–§7.6). |
+| Payment method "Bank transfer (IBAN)" | For all buyers (not only business). Shows IBAN, recipient, amount, purpose and the NBU QR code on the thank-you page and in e-mails; the PDF invoice only when `dextora-ua-b2b` is also active (optional; B2B §7.5–§7.6). The QR payload follows B2B §7.4 and comes from the core library. |
 | Payment reference | Each order gets a short unique reference in the payment purpose (e.g. `DX-12345-7Q`). It is part of the QR payload and the invoice text. |
 | monobank statement | Shop's own personal API token (personal or ФОП account) [S120]. Webhook for new transactions + polling fallback. |
 | PrivatBank statement | Shop's own Autoclient token from Privat24 for Business [S121]. Polling. |
@@ -146,7 +147,7 @@ PrivatBank: no webhook (polling only).
 | Order meta | `_dextora_iban_txn` | bank, transaction id, time, amount | no |
 | Order meta | `_dextora_iban_payer` | payer name and masked IBAN | yes |
 | Table | `{prefix}dextora_iban_txns` | seen incoming transactions (id, bank, time, amount, currency, purpose, payer name, payer code, status, order id) for 90 days (setting) | yes |
-| Secrets | `dextora_iban-payments_secrets` | monobank token, PrivatBank token, webhook secret | n/a |
+| Secrets | `dextora_ua_iban_payments_secrets` | monobank token, PrivatBank token, webhook secret | n/a |
 
 Only incoming credit transactions are stored. Debits and balances are never stored. Retention job deletes rows older than the setting.
 
@@ -184,7 +185,7 @@ Only incoming credit transactions are stored. Debits and balances are never stor
 
 ## 14. Open questions for the owner
 
-1. Dependency on `dextora-b2b` for the invoice and QR, or move the NBU QR builder into the core library so that this module works alone?
+1. Resolved (ADR 0009): the NBU QR builder moves into the core library; this module does not require `dextora-ua-b2b`.
 2. Test accounts and tokens for monobank and PrivatBank (OPEN-QUESTIONS.md D10).
 3. Default: allow auto-confirm by amount + payer EDRPOU without a reference (B2B orders), or always review?
 4. Raiffeisen as the next bank?

@@ -1,14 +1,15 @@
-# Module: DEXTORA NBU Pricing (`dextora-nbu-pricing`)
+# Module: DEXTORA NBU Pricing for Ukraine (`dextora-ua-nbu-pricing`)
 
 | Item | Value |
 |---|---|
-| Module id | `nbu-pricing` |
-| Proposed slug / name | `dextora-nbu-pricing` / DEXTORA NBU Pricing (owner confirms) |
+| Module id | `ua-nbu-pricing` |
+| Slug / name (ADR 0010) | `dextora-ua-nbu-pricing` / DEXTORA NBU Pricing for Ukraine |
 | Requires Plugins | `dextora`, `woocommerce` |
+| Markets | `ua` |
 | Core API | `1.x` minimum |
 | Roadmap phase | 10 (ADR 0008) |
 | Supports DEXTORA service | Online stores: https://dextora.agency/en/services/online-stores/ |
-| Threat model (G0) | `docs/modules/nbu-pricing-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/modules/ua-nbu-pricing-threat-model.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).

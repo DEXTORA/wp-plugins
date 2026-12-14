@@ -12,7 +12,7 @@
 
 | # | Decision |
 |---|---|
-| A1 | Names and slugs as proposed: DEXTORA (`dextora`, fallback `dextora-core`), DEXTORA B2B for Ukraine (`dextora-b2b`), DEXTORA Payments for WayForPay (`dextora-wayforpay`), DEXTORA Installments for Ukrainian Banks (`dextora-installments`), DEXTORA Delivery for Ukraine (`dextora-delivery`), DEXTORA Assistant (`dextora-assistant`); wave-2 slugs as in [../MODULES-REGISTRY.md](../MODULES-REGISTRY.md). |
+| A1 | Names and slugs as proposed: DEXTORA (`dextora`, fallback `dextora-core`), DEXTORA B2B for Ukraine (`dextora-b2b`), DEXTORA Payments for WayForPay (`dextora-wayforpay`), DEXTORA Installments for Ukrainian Banks (`dextora-installments`), DEXTORA Delivery for Ukraine (`dextora-delivery`), DEXTORA Assistant (`dextora-assistant`); wave-2 slugs as in [../MODULES-REGISTRY.md](../MODULES-REGISTRY.md). **Superseded by [ADR 0010](0010-geo-markets-in-slugs-and-catalog.md) for slugs and display names** (country-specific modules get the `dextora-<cc>-` prefix). |
 | A2 | wordpress.org account `dextora` exists (created by the owner, 2FA on). |
 | A3 | Yes: ask the review team about the core + module model before the first submission. DEXTORA drafts the message; the owner sends it from the account e-mail. |
 | A4 | Support: wordpress.org forums + the contact form on dextora.agency. |
@@ -34,7 +34,7 @@
 | C6 | Docs on dextora.agency under `/en/plugins/<slug>/` and `/uk/plugins/<slug>/`, after the site freeze. |
 | D1–D15 | Provider test accounts: the owner arranges them per phase; a module without confirmed API access ships without that provider. |
 | E | Module §14 questions: take the recommended option in each spec; record changes in the spec. |
-| iban-payments | Move the NBU QR builder into the core library, so `dextora-iban-payments` does not depend on `dextora-b2b`. The invoice PDF stays in B2B. |
+| iban-payments | Move the NBU QR builder into the core library, so `dextora-iban-payments` does not depend on `dextora-b2b`. The invoice PDF stays in B2B. (Slugs after ADR 0010: `dextora-ua-iban-payments`, `dextora-ua-b2b`.) |
 
 ## Consequences
 

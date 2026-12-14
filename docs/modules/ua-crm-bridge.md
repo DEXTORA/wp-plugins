@@ -1,14 +1,15 @@
-# Module: DEXTORA CRM Bridge (`dextora-crm-bridge`)
+# Module: DEXTORA CRM Bridge for Ukraine (`dextora-ua-crm-bridge`)
 
 | Item | Value |
 |---|---|
-| Module id | `crm-bridge` |
-| Proposed slug / name | `dextora-crm-bridge` / DEXTORA CRM Bridge (owner confirms) |
+| Module id | `ua-crm-bridge` |
+| Slug / name (ADR 0010) | `dextora-ua-crm-bridge` / DEXTORA CRM Bridge for Ukraine |
 | Requires Plugins | `dextora` (WooCommerce optional: order sync needs it; form leads do not) |
+| Markets | `ua` |
 | Core API | `1.x` minimum |
 | Roadmap phase | 7 (ADR 0008) |
 | Supports DEXTORA service | CRM integration: https://dextora.agency/en/services/integrations/crm-integration/ ; Lead routing: https://dextora.agency/en/services/performance-marketing/lead-routing/ |
-| Threat model (G0) | `docs/modules/crm-bridge-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/modules/ua-crm-bridge-threat-model.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).
@@ -142,7 +143,7 @@ Webhooks never change an order directly. They enqueue a verified read.
 | Order meta | `_dextora_crm_<target>_id`, `_dextora_crm_<target>_status` | CRM ids and status | no |
 | Order meta | `_dextora_crm_utm`, `_dextora_crm_ga_cid` | attribution | pseudonymous |
 | Table | `{prefix}dextora_crm_queue` | jobs (form leads and orders) until sent, then payload removed; result kept 30 days | yes until sent |
-| Secrets | `dextora_crm-bridge_secrets` | API keys, webhook secrets | n/a |
+| Secrets | `dextora_ua_crm_bridge_secrets` | API keys, webhook secrets | n/a |
 
 ## 10. External services disclosure (readme.txt)
 
