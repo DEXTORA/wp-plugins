@@ -169,7 +169,20 @@ The PHP library is part of the core plugin. Modules call it through `dextora()`.
 
 ## 7. Module catalog
 
-The catalog is a static JSON file inside the core release. The core does not fetch the list from a DEXTORA server. Each entry carries the `markets` list of the module (MODULE-API.md §4).
+The catalog has two sources ([ADR 0012](../decisions/0012-catalog-wordpress-org-query.md)):
+
+1. A static JSON file inside the core release (`catalog/modules.json`). It holds the curated data of each module: name, description, `markets` (MODULE-API.md §4), category, platform (`woocommerce` or `wp`), service link.
+2. The wordpress.org Plugins API, query `query_plugins` for the author `dextora` [S2]. The core sends this request only when the admin opens the catalog screen, and caches the answer for 12 hours (transient `dextora_catalog_wporg`). The request carries no site data.
+
+The core does not fetch the list from a DEXTORA server.
+
+Merge:
+
+- A static entry with a wordpress.org listing shows the wordpress.org version.
+- A static entry without a wordpress.org listing shows as "Planned", without an action.
+- A wordpress.org plugin with a `dextora-*` slug that the static file does not list shows automatically. The tag `dextora-market-<cc>` (or `dextora-market-all`) in its readme gives its market. Without such a tag, it shows under "All markets" only.
+- Only slugs `dextora-*` are accepted. The core treats all API data as untrusted: plain-text name, `<strong>`/`<em>` only in the description, https links, version format check.
+- When the query fails, the catalog shows the static list (no "Planned" marks) and the core writes `core.catalog.remote_failed` to the log.
 
 Market order:
 
@@ -181,14 +194,28 @@ Market order:
 
 | Status | Main action | Capability |
 |---|---|---|
+| Planned (not on wordpress.org yet) | None | — |
 | Not installed | Install (from wordpress.org) | `install_plugins` |
 | Installed, inactive | Activate | `activate_plugins` |
 | Active, needs newer core | Update DEXTORA | `update_plugins` |
 | Active, needs setup | Set up | module `capability` |
 | Active, ready | Settings | module `capability` |
 | Active, not connected | Show the error from the log | module `capability` |
+| Active, disabled by the admin | Settings | module `capability` |
+| Active, error (`boot()` failed, `requires` missing, other API major) | Show the error from the log | module `capability` |
 
-Install uses the WordPress installer (`plugins_api()` + `Plugin_Upgrader`). It downloads only from wordpress.org. The catalog reads version data from the wordpress.org API only when the admin opens the catalog, and caches it for 12 hours. On multisite, install and activation follow the network rules of WordPress.
+Install uses the WordPress installer (`plugins_api()` + `Plugin_Upgrader`). It downloads only from wordpress.org (host allowlist `downloads.wordpress.org`, https, no port). An action accepts only a slug of the catalog (static or wordpress.org entry); "update" also accepts the core slug `dextora`. One lock per slug (non-autoloaded option, 10 minutes) blocks a parallel action. On multisite, install, activation and update are for super admins only (SECURITY.md §9 rule 18).
+
+REST routes (namespace `dextora/v1`):
+
+| Route | Method | Permission |
+|---|---|---|
+| `/catalog` (params `market`: empty, `all`, `*` or a country code; `remote`: boolean) | GET | `manage_options` |
+| `/catalog/<slug>/install` | POST | REST nonce + `install_plugins` |
+| `/catalog/<slug>/activate` | POST | REST nonce + `activate_plugins` |
+| `/catalog/<slug>/update` | POST | REST nonce + `update_plugins` |
+
+`remote=true` is set only by the catalog screen. It allows the wordpress.org query; without it the core uses only the cached answer.
 
 ## 8. Versioning
 
