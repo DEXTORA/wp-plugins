@@ -30,7 +30,7 @@ DEXTORA service pages (checked in the production sitemap on 2026-12-14):
 | `dextora-wayforpay` | DEXTORA Payments for WayForPay | `ua` | Spec | 2 | Outdated (official plugin GitHub-only, no HPOS or blocks) [S110a] | Yes [S40] | Payments |
 | `dextora-ua-installments` | DEXTORA Installments for Ukraine | `ua` | Spec | 3 | Nothing established (all plugins about 0 installs) [S110a] | PrivatBank yes (Google Doc), monobank yes, A-Bank no [S51][S52][S55] | Payments |
 | `dextora-ua-delivery` | DEXTORA Delivery for Ukraine | `ua` | Spec | 4 | Nova Poshta: strong free exists (owner keeps it for a full free set); Rozetka Delivery waybills: nothing exists; Meest: outdated [S110a] | NP yes, Rozetka yes, Meest partly [S111]–[S113] | Online stores |
-| `dextora-assistant` | DEXTORA Assistant | `*` | Scope only | 5 | n/a (own SaaS) | Own contract | Online stores (Assistant page: owner confirms) |
+| `dextora-assistant` | DEXTORA Assistant | `*` | Scope only | 5 | n/a (own SaaS; plugin free, service paid, ADR 0014) | Own contract | Online stores (Assistant page: owner confirms) |
 | `dextora-ua-iban-payments` | DEXTORA IBAN Payments for Ukraine | `ua` | Spec | 6 | Only paid (auto-confirm) [S110b] | monobank personal API yes; PrivatBank Autoclient docs only as unofficial copy [S120][S121] | Payments |
 | `dextora-ua-crm-bridge` | DEXTORA CRM Bridge for Ukraine | `ua` | Spec | 7 | Nothing exists (SalesDrive, LP-CRM, Binotel, Ringostat); KeyCRM plugins 0–10 installs [S110a][S110b] | See spec | CRM; Lead routing |
 | `dextora-ua-prro` | DEXTORA PRRO for Ukraine | `ua` | Spec | 8 | Freemium (UKTZED codes paid in the leader) [S110a] | See spec | Payments; ERP/accounting |
