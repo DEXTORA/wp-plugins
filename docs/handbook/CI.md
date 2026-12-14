@@ -111,7 +111,19 @@ Update these by hand. Update the version and the hash together.
 | `composer check:suppressions`, `composer check:workflows` | Suppressions and workflow lint |
 | `composer gate-proof` | Gate proof |
 
-`@wordpress/scripts` and `@wordpress/env` need Node.js ≥ 22.22.2. `.wp-env.json` starts WordPress (latest), WooCommerce (latest stable) and the core plugin on PHP 8.3. Use `WP_ENV_PHP_VERSION=7.4` for the PHP 7.4 run. Integration and e2e jobs come in phase 1.
+`@wordpress/scripts` and `@wordpress/env` need Node.js ≥ 22.22.2. `.wp-env.json` starts WordPress (latest), WooCommerce (latest stable) and the core plugin on PHP 8.3. Use `WP_ENV_PHP_VERSION=7.4` for the PHP 7.4 run. The CI jobs for integration and e2e tests are not added yet.
+
+### Integration tests
+
+The integration tests (`plugins/*/tests/integration`, config `phpunit-integration.xml.dist`) need the WordPress test library. They run in the wp-env `tests-cli` container. The `tests` environment maps the repository to `wp-content/dextora-repo`. Docker must run.
+
+```sh
+composer install
+npx wp-env start
+npx wp-env run tests-cli --env-cwd=wp-content/dextora-repo vendor/bin/phpunit -c phpunit-integration.xml.dist
+```
+
+PHPStan excludes these tests, because no stubs exist for the WordPress test library.
 
 ## 7. Repository settings that CI needs
 
