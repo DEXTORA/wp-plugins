@@ -9,7 +9,7 @@
 | Core API | `1.0` minimum |
 | Roadmap phase | 2 |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/modules/wayforpay-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/threat-models/wayforpay.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md). All API facts come from the WayForPay wiki [S40]–[S44].

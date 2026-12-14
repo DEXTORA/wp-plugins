@@ -9,7 +9,7 @@
 | Core API | `1.x` minimum |
 | Roadmap phase | 9 (ADR 0008) |
 | Supports DEXTORA service | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ |
-| Threat model (G0) | `docs/modules/dilovod-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/threat-models/dilovod.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).

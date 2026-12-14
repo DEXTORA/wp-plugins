@@ -23,7 +23,7 @@ This file applies to every DEXTORA plugin and to this handbook.
 | `plugins/<slug>/readme.txt` | wordpress.org users | Standard readme [S4]: header, short description (≤ 150 characters), description, installation, FAQ, screenshots, "External services", changelog (latest entries; older in `changelog.txt`); under 10 KB |
 | `plugins/<slug>/CHANGELOG.md` | developers, users | Keep a Changelog format, sections Added / Changed / Fixed / Security / Removed |
 | `docs/modules/<id>.md` | team | Module spec from [templates/module-spec.md](templates/module-spec.md) |
-| `docs/modules/<id>-threat-model.md` | team | From [templates/threat-model.md](templates/threat-model.md) (gate G0) |
+| `docs/threat-models/<id>.md` | team | From [templates/threat-model.md](templates/threat-model.md) (gate G0) |
 | User docs on dextora.agency | merchants | Overview, setup guide, FAQ and troubleshooting, changelog mirror (QUALITY.md §7) |
 
 ## 3. Architecture Decision Records (ADR)

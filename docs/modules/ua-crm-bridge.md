@@ -9,7 +9,7 @@
 | Core API | `1.x` minimum |
 | Roadmap phase | 7 (ADR 0008) |
 | Supports DEXTORA service | CRM integration: https://dextora.agency/en/services/integrations/crm-integration/ ; Lead routing: https://dextora.agency/en/services/performance-marketing/lead-routing/ |
-| Threat model (G0) | `docs/modules/ua-crm-bridge-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/threat-models/ua-crm-bridge.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).

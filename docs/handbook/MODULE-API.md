@@ -234,6 +234,36 @@ Field types (core API 1.0):
 
 Extra keys for every field: `help`, `default`, `required`, `show_if` (simple condition on another field), `validate` (callable for module checks, returns `true` or `WP_Error`).
 
+### 6.1 Section capability and audit
+
+Extra keys for every section:
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `capability` | string | the module `capability` (`manage_woocommerce` for shop modules) | Capability to change the fields of this section. Use it only to require more rights than the module capability (for example `manage_options` instead of `manage_woocommerce`). |
+| `audit` | bool | `false` | When `true`, each change of a field in the section writes a log line and sends an e-mail to the site admin address. |
+
+Rules:
+
+- Sensitive sections must set `capability` to `manage_options` and `audit` to `true`. Sensitive means: payout or supplier bank details (IBAN, account, recipient name and code), merchant account ids, callback or API base URLs.
+- REST: the save route compares the new values with the stored values per section. A change in a section without its capability fails the whole save with 403. No field is saved.
+- REST: the read route marks such a section `locked: true` for the current user.
+- UI: a locked section shows its fields read-only with the text "Only an administrator can change this section." The UI lock is not a control; the REST check is.
+- Audit log line: code `core.settings.audit`, module id, section id, user id, changed field ids, request id. For `iban` and `secret` fields the line has only the last 4 characters of the old and new value; for other fields no values.
+- Audit e-mail: to the `admin_email` option of the site; subject "DEXTORA: <module name> — <section title> changed"; body with the same data as the log line, the time (UTC) and a link to the module screen. No full values.
+
+Example:
+
+```php
+array(
+	'id'         => 'supplier',
+	'title'      => __( 'Supplier bank details', 'dextora-ua-b2b' ),
+	'capability' => 'manage_options',
+	'audit'      => true,
+	'fields'     => array( /* supplier_name, supplier_code, supplier_iban, supplier_bank */ ),
+),
+```
+
 Storage: one option `dextora_<id>_settings`, `autoload` off. Read with:
 
 ```php
@@ -241,7 +271,7 @@ $settings = dextora()->settings( 'wayforpay' );
 $merchant = $settings->get( 'merchant_account' );
 ```
 
-Saving: the core saves through its REST route `dextora/v1/modules/<id>/settings`. The route checks the module `capability` and the REST nonce. The core sanitises each field by type, then calls the field `validate`. The save fails as a whole when one field fails. The UI shows the error under that field.
+Saving: the core saves through its REST route `dextora/v1/modules/<id>/settings`. The route checks the module `capability`, the section `capability` of each changed section (§6.1) and the REST nonce. The core sanitises each field by type, then calls the field `validate`. The save fails as a whole when one field fails. The UI shows the error under that field.
 
 Filter for changes before save: `dextora_<id>_settings_before_save( array $new, array $old )`.
 
@@ -262,9 +292,9 @@ All services come from `dextora()` (a container that the core builds). Modules m
 
 | Service | Call | Main methods |
 |---|---|---|
-| Log | `dextora()->log( 'wayforpay' )` | `debug|info|warning|error( string $code, string $message, array $context = [] )` |
+| Log | `dextora()->log( 'wayforpay' )` | `debug\|info\|warning\|error( string $code, string $message, array $context = [] )` |
 | HTTP | `dextora()->http( 'wayforpay' )` | `post_json( $url, array $body, array $opts )`, `get( $url, array $opts )` → `Dextora\Http\Response` |
-| Orders | `dextora()->orders()` | `get( $id )`, `add_note( $order, $text, $customer = false )`, `meta_get|meta_set( $order, $key, $value )`, `lock( $order, $ttl )`, `unlock( $order )` |
+| Orders | `dextora()->orders()` | `get( $id )`, `add_note( $order, $text, $customer = false )`, `meta_get\|meta_set( $order, $key, $value )`, `lock( $order, $ttl )`, `unlock( $order )` |
 | Signatures | `dextora()->sign()` | `hmac( $algo, $data, $key )`, `equals( $known, $user )` (wraps `hash_equals`), `join( array $fields, string $sep )` |
 | Money | `dextora()->money()` | `to_minor( $order_total, $currency )`, `format_provider( int $minor, string $currency, int $decimals )` |
 | Blocks | `dextora()->blocks()` | `register_payment_method( $integration )`, `is_block_checkout( $page_id = null )` |

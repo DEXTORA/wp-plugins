@@ -9,7 +9,7 @@
 | Core API | `1.x` minimum |
 | Roadmap phase | 5 |
 | Supports DEXTORA service | DEXTORA Assistant (AI chat and CRM). Page URL: owner confirms (no Assistant page in the sitemap on 2026-12-14; fallback https://dextora.agency/en/services/online-stores/) ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/modules/assistant-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/threat-models/assistant.md` (to write before code) |
 | Status | Draft (scope only) |
 
 This file gives the scope and the rules. The detailed contract comes from the DEXTORA Assistant service team before phase 5 starts.

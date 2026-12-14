@@ -9,7 +9,7 @@
 | Core API | `1.x` minimum |
 | Roadmap phase | 6 (ADR 0008) |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ |
-| Threat model (G0) | `docs/modules/ua-iban-payments-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/threat-models/ua-iban-payments.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).

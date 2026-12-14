@@ -223,6 +223,7 @@ Capabilities:
 
 - Core settings, catalog and log: `manage_options`.
 - Module screens: the module `capability` (shop modules: `manage_woocommerce`).
+- Sensitive settings sections (payout or supplier bank details, merchant ids, API base URLs): `manage_options`, with an audit log line and an admin e-mail on each change (MODULE-API.md §6.1).
 - Every REST route has a `permission_callback`. Public callback routes check the provider signature (SECURITY.md).
 
 ## 10. Logging

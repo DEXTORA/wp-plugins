@@ -42,7 +42,7 @@ Links: [ARCHITECTURE.md](ARCHITECTURE.md), [QUALITY.md](QUALITY.md), [../ROADMAP
 
 | Check | Tool | Pass rule |
 |---|---|---|
-| Threat model per module | `docs/modules/<id>-threat-model.md` from [templates/threat-model.md](templates/threat-model.md) | All sections filled. STRIDE table for every numbered data flow. |
+| Threat model per module | `docs/threat-models/<id>.md` (`<id>` = module id: `core`, `ua-b2b`, `wayforpay`, …) from [templates/threat-model.md](templates/threat-model.md) | All sections filled. STRIDE table for every numbered data flow. |
 | Data-flow diagram | Mermaid in the threat model | Every flow numbered; every trust boundary drawn. |
 | Trust boundaries | Threat model §4 | At least: browser, WP admin, REST/AJAX, provider callbacks, outbound APIs. Each has listed controls. |
 | Abuse cases | Threat model §6 | Each abuse case has a planned test id. Payment modules include AC-1 … AC-5 of the template. |
@@ -158,12 +158,25 @@ These rules apply to all code. Semgrep and PHPCS enforce most of them (G1).
 7. **Timing-safe compare.** Signatures with `hash_equals( $known, $user )` (user value second) [S88].
 8. **SSRF guard.** Every outbound URL that is not a fixed provider constant goes through `wp_safe_remote_*()`. This applies `wp_http_validate_url()`, which blocks private and link-local ranges and limits ports [S102]. Do not add hosts with `http_request_host_is_external`. Limit response size.
 9. **File uploads (invoice logo, signature image, media).** Use the media library only. Check the type by content with `wp_check_filetype_and_ext()` and `wp_get_image_mime()` [S103]. Allow PNG and JPEG only. No SVG. Limit size and pixel dimensions.
-10. **PDF and QR output.** Templates print only escaped values. dompdf runs with remote access, PHP and JavaScript off, and a `chroot`. QR payloads are built from validated fields only.
+10. **PDF and QR output.** Templates print only escaped values. dompdf runs with remote access, PHP and JavaScript off. Its `chroot` is a dedicated temporary folder that holds only the template and validated, re-encoded copies of the images; delete the folder after the render. No user HTML goes into a template. QR payloads are built from validated fields only.
 11. **Rate limits on public endpoints.** Callback and download endpoints count failures per IP (transient or object cache). After the limit: HTTP 429 and a log line. Valid signed requests are never blocked.
 12. **Redirects.** Use `wp_safe_redirect()` for internal targets. External provider URLs come only from provider responses over HTTPS and are checked against an allowlist of provider hosts.
 13. **Errors.** Show the user a generic message and the request id. Put details in the log (redacted).
 14. **Secrets.** Never in code, tests, fixtures, screenshots, issues or logs. Test credentials from public provider docs are referenced by link, not copied.
 15. **Strict types.** `declare( strict_types = 1 );` in all new PHP files except templates. Typed properties and return types where PHP 7.4 allows.
+16. **Download endpoints (invoices, exports, any generated file).**
+    - Serve files only through a PHP endpoint. Never link the file path.
+    - Guest access: a signed link `HMAC-SHA256( object id | object key | expiry )` with a module secret from the secrets store. Compare with `hash_equals()` [S88]. Reject an expired link. Make a fresh link on each page view.
+    - Logged-in access: check ownership (for example `$order->get_customer_id() === get_current_user_id()`) or the staff capability. A nonce is not an access check.
+    - Take the file path only from stored data. Resolve it with `realpath()` and require it inside the module folder. Refuse stream wrappers (`phar://`, `file://`).
+    - Send `Content-Type` of the file, `Content-Disposition: attachment` with a sanitised file name, `X-Content-Type-Options: nosniff`, `Cache-Control: private, no-store`.
+    - Store files outside the web root when the host allows it. Else use a folder and file names with at least 128 random bits, not derived from object data, with `index.php`. Do not rely on `.htaccess` deny rules: Nginx ignores them. A diagnostics check requests a probe file directly and warns when the server serves it.
+    - Count failed checks per IP (rule 11).
+17. **CSV and spreadsheet exports.** Prefix with `'` every cell that starts with `=`, `+`, `-`, `@`, tab or CR. This blocks formula injection when the admin opens the file in a spreadsheet. Stream large exports in pages.
+18. **Multisite.**
+    - Catalog install, update and activation (network or per site): only for super admins. Install and update run only in network admin. A sub-site admin sees "Ask the network administrator".
+    - Settings, secrets, log rows and generated files belong to one site. Read and write them only in the context of the current blog id. Never read options of another site.
+    - Uninstall loops over all sites and deletes only the data of the plugin on each site.
 
 ## 10. Where each gate shows up
 
