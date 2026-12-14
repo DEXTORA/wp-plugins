@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:          DEXTORA for WooCommerce
- * Plugin URI:           https://dextora.agency/
+ * Plugin URI:           https://github.com/DEXTORA/wp-plugins
  * Description:          Free core for DEXTORA WooCommerce modules: dashboard, module catalog, encrypted settings, event log and Site Health diagnostics.
  * Version:              0.1.0
  * Requires at least:    6.6

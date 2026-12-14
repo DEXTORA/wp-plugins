@@ -20,8 +20,11 @@ msgid "DEXTORA for WooCommerce"
 msgstr "DEXTORA for WooCommerce"
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: dextora.php:4
+msgid "https://github.com/DEXTORA/wp-plugins"
+msgstr "https://github.com/DEXTORA/wp-plugins"
+
+#. Author URI of the plugin
 #: dextora.php:10
 msgid "https://dextora.agency/"
 msgstr "https://dextora.agency/"
