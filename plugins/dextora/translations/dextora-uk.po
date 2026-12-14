@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-12-14T21:51:04+00:00\n"
-"PO-Revision-Date: 2026-12-14T22:43:12+00:00\n"
+"PO-Revision-Date: 2026-12-14T22:46:31+00:00\n"
 "Language: uk\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dextora\n"
@@ -35,7 +35,7 @@ msgstr "Безкоштовне ядро модулів DEXTORA для WooCommerc
 #: dextora.php:9
 #: src/Admin/Menu.php:96
 #: src/Admin/Menu.php:97
-#: src/Admin/Menu.php:178
+#: src/Admin/Menu.php:183
 #: admin/src/pages/Dashboard.js:66
 #: admin/src/pages/Onboarding.js:472
 msgid "DEXTORA"
@@ -69,13 +69,13 @@ msgstr "Журнал і діагностика"
 msgid "Getting started"
 msgstr "Початок роботи"
 
-#: src/Admin/Menu.php:175
+#: src/Admin/Menu.php:180
 #: src/Rest/LogController.php:179
 #: src/Support/Errors.php:41
 msgid "Sorry, you are not allowed to do this."
 msgstr "На жаль, у вас немає прав на цю дію."
 
-#: src/Admin/Menu.php:180
+#: src/Admin/Menu.php:185
 msgid "The DEXTORA screens need JavaScript. Turn on JavaScript in the browser and reload the page."
 msgstr "Для екранів DEXTORA потрібен JavaScript. Увімкніть JavaScript у браузері та перезавантажте сторінку."
 
@@ -536,14 +536,40 @@ msgstr "Обговорити задачу"
 msgid "DEXTORA for WordPress, core v%s."
 msgstr "DEXTORA для WordPress, ядро v%s."
 
-#: admin/src/fields/Field.js:75
+#: admin/src/fields/Field.js:76
 #: admin/src/pages/Logs.js:299
 msgid "Copied"
 msgstr "Скопійовано"
 
-#: admin/src/fields/Field.js:75
+#: admin/src/fields/Field.js:76
 msgid "Copy"
 msgstr "Копіювати"
+
+#: admin/src/fields/MediaField.js:51
+msgid "Use this image"
+msgstr "Використати це зображення"
+
+#. translators: %d: attachment id.
+#: admin/src/fields/MediaField.js:85
+#, js-format
+msgid "Image id %d"
+msgstr "ID зображення: %d"
+
+#: admin/src/fields/MediaField.js:88
+msgid "No image"
+msgstr "Зображення не вибрано"
+
+#: admin/src/fields/MediaField.js:93
+msgid "Replace image"
+msgstr "Замінити зображення"
+
+#: admin/src/fields/MediaField.js:94
+msgid "Choose image"
+msgstr "Вибрати зображення"
+
+#: admin/src/fields/MediaField.js:103
+msgid "Remove image"
+msgstr "Видалити зображення"
 
 #: admin/src/fields/SecretField.js:46
 msgid "Set in wp-config.php"
@@ -610,7 +636,7 @@ msgid "Off"
 msgstr "Вимкнено"
 
 #: admin/src/lib/labels.js:25
-#: admin/src/lib/labels.js:83
+#: admin/src/lib/labels.js:85
 msgid "Error"
 msgstr "Помилка"
 
@@ -645,113 +671,117 @@ msgid "AI"
 msgstr "AI"
 
 #: admin/src/lib/labels.js:54
+msgid "Assistant"
+msgstr "Асистент"
+
+#: admin/src/lib/labels.js:56
 msgid "Accounting"
 msgstr "Облік"
 
-#: admin/src/lib/labels.js:56
+#: admin/src/lib/labels.js:58
 msgid "CRM"
 msgstr "CRM"
 
-#: admin/src/lib/labels.js:58
+#: admin/src/lib/labels.js:60
 msgid "Pricing"
 msgstr "Ціни"
 
-#: admin/src/lib/labels.js:60
+#: admin/src/lib/labels.js:62
 msgid "Fiscal receipts"
 msgstr "Фіскальні чеки"
 
-#: admin/src/lib/labels.js:62
+#: admin/src/lib/labels.js:64
 msgid "Other"
 msgstr "Інше"
 
-#: admin/src/lib/labels.js:77
+#: admin/src/lib/labels.js:79
 msgid "Debug"
 msgstr "Налагодження"
 
-#: admin/src/lib/labels.js:79
+#: admin/src/lib/labels.js:81
 msgid "Info"
 msgstr "Інформація"
 
-#: admin/src/lib/labels.js:81
-#: admin/src/lib/labels.js:113
+#: admin/src/lib/labels.js:83
+#: admin/src/lib/labels.js:115
 msgid "Warning"
 msgstr "Попередження"
 
-#: admin/src/lib/labels.js:111
+#: admin/src/lib/labels.js:113
 msgid "OK"
 msgstr "OK"
 
-#: admin/src/lib/labels.js:115
+#: admin/src/lib/labels.js:117
 msgid "Problem"
 msgstr "Проблема"
 
-#: admin/src/lib/labels.js:143
-#: admin/src/lib/labels.js:149
+#: admin/src/lib/labels.js:145
+#: admin/src/lib/labels.js:151
 msgid "The value has the wrong format."
 msgstr "Значення має неправильний формат."
 
-#: admin/src/lib/labels.js:145
+#: admin/src/lib/labels.js:147
 msgid "The number is outside the allowed range."
 msgstr "Число поза дозволеним діапазоном."
 
-#: admin/src/lib/labels.js:147
+#: admin/src/lib/labels.js:149
 msgid "Choose a value from the list."
 msgstr "Виберіть значення зі списку."
 
-#: admin/src/lib/labels.js:151
+#: admin/src/lib/labels.js:153
 msgid "The text is too long."
 msgstr "Текст задовгий."
 
-#: admin/src/lib/labels.js:153
+#: admin/src/lib/labels.js:155
 msgid "Enter a valid e-mail address."
 msgstr "Введіть коректну адресу електронної пошти."
 
-#: admin/src/lib/labels.js:155
+#: admin/src/lib/labels.js:157
 msgid "Enter a valid https address."
 msgstr "Введіть коректну адресу https."
 
-#: admin/src/lib/labels.js:157
+#: admin/src/lib/labels.js:159
 msgid "Enter a valid IBAN."
 msgstr "Введіть коректний IBAN."
 
-#: admin/src/lib/labels.js:159
+#: admin/src/lib/labels.js:161
 msgid "Enter a valid EDRPOU code."
 msgstr "Введіть коректний код ЄДРПОУ."
 
-#: admin/src/lib/labels.js:161
+#: admin/src/lib/labels.js:163
 msgid "Choose a valid file."
 msgstr "Виберіть коректний файл."
 
-#: admin/src/lib/labels.js:163
+#: admin/src/lib/labels.js:165
 msgid "Choose an order status from the list."
 msgstr "Виберіть статус замовлення зі списку."
 
-#: admin/src/lib/labels.js:165
+#: admin/src/lib/labels.js:167
 msgid "This value cannot be changed."
 msgstr "Це значення не можна змінити."
 
-#: admin/src/lib/labels.js:167
+#: admin/src/lib/labels.js:169
 msgid "This value is set in wp-config.php and cannot be changed here."
 msgstr "Це значення задано у wp-config.php, тут його не можна змінити."
 
-#: admin/src/lib/labels.js:172
+#: admin/src/lib/labels.js:174
 msgid "This field is not known. Reload the page."
 msgstr "Невідоме поле. Перезавантажте сторінку."
 
-#: admin/src/lib/labels.js:174
+#: admin/src/lib/labels.js:176
 msgid "The value is not valid."
 msgstr "Некоректне значення."
 
-#: admin/src/lib/labels.js:187
+#: admin/src/lib/labels.js:189
 #: admin/src/pages/Onboarding.js:627
 msgid "All markets"
 msgstr "Усі ринки"
 
-#: admin/src/lib/labels.js:190
+#: admin/src/lib/labels.js:192
 msgid "European Union"
 msgstr "Європейський Союз"
 
-#: admin/src/lib/labels.js:193
+#: admin/src/lib/labels.js:195
 msgid "Ukraine"
 msgstr "Україна"
 

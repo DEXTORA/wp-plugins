@@ -21,9 +21,11 @@ faq:
   - q: "How does the core keep API keys safe?"
     a: "The core encrypts the secrets of the modules. The screen shows only set or not set and the last 4 characters. You can also set a secret as a constant in wp-config.php. Then the field is locked."
   - q: "Can I use the core on a multisite network?"
-    a: "The core follows the network rules of WordPress for module install and activation. The multisite test scope is not set yet: TODO(spec)."
+    a: "Yes. We tested version 0.1.0 on a subdirectory network, with the core active per site and network-active. Each site has its own DEXTORA settings, event log and screens. On a network, only a super admin can install and activate modules."
+  - q: "Does the core work with multilingual and cache plugins?"
+    a: "We tested version 0.1.0 with Polylang 3.9.3, TranslatePress 3.4.2 and LiteSpeed Cache 7.9.5 active, on WordPress 7.2 with WooCommerce 11.3.2. The DEXTORA screens load, settings save, and the module catalog, event log and support report work. The core stores no texts that shoppers see, so it needs no multilingual setup."
   - q: "Where do I get help?"
-    a: "Use the plugin forum on wordpress.org or the contact form on dextora.agency. Before you ask, copy the support report in DEXTORA > Diagnostics and add it to your request."
+    a: "Use the plugin forum on wordpress.org or the contact form on dextora.agency. Before you ask, copy the support report in DEXTORA > Log and diagnostics and add it to your request."
 ---
 
 Short answers about the DEXTORA core plugin.

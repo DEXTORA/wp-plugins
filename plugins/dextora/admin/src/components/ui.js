@@ -244,8 +244,10 @@ export function CategoryIcon( { category } ) {
 		case 'delivery':
 			return <Truck />;
 		case 'ai':
+		case 'assistant':
 			return <Sparkle />;
 		case 'installments':
+		case 'pricing':
 			return <Calendar />;
 		default:
 			return <Book />;

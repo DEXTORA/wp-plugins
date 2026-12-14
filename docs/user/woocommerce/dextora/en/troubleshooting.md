@@ -7,7 +7,7 @@ applies_to: "unreleased"
 draft: true
 ---
 
-Start with **DEXTORA > Diagnostics**. Each failed check shows a fix. See [Run diagnostics](guides/diagnostics-report.md).
+Start with **DEXTORA > Log and diagnostics**. Each failed check shows a fix. See [Run diagnostics](guides/diagnostics-report.md).
 
 ## A module shows "Update DEXTORA to use this module"
 
@@ -33,7 +33,7 @@ The module does not start until you update the core. Other modules and the store
 
 **Fix:**
 
-1. Go to **DEXTORA > Logs**.
+1. Go to **DEXTORA > Log and diagnostics**.
 2. Read the error lines of the module.
 3. Update the core and the module.
 4. Copy the support report and contact support if the error stays.
@@ -77,4 +77,4 @@ The module does not start until you update the core. Other modules and the store
 
 **Cause:** WP-Cron or Action Scheduler does not work on the site.
 
-**Fix:** Open **DEXTORA > Diagnostics** and do the fix of the WP-Cron or Action Scheduler check.
+**Fix:** Open **DEXTORA > Log and diagnostics** and do the fix of the WP-Cron or Action Scheduler check.

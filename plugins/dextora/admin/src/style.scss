@@ -791,7 +791,6 @@
 .dextora-form {
 	display: grid;
 	gap: var(--dx-space-24);
-	padding-bottom: 96px;
 }
 
 .dextora-fields {
@@ -829,6 +828,22 @@
 	&__actions {
 		display: flex;
 		gap: var(--dx-space-8);
+	}
+}
+
+.dextora-media {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--dx-space-12);
+
+	&__preview {
+		max-width: 120px;
+		max-height: 64px;
+		border: 1px solid var(--dx-border-default);
+		border-radius: var(--dx-radius-6);
+		object-fit: contain;
+		background: var(--dx-surface-card);
 	}
 }
 

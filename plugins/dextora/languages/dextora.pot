@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T22:43:12+00:00\n"
+"POT-Creation-Date: 2026-12-14T22:46:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dextora\n"
@@ -35,7 +35,7 @@ msgstr ""
 #: dextora.php:9
 #: src/Admin/Menu.php:96
 #: src/Admin/Menu.php:97
-#: src/Admin/Menu.php:178
+#: src/Admin/Menu.php:183
 #: admin/src/pages/Dashboard.js:66
 #: admin/src/pages/Onboarding.js:472
 msgid "DEXTORA"
@@ -69,13 +69,13 @@ msgstr ""
 msgid "Getting started"
 msgstr ""
 
-#: src/Admin/Menu.php:175
+#: src/Admin/Menu.php:180
 #: src/Rest/LogController.php:179
 #: src/Support/Errors.php:41
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
-#: src/Admin/Menu.php:180
+#: src/Admin/Menu.php:185
 msgid "The DEXTORA screens need JavaScript. Turn on JavaScript in the browser and reload the page."
 msgstr ""
 
@@ -536,13 +536,39 @@ msgstr ""
 msgid "DEXTORA for WordPress, core v%s."
 msgstr ""
 
-#: admin/src/fields/Field.js:75
+#: admin/src/fields/Field.js:76
 #: admin/src/pages/Logs.js:299
 msgid "Copied"
 msgstr ""
 
-#: admin/src/fields/Field.js:75
+#: admin/src/fields/Field.js:76
 msgid "Copy"
+msgstr ""
+
+#: admin/src/fields/MediaField.js:51
+msgid "Use this image"
+msgstr ""
+
+#. translators: %d: attachment id.
+#: admin/src/fields/MediaField.js:85
+#, js-format
+msgid "Image id %d"
+msgstr ""
+
+#: admin/src/fields/MediaField.js:88
+msgid "No image"
+msgstr ""
+
+#: admin/src/fields/MediaField.js:93
+msgid "Replace image"
+msgstr ""
+
+#: admin/src/fields/MediaField.js:94
+msgid "Choose image"
+msgstr ""
+
+#: admin/src/fields/MediaField.js:103
+msgid "Remove image"
 msgstr ""
 
 #: admin/src/fields/SecretField.js:46
@@ -610,7 +636,7 @@ msgid "Off"
 msgstr ""
 
 #: admin/src/lib/labels.js:25
-#: admin/src/lib/labels.js:83
+#: admin/src/lib/labels.js:85
 msgid "Error"
 msgstr ""
 
@@ -645,113 +671,117 @@ msgid "AI"
 msgstr ""
 
 #: admin/src/lib/labels.js:54
-msgid "Accounting"
+msgid "Assistant"
 msgstr ""
 
 #: admin/src/lib/labels.js:56
-msgid "CRM"
+msgid "Accounting"
 msgstr ""
 
 #: admin/src/lib/labels.js:58
-msgid "Pricing"
+msgid "CRM"
 msgstr ""
 
 #: admin/src/lib/labels.js:60
-msgid "Fiscal receipts"
+msgid "Pricing"
 msgstr ""
 
 #: admin/src/lib/labels.js:62
+msgid "Fiscal receipts"
+msgstr ""
+
+#: admin/src/lib/labels.js:64
 msgid "Other"
 msgstr ""
 
-#: admin/src/lib/labels.js:77
+#: admin/src/lib/labels.js:79
 msgid "Debug"
 msgstr ""
 
-#: admin/src/lib/labels.js:79
+#: admin/src/lib/labels.js:81
 msgid "Info"
 msgstr ""
 
-#: admin/src/lib/labels.js:81
-#: admin/src/lib/labels.js:113
+#: admin/src/lib/labels.js:83
+#: admin/src/lib/labels.js:115
 msgid "Warning"
 msgstr ""
 
-#: admin/src/lib/labels.js:111
+#: admin/src/lib/labels.js:113
 msgid "OK"
 msgstr ""
 
-#: admin/src/lib/labels.js:115
+#: admin/src/lib/labels.js:117
 msgid "Problem"
 msgstr ""
 
-#: admin/src/lib/labels.js:143
-#: admin/src/lib/labels.js:149
+#: admin/src/lib/labels.js:145
+#: admin/src/lib/labels.js:151
 msgid "The value has the wrong format."
 msgstr ""
 
-#: admin/src/lib/labels.js:145
+#: admin/src/lib/labels.js:147
 msgid "The number is outside the allowed range."
 msgstr ""
 
-#: admin/src/lib/labels.js:147
+#: admin/src/lib/labels.js:149
 msgid "Choose a value from the list."
 msgstr ""
 
-#: admin/src/lib/labels.js:151
+#: admin/src/lib/labels.js:153
 msgid "The text is too long."
 msgstr ""
 
-#: admin/src/lib/labels.js:153
+#: admin/src/lib/labels.js:155
 msgid "Enter a valid e-mail address."
 msgstr ""
 
-#: admin/src/lib/labels.js:155
+#: admin/src/lib/labels.js:157
 msgid "Enter a valid https address."
 msgstr ""
 
-#: admin/src/lib/labels.js:157
+#: admin/src/lib/labels.js:159
 msgid "Enter a valid IBAN."
 msgstr ""
 
-#: admin/src/lib/labels.js:159
+#: admin/src/lib/labels.js:161
 msgid "Enter a valid EDRPOU code."
 msgstr ""
 
-#: admin/src/lib/labels.js:161
+#: admin/src/lib/labels.js:163
 msgid "Choose a valid file."
 msgstr ""
 
-#: admin/src/lib/labels.js:163
+#: admin/src/lib/labels.js:165
 msgid "Choose an order status from the list."
 msgstr ""
 
-#: admin/src/lib/labels.js:165
+#: admin/src/lib/labels.js:167
 msgid "This value cannot be changed."
 msgstr ""
 
-#: admin/src/lib/labels.js:167
+#: admin/src/lib/labels.js:169
 msgid "This value is set in wp-config.php and cannot be changed here."
 msgstr ""
 
-#: admin/src/lib/labels.js:172
+#: admin/src/lib/labels.js:174
 msgid "This field is not known. Reload the page."
 msgstr ""
 
-#: admin/src/lib/labels.js:174
+#: admin/src/lib/labels.js:176
 msgid "The value is not valid."
 msgstr ""
 
-#: admin/src/lib/labels.js:187
+#: admin/src/lib/labels.js:189
 #: admin/src/pages/Onboarding.js:627
 msgid "All markets"
 msgstr ""
 
-#: admin/src/lib/labels.js:190
+#: admin/src/lib/labels.js:192
 msgid "European Union"
 msgstr ""
 
-#: admin/src/lib/labels.js:193
+#: admin/src/lib/labels.js:195
 msgid "Ukraine"
 msgstr ""
 

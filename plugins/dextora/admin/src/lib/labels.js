@@ -50,6 +50,8 @@ export function categoryLabel( id ) {
 			return __( 'B2B', 'dextora' );
 		case 'ai':
 			return __( 'AI', 'dextora' );
+		case 'assistant':
+			return __( 'Assistant', 'dextora' );
 		case 'accounting':
 			return __( 'Accounting', 'dextora' );
 		case 'crm':

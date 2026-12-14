@@ -20,6 +20,7 @@ import config from '../config';
 import { copyText } from '../lib/copy';
 import { reasonText } from '../lib/labels';
 import { moneyToText, textToMoney } from '../lib/settings';
+import MediaField from './MediaField';
 import SecretField from './SecretField';
 
 /**
@@ -210,8 +211,17 @@ export default function Field( {
 				</fieldset>
 			);
 		}
-		case 'number':
 		case 'media':
+			return (
+				<MediaField
+					field={ field }
+					value={ value }
+					onChange={ onChange }
+					help={ common.help }
+					disabled={ disabled }
+				/>
+			);
+		case 'number':
 			return (
 				<TextControl
 					{ ...common }

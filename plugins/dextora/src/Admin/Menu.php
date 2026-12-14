@@ -155,6 +155,11 @@ final class Menu {
 		wp_enqueue_script( self::HANDLE, plugins_url( 'build/index.js', $this->plugin->file() ), $deps, $ver, true );
 		wp_set_script_translations( self::HANDLE, 'dextora', $dir . '/languages' );
 
+		// The "media" field type opens the media library on the settings screen.
+		if ( 'settings' === $this->screens[ $hook_suffix ] && function_exists( 'wp_enqueue_media' ) ) {
+			wp_enqueue_media();
+		}
+
 		if ( is_readable( $dir . '/build/style-index.css' ) ) {
 			wp_enqueue_style( self::HANDLE, plugins_url( 'build/style-index.css', $this->plugin->file() ), array( 'wp-components' ), $ver );
 			wp_style_add_data( self::HANDLE, 'rtl', 'replace' );

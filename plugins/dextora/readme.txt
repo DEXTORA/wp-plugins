@@ -87,6 +87,14 @@ Yes. The core declares compatibility with High-Performance Order Storage (HPOS) 
 
 The core encrypts the secrets of the modules and never shows a secret in full. You can also set a secret as a constant in `wp-config.php`.
 
+= Can I use the core on a multisite network? =
+
+Yes. We tested version 0.1.0 on a subdirectory network, with the core active per site and network-active. Each site has its own DEXTORA settings, event log and screens. On a network, only a super admin can install and activate modules.
+
+= Does the core work with multilingual and cache plugins? =
+
+We tested version 0.1.0 with Polylang 3.9.3, TranslatePress 3.4.2 and LiteSpeed Cache 7.9.5 active, on WordPress 7.2 with WooCommerce 11.3.2. The DEXTORA screens load, settings save, and the module catalog, event log and support report work. The core stores no texts that shoppers see, so it needs no multilingual setup.
+
 = Where do updates come from? =
 
 Only from wordpress.org. Update the core and the modules on the Plugins screen, like any other plugin.
@@ -98,6 +106,14 @@ The core removes its options, secrets, temporary data and scheduled tasks. It ke
 = Where do I get help? =
 
 Use the support forum of the plugin on wordpress.org or the contact form on dextora.agency.
+
+== Screenshots ==
+
+1. Modules: the catalog with the market filter, categories, search and module status.
+2. Dashboard: problems to fix, installed modules and the site check.
+3. Log and diagnostics: environment checks and the "Copy support report" button.
+4. Event log: filters, entries and the entry details.
+5. Settings: event log retention, debug mode, data on uninstall and usage data.
 
 == External services ==
 
