@@ -1,0 +1,66 @@
+# DEXTORA WordPress plugins
+
+A family of free, GPL WordPress and WooCommerce plugins by [DEXTORA](https://dextora.agency/).
+One core plugin gives the shared admin, settings, log, diagnostics and PHP library. Each feature set is a separate wordpress.org plugin that requires the core.
+
+Status: **specification only**. There is no plugin code yet.
+
+## Plugins
+
+| Plugin (proposed) | Slug | What it does | Phase |
+|---|---|---|---|
+| DEXTORA | `dextora` | Core: DEXTORA admin menu, module catalog, settings framework, log, diagnostics, onboarding, opt-in telemetry, shared PHP library | 1 |
+| DEXTORA B2B for Ukraine | `dextora-b2b` | EDRPOU / RNOKPP fields with checksums, company name, +380 phone check, invoice PDF with the NBU payment QR code | 1 |
+| DEXTORA Payments for WayForPay | `dextora-wayforpay` | WayForPay gateway: hosted page, callbacks, refunds, HPOS, block checkout | 2 |
+| DEXTORA Installments for Ukrainian Banks | `dextora-installments` | PrivatBank "Оплата частинами", monobank "Покупка частинами", A-Bank (when the API is available) | 3 |
+| DEXTORA Delivery for Ukraine | `dextora-delivery` | Nova Poshta, Rozetka Delivery, Meest: points, waybills, bulk, labels, prices, tracking, statuses | 4 |
+| DEXTORA Assistant | `dextora-assistant` | Connector to the DEXTORA Assistant SaaS: chat widget, secure connect, catalog sync for CRM | 5 |
+| DEXTORA IBAN Payments with Auto-Confirm | `dextora-iban-payments` | Bank transfer by invoice and NBU QR; automatic order confirmation from the monobank or PrivatBank statement | 6 |
+| DEXTORA CRM Bridge | `dextora-crm-bridge` | Orders and leads to KeyCRM, SalesDrive, LP-CRM; website forms to Binotel and Ringostat | 7 |
+| DEXTORA PRRO for Checkbox and Vchasno.Kasa | `dextora-prro` | Fiscal receipts; UKTZED and tax codes free | 8 |
+| DEXTORA Sync for Dilovod | `dextora-dilovod` | Products, stock, prices and orders with Dilovod | 9 |
+| DEXTORA NBU Pricing | `dextora-nbu-pricing` | Prices in USD/EUR, sale in UAH at the NBU rate + margin | 10 |
+
+All plugins are free in full: no Pro version, no locked features. Updates come only from wordpress.org.
+
+## Documentation
+
+### Handbook (rules for every DEXTORA plugin, current and future)
+
+| File | Content |
+|---|---|
+| [docs/handbook/ARCHITECTURE.md](docs/handbook/ARCHITECTURE.md) | Core + module model, repo layout, naming, dependencies, storage, logging, diagnostics, wordpress.org rules |
+| [docs/handbook/MODULE-API.md](docs/handbook/MODULE-API.md) | The contract for module authors, with PHP examples |
+| [docs/handbook/SECURITY.md](docs/handbook/SECURITY.md) | Security gates G0–G5 and secure coding rules |
+| [docs/handbook/QUALITY.md](docs/handbook/QUALITY.md) | Platform minimums, standards, tests, CI matrix, release and wordpress.org checklists, docs site plan |
+| [docs/handbook/UI.md](docs/handbook/UI.md) | Admin UI technology, principles, screens, components, accessibility (visuals in Figma) |
+| [docs/handbook/I18N.md](docs/handbook/I18N.md) | Text domains, translation workflow |
+| [docs/handbook/TELEMETRY.md](docs/handbook/TELEMETRY.md) | Opt-in telemetry: consent, data allowlist, transport, tests |
+| [docs/handbook/BUSINESS-FIT.md](docs/handbook/BUSINESS-FIT.md) | How plugins support DEXTORA services; allowed and forbidden links |
+| [docs/handbook/DOCS-STYLE.md](docs/handbook/DOCS-STYLE.md) | Writing rules, files per plugin, ADRs, changelogs |
+| [docs/handbook/NEW-MODULE.md](docs/handbook/NEW-MODULE.md) | Step-by-step checklist for a new module |
+| [docs/handbook/templates/module-spec.md](docs/handbook/templates/module-spec.md) | Module spec template |
+| [docs/handbook/templates/threat-model.md](docs/handbook/templates/threat-model.md) | Threat model template (gate G0) |
+| [docs/handbook/GLOSSARY.md](docs/handbook/GLOSSARY.md) | Terms |
+
+### Module specs
+
+[B2B](docs/modules/b2b.md) · [WayForPay](docs/modules/wayforpay.md) · [Installments](docs/modules/installments.md) · [Delivery](docs/modules/delivery.md) · [Assistant](docs/modules/assistant.md) · [IBAN payments](docs/modules/iban-payments.md) · [CRM bridge](docs/modules/crm-bridge.md) · [PRRO](docs/modules/prro.md) · [Dilovod](docs/modules/dilovod.md) · [NBU pricing](docs/modules/nbu-pricing.md)
+
+All modules, wave-3 candidates and skipped niches: [docs/MODULES-REGISTRY.md](docs/MODULES-REGISTRY.md).
+
+### Decisions, plan, questions
+
+- [docs/decisions/](docs/decisions/) — ADR 0001–0009 (owner decisions of 2026-12-14)
+- [docs/MODULES-REGISTRY.md](docs/MODULES-REGISTRY.md) — planned modules, candidates, skipped niches
+- [docs/ROADMAP.md](docs/ROADMAP.md) — phases 0–10 and exit criteria (all security gates required)
+- [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) — resolved by ADR 0009; owner actions left
+- [docs/SOURCES.md](docs/SOURCES.md) — primary sources for all facts
+
+## Security
+
+See [docs/handbook/SECURITY.md](docs/handbook/SECURITY.md). A public disclosure policy (`SECURITY.md` in the repo root) comes with the first release; the security contact is an owner decision.
+
+## License
+
+GPL-2.0-or-later.

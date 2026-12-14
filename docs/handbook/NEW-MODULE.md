@@ -1,0 +1,49 @@
+# New module checklist
+
+Use this checklist for every new DEXTORA plugin. Do the steps in order. Do not skip a step.
+
+## Step 1 — Fit and scope
+
+- [ ] Read [BUSINESS-FIT.md](BUSINESS-FIT.md). Write which DEXTORA service the module supports and where it links.
+- [ ] Check prior art on wordpress.org (free and paid features). Write how the module differs.
+- [ ] Check the slug with the plugin info API (`https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=<slug>`) and the naming rule ([ARCHITECTURE.md §2.1](ARCHITECTURE.md#21-naming-rule-trademarks)).
+- [ ] For each external service: find the public API docs. If there are none, list what to request from the provider. Do not plan features on unverified APIs.
+
+## Step 2 — Spec and threat model (gate G0)
+
+- [ ] Copy [templates/module-spec.md](templates/module-spec.md) to `docs/modules/<id>.md`. Fill every section.
+- [ ] Copy [templates/threat-model.md](templates/threat-model.md) to `docs/modules/<id>-threat-model.md`. Fill it.
+- [ ] Add the module's open questions to [../OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md).
+- [ ] Add sources to [../SOURCES.md](../SOURCES.md).
+- [ ] Owner approves the spec and the threat model (pull request review). G0 passes.
+
+## Step 3 — Design
+
+- [ ] Module screens and order boxes added to the Figma page "WP Plugins · Admin" with the existing components ([UI.md](UI.md)).
+- [ ] Owner approves the screens.
+
+## Step 4 — Scaffold
+
+- [ ] Create `plugins/<slug>/` from the scaffold in `packages/build` (header with `Requires Plugins`, bootstrap, manifest, `uninstall.php`, `readme.txt`, `CHANGELOG.md`, `zip-allowlist.txt`, tests folders, `.wordpress-org/`).
+- [ ] Register CI path filters and the deploy job for the slug.
+- [ ] Add the module to the core catalog JSON (next core release).
+- [ ] Declare HPOS and blocks compatibility when the module touches orders or checkout.
+
+## Step 5 — Build
+
+- [ ] Follow [MODULE-API.md](MODULE-API.md), [SECURITY.md §9](SECURITY.md#9-secure-coding-rules), [I18N.md](I18N.md).
+- [ ] Write the tests of the spec test plan with the code, including negative security tests (G1).
+- [ ] Every pull request passes G1.
+
+## Step 6 — Release
+
+- [ ] G2 passes on the protected tag.
+- [ ] G4 passes before 1.0 (payment, installments, delivery, connectors).
+- [ ] Release checklist ([QUALITY.md §5](QUALITY.md#5-release-checklist-per-plugin)) and wordpress.org submission checklist ([QUALITY.md §6](QUALITY.md#6-wordpressorg-submission-checklist)).
+- [ ] G3: owner approves the deploy.
+
+## Step 7 — After release
+
+- [ ] G5 controls active for the plugin (Dependabot, scans, advisories).
+- [ ] User docs pages drafted for dextora.agency ([DOCS-STYLE.md](DOCS-STYLE.md)).
+- [ ] ADRs written for the decisions made during the build.
