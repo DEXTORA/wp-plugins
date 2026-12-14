@@ -367,7 +367,7 @@ final class ModuleRegistry {
 	}
 
 	/**
-	 * Display name of a module as plain text (lazy translation, ADR 0011).
+	 * Display name of a module as plain text (lazy translation, ADR 0013).
 	 *
 	 * @param string $id Module id.
 	 */

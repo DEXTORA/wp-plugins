@@ -62,7 +62,7 @@ Core hooks (in order):
 | `dextora_register_modules` | right after `dextora_loaded` | Call `dextora_register_module()`. |
 | `dextora_modules_booted` | after all compatible modules booted | Cross-module integration. |
 
-Lifecycle hooks (ADR 0011), module id first: `dextora_module_registered`, `dextora_module_upgraded( $id, $old, $new )`, `dextora_module_booted`, `dextora_module_boot_failed( $id, $reason )`, `dextora_module_enabled_changed( $id, $enabled )`, `dextora_settings_saved( $owner_id, $new, $old, $changed )`. A module that throws in `boot` gets the status `error`; the other modules still boot.
+Lifecycle hooks (ADR 0013), module id first: `dextora_module_registered`, `dextora_module_upgraded( $id, $old, $new )`, `dextora_module_booted`, `dextora_module_boot_failed( $id, $reason )`, `dextora_module_enabled_changed( $id, $enabled )`, `dextora_settings_saved( $owner_id, $new, $old, $changed )`. A module that throws in `boot` gets the status `error`; the other modules still boot.
 
 Minimal module bootstrap:
 
@@ -115,7 +115,7 @@ add_action( 'plugins_loaded', static function () {
 | `markets` | string[] | yes | Markets of the module: ISO 3166-1 alpha-2 codes in lower case (`ua`, `pl`, `bg`), `eu` for EU-wide, or `["*"]` for market-agnostic modules. The catalog and the wizard use it (ARCHITECTURE.md §7). |
 | `languages` | string[] | no | Default UI languages to ship and test first (§4.1). Default: from the market table. |
 | `plugin_file` | string | yes | `plugin_basename()` of the module main file. Must be `dextora-<id>/<file>.php`. |
-| `name` | string or callable → string | yes | Name in the catalog and menu. Use a callable for the translated name (translations load after `plugins_loaded`, ADR 0011). |
+| `name` | string or callable → string | yes | Name in the catalog and menu. Use a callable for the translated name (translations load after `plugins_loaded`, ADR 0013). |
 | `version` | semver string | yes | Module version. |
 | `core_api` | `MAJOR.MINOR` | yes | Minimum core API. The major must be equal to the core API major. |
 | `requires` | map slug → min version | no | Other plugins (for example `woocommerce`). The core checks the versions and shows a clear status. |
@@ -130,7 +130,7 @@ add_action( 'plugins_loaded', static function () {
 | `icon` | path in module | no | SVG icon for the catalog (static file, not user content). |
 | `external_services` | string[] | no | Ids of external services. The core lists them in diagnostics and in the readme check. |
 | `boot` | callable | yes | Called once when the module is compatible and enabled. |
-| `upgrade` | callable `( $old, $new )` | no | Called once before `boot` when the module version changed (ADR 0011). |
+| `upgrade` | callable `( $old, $new )` | no | Called once before `boot` when the module version changed (ADR 0013). |
 
 The core rejects a manifest with a missing required field, a field of the wrong type or an unknown field. It writes the reason to the log and shows it in the catalog. An invalid optional `docs_url` or `icon` is dropped and logged; the manifest stays valid.
 
@@ -287,7 +287,7 @@ $secret = dextora()->secrets( 'wayforpay' )->get( 'secret_key' ); // string or n
 - The core stores secrets in the option `dextora_<id>_secrets`, `autoload` off, encrypted (see ARCHITECTURE.md §9 and SECURITY.md G4).
 - A wp-config constant wins over the stored value. Name: `DEXTORA_<ID>_<KEY>` in upper case, for example `DEXTORA_WAYFORPAY_SECRET_KEY`. The UI then shows "Set in wp-config.php" and locks the field.
 - The UI shows only "set / not set" and the last 4 characters (only for values of 8 or more characters). The REST route never returns the value.
-- When the encryption key or the salt changes, a stored secret becomes "not readable". The module then needs setup (ADR 0011).
+- When the encryption key or the salt changes, a stored secret becomes "not readable". The module then needs setup (ADR 0013).
 - An empty submit keeps the stored value. A "Remove" button clears it.
 
 ## 8. Shared PHP library

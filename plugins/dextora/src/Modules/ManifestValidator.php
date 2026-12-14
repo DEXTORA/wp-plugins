@@ -26,7 +26,7 @@ final class ManifestValidator {
 	public const REQUIRED = array( 'id', 'markets', 'plugin_file', 'name', 'version', 'core_api', 'service_url', 'boot' );
 
 	/**
-	 * Optional fields of core API 1.0 (MODULE-API.md §4 and ADR 0011).
+	 * Optional fields of core API 1.0 (MODULE-API.md §4 and ADR 0013).
 	 */
 	public const OPTIONAL = array( 'languages', 'requires', 'capability', 'settings', 'secrets', 'diagnostics', 'privacy', 'docs_url', 'error_codes', 'icon', 'external_services', 'upgrade' );
 

@@ -26,7 +26,7 @@ final class Owner {
 	private string $id;
 
 	/**
-	 * Display name or a callable that returns it (lazy translation, ADR 0011).
+	 * Display name or a callable that returns it (lazy translation, ADR 0013).
 	 *
 	 * @var string|callable
 	 */

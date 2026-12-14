@@ -1,6 +1,6 @@
 {
 	"schema": 1,
-	"note": "Static catalog of the DEXTORA modules (ARCHITECTURE.md §7, ADR 0010, ADR 0012). The Assistant service_url is a placeholder until the owner confirms the Assistant page (BUSINESS-FIT.md §2).",
+	"note": "Static catalog of the DEXTORA modules (ARCHITECTURE.md §7, ADR 0010, ADR 0012).",
 	"modules": [
 		{
 			"slug": "dextora-ua-b2b",
@@ -55,7 +55,7 @@
 			"category": "assistant",
 			"platform": "wp",
 			"requires_woocommerce": false,
-			"service_url": "https://dextora.agency/"
+			"service_url": "https://dextora.agency/en/plugins/woocommerce/dextora-assistant/"
 		},
 		{
 			"slug": "dextora-ua-iban-payments",

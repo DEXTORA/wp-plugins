@@ -1,4 +1,4 @@
-# 0011. Core API 1.0: contract details from the implementation
+# 0013. Core API 1.0: contract details from the implementation
 
 - Status: Accepted (records details; the owner can change them before the 1.0 release)
 - Date: 2026-12-14
@@ -28,9 +28,10 @@ The phase 1 backend of the core implements MODULE-API.md and the core threat mod
 11. **Diagnostics check class**: `\Dextora\Core\Diagnostics\Check( id, label, callable, remote = false, fix_url = '' )` (MODULE-API.md §10).
 12. **Database access**: the log classes get `wpdb` injected. The WPCS direct-database sniffs look only for the variable name `$wpdb`, so they do not fire there; the Psalm taint stubs treat all `wpdb` query methods as SQL sinks, so the G1 gate still covers them. All SQL is static with `prepare()` placeholders (`%i` for the table name).
 13. **Test tooling**:
-    - `phpcs.xml.dist` excludes `*/tests/*` from `WordPress.WP.AlternativeFunctions`, `WordPress.NamingConventions.PrefixAllGlobals` and `WordPress.WP.GlobalVariablesOverride`. Unit tests model WordPress with plain PHP and set `$GLOBALS['wpdb']` and WordPress constants as fixtures. Production code keeps all sniffs.
+    - `phpcs.xml.dist` excludes `*/tests/*` from `WordPress.WP.AlternativeFunctions`, `WordPress.NamingConventions.PrefixAllGlobals` and `WordPress.WP.GlobalVariablesOverride`. Unit tests model WordPress with plain PHP and set `$GLOBALS['wpdb']` and WordPress constants as fixtures. Production code keeps all sniffs. The orchestrator accepted these exclusions; the owner adds the matching entries to `.security/suppressions.yml` (only the owner may approve entries there).
     - Psalm knows the core cron hooks and `dextora_settings_saved` from `packages/coding-standards/psalm/hooks/dextora/actions.json`.
-    - Integration tests (`plugins/*/tests/integration`, WordPress test library) are excluded from PHPStan, because no stubs exist for the test library. Dev dependency `yoast/phpunit-polyfills` added for them.
+    - Integration tests (`plugins/*/tests/integration`, WordPress test library) are excluded from PHPStan, because no stubs exist for the test library. Dev dependency `yoast/phpunit-polyfills` added for them; CI job `Integration (wp-env)` runs them.
+    - Dev dependency `wp-cli/i18n-command` makes the POT file (`composer make-pot`); CI job `POT up to date` checks it.
 
 ## Consequences
 

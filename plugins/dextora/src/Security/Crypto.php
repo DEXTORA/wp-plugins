@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * Encrypts and decrypts secrets. Stored format: "v1:<base64 nonce>:<base64 ciphertext>".
  *
  * Key: HKDF-SHA256 of DEXTORA_ENCRYPTION_KEY (wp-config.php) when it is defined, else of
- * wp_salt( 'auth' ), with the label "dextora/secrets/v1" (ADR 0011).
+ * wp_salt( 'auth' ), with the label "dextora/secrets/v1" (ADR 0013).
  *
  * @security-critical
  */
