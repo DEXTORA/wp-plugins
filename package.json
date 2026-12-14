@@ -11,13 +11,23 @@
 		"lint:js": "wp-scripts lint-js . --max-warnings=0",
 		"lint:css": "wp-scripts lint-style \"plugins/**/*.{css,scss}\" --allow-empty-input",
 		"lint": "npm run lint:js && npm run lint:css",
+		"build": "wp-scripts build --webpack-src-dir=plugins/dextora/admin/src --output-path=plugins/dextora/build",
+		"test:js": "wp-scripts test-unit-js plugins/*/tests/js",
 		"check:licenses": "node bin/check-licenses.mjs",
 		"check:docs": "node bin/check-user-docs.mjs",
 		"wp-env": "wp-env"
 	},
 	"devDependencies": {
+		"@wordpress/api-fetch": "^8.3.0",
+		"@wordpress/components": "^45.1.0",
+		"@wordpress/dom-ready": "^5.3.0",
+		"@wordpress/element": "^10.3.0",
 		"@wordpress/env": "^12.3.0",
-		"@wordpress/scripts": "^37.3.0"
+		"@wordpress/i18n": "^7.3.0",
+		"@wordpress/scripts": "^37.3.0",
+		"@wordpress/url": "^5.3.0",
+		"vite": "^8.4.3",
+		"vitest": "^5.1.2"
 	},
 	"overrides": {
 		"ws@^8": "^8.23.0",
