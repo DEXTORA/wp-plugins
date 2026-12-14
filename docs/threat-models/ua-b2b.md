@@ -10,7 +10,7 @@ Update this file when a data flow, an endpoint or an external service changes. T
 | Module | `dextora-ua-b2b` (module id `ua-b2b`) |
 | Version of this model | 1 |
 | Author / reviewer | DEXTORA team / owner or named security reviewer (SECURITY.md §3) |
-| Status | Draft. G0 status: **Awaiting owner approval** |
+| Status | Draft. G0 status: **Approved by the owner on 2026-12-14** |
 | Scope | v1.0 scope of [../modules/ua-b2b.md](../modules/ua-b2b.md) §2–§15. The v1.x EDRPOU autofill (§16 of the spec) is out of scope; see §10 |
 | Related | [core.md](core.md) (core threat model), [../handbook/SECURITY.md](../handbook/SECURITY.md), [../handbook/MODULE-API.md](../handbook/MODULE-API.md), ADR [0009](../decisions/0009-owner-defaults-for-open-questions.md) (NBU QR builder in the core library), [0010](../decisions/0010-geo-markets-in-slugs-and-catalog.md) |
 
@@ -359,7 +359,7 @@ Template cases AC-1 … AC-3 cover provider callbacks. The module has no callbac
 |---|---|
 | Approval | Pending: owner or named security reviewer (SECURITY.md §3) |
 | Pull request | Pending |
-| G0 status | Awaiting owner approval |
+| G0 status | Approved by the owner on 2026-12-14 |
 | Spec changes made for this model | Spec §3 (payee section `manage_options` + audit), §4.3 (signed link with expiry), §7.6 (dedicated temporary `chroot`), §9 (invoice folder), §11 |
 | Next review | Before v1.x autofill code (§10); when a flow or an endpoint changes |
 

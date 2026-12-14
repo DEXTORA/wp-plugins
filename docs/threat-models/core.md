@@ -10,7 +10,7 @@ Update this file when a data flow, an endpoint or an external service changes. T
 | Module | `dextora` (core plugin, core API 1.x) |
 | Version of this model | 1 |
 | Author / reviewer | DEXTORA team / owner or named security reviewer (SECURITY.md §3) |
-| Status | Draft. G0 status: **Awaiting owner approval** |
+| Status | Draft. G0 status: **Approved by the owner on 2026-12-14** |
 | Scope | Core 1.0 deliverables of ROADMAP phase 1: admin shell, catalog, settings framework, secrets store, log and viewer, diagnostics and Site Health, onboarding wizard, opt-in telemetry, shared PHP library |
 | Related | [../handbook/ARCHITECTURE.md](../handbook/ARCHITECTURE.md), [../handbook/MODULE-API.md](../handbook/MODULE-API.md), [../handbook/SECURITY.md](../handbook/SECURITY.md), [../handbook/TELEMETRY.md](../handbook/TELEMETRY.md), ADR [0004](../decisions/0004-security-gates.md), [0007](../decisions/0007-opt-in-telemetry.md), [0009](../decisions/0009-owner-defaults-for-open-questions.md), [0010](../decisions/0010-geo-markets-in-slugs-and-catalog.md) |
 
@@ -345,7 +345,7 @@ Template cases AC-1 … AC-3 are about provider callbacks. The core has no callb
 
 | Item | Value |
 |---|---|
-| G0 status | Awaiting owner approval |
+| G0 status | Approved by the owner on 2026-12-14 |
 | Approval | Pending: owner or named security reviewer (SECURITY.md §3) |
 | Pull request | Pending |
 | Next review | When a flow, an endpoint or an external service of the core changes |
