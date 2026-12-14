@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!--
+	Psalm for the monorepo: taint analysis is the G1 gate (SECURITY.md §4).
+	Runner: PHP >= 8.2 (tools in packages/coding-standards/psalm); target PHP 7.4.
+	Run: composer psalm
+-->
+<psalm
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="https://getpsalm.org/schema/config"
+	xsi:schemaLocation="https://getpsalm.org/schema/config packages/coding-standards/psalm/vendor/vimeo/psalm/config.xsd"
+	errorLevel="3"
+	phpVersion="7.4"
+	resolveFromConfigFile="true"
+	findUnusedCode="false"
+	findUnusedBaselineEntry="true"
+	ensureOverrideAttribute="false"
+	runTaintAnalysis="true"
+	loadLibraryPlugins="false"
+>
+	<projectFiles>
+		<directory name="plugins"/>
+		<ignoreFiles allowMissingFiles="true">
+			<directory name="vendor"/>
+			<directory name="plugins/*/vendor"/>
+			<directory name="plugins/*/build"/>
+			<directory name="plugins/*/node_modules"/>
+			<directory name="plugins/*/tests"/>
+		</ignoreFiles>
+	</projectFiles>
+
+	<plugins>
+		<pluginClass class="PsalmWordPress\Plugin">
+			<!-- The stubs are listed in <stubs> below, so the DEXTORA taint stubs load last and win. -->
+			<useDefaultStubs value="false"/>
+			<!-- WooCommerce hooks that the plugins use; the plugin knows only the WordPress core hooks. -->
+			<hooks>
+				<directory name="packages/coding-standards/psalm/hooks/woocommerce"/>
+			</hooks>
+		</pluginClass>
+	</plugins>
+
+	<issueHandlers>
+		<!-- "defined( 'ABSPATH' ) || exit;" is the WordPress direct-access guard; the stubs define ABSPATH. -->
+		<ParadoxicalCondition errorLevel="suppress"/>
+		<!-- Docblock errors inside third-party WordPress stubs, not in our code. -->
+		<InvalidDocblock>
+			<errorLevel type="suppress">
+				<directory name="vendor"/>
+				<directory name="packages/coding-standards/psalm/vendor"/>
+			</errorLevel>
+		</InvalidDocblock>
+	</issueHandlers>
+
+	<globals>
+		<!-- Typed global, so "global $wpdb;" reaches the SQL sinks of the stubs. -->
+		<var name="wpdb" type="\wpdb"/>
+	</globals>
+
+	<stubs>
+		<!-- Same set as humanmade/psalm-plugin-wordpress, in its order. -->
+		<file name="packages/coding-standards/psalm/vendor/php-stubs/wordpress-stubs/wordpress-stubs.php"/>
+		<file name="packages/coding-standards/psalm/vendor/php-stubs/wordpress-globals/wordpress-globals.php"/>
+		<file name="packages/coding-standards/psalm/vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php"/>
+		<file name="packages/coding-standards/psalm/vendor/php-stubs/wp-cli-stubs/wp-cli-commands-stubs.php"/>
+		<file name="packages/coding-standards/psalm/vendor/php-stubs/wp-cli-stubs/wp-cli-i18n-stubs.php"/>
+		<file name="packages/coding-standards/psalm/vendor/humanmade/psalm-plugin-wordpress/stubs/globals.php"/>
+		<file name="packages/coding-standards/psalm/vendor/humanmade/psalm-plugin-wordpress/stubs/overrides.php"/>
+		<!-- DEXTORA taint escapes and SQL sinks (SECURITY.md G1). -->
+		<file name="packages/coding-standards/psalm/stubs/wordpress-taint.phpstub"/>
+	</stubs>
+</psalm>

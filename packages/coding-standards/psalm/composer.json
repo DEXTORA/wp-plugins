@@ -1,0 +1,19 @@
+{
+    "name": "dextora/psalm-tools",
+    "description": "Psalm taint analysis for the DEXTORA monorepo. Separate project: Psalm needs PHP >= 8.2, the root dev tools lock for PHP 7.4.",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require-dev": {
+        "humanmade/psalm-plugin-wordpress": "^3.3",
+        "vimeo/psalm": "^7.39"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.16"
+        },
+        "allow-plugins": {
+            "composer/package-versions-deprecated": false
+        },
+        "sort-packages": true
+    }
+}

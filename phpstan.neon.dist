@@ -1,0 +1,13 @@
+# PHPStan for the monorepo. Level 8 for all plugin code (SECURITY.md G1).
+# Level 10 for the security-critical namespaces runs from bin/phpstan-security.sh.
+includes:
+    - packages/coding-standards/phpstan/base.neon
+parameters:
+    level: 8
+    paths:
+        - plugins
+    excludePaths:
+        analyse:
+            - plugins/*/vendor/*
+            - plugins/*/build/*
+            - plugins/*/node_modules/*

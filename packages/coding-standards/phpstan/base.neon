@@ -1,0 +1,10 @@
+# Shared PHPStan settings of all DEXTORA plugins (QUALITY.md §2, SECURITY.md G1).
+# szepeviktor/phpstan-wordpress loads through phpstan/extension-installer.
+parameters:
+    phpVersion:
+        min: 70400
+        max: 80499
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: true
+    scanFiles:
+        - ../../../vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
