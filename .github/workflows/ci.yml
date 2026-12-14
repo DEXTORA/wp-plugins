@@ -65,6 +65,49 @@ jobs:
       - run: composer install --no-progress --prefer-dist
       - run: vendor/bin/phpunit
 
+  integration:
+    name: Integration (wp-env)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: composer install --no-progress --prefer-dist
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      # WordPress, WooCommerce and the core plugin in Docker (.wp-env.json); tests run in the tests-cli container.
+      - run: npx wp-env start
+      - run: npx wp-env run tests-cli --env-cwd=wp-content/dextora-repo vendor/bin/phpunit -c phpunit-integration.xml.dist
+
+  pot:
+    name: POT up to date
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-progress --prefer-dist
+      # Fails when languages/<slug>.pot differs from a fresh make-pot run (I18N.md). Fix: composer make-pot.
+      - run: bin/check-pot.sh
+
   phpcs:
     name: PHPCS
     runs-on: ubuntu-24.04

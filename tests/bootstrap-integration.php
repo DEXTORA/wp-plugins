@@ -39,3 +39,10 @@ tests_add_filter(
 );
 
 require_once $dextora_tests_dir . '/includes/bootstrap.php';
+
+// WooCommerce tables and roles (customer, shop_manager) for the role tests.
+if ( class_exists( 'WC_Install' ) ) {
+	WC_Install::install();
+	$GLOBALS['wp_roles'] = null;
+	wp_roles();
+}

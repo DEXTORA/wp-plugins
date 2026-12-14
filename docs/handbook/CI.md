@@ -9,7 +9,7 @@ Status: phase 0 skeleton. Release and deploy workflows (G2, G3) come in phase 1.
 
 | Workflow | Trigger | Jobs (check names) | Gate |
 |---|---|---|---|
-| `.github/workflows/ci.yml` | pull request, push to `main`, weekly | `PHP lint (7.4, 8.1, 8.3, 8.4)`, `PHPUnit (7.4, 8.1, 8.3, 8.4)`, `PHPCS`, `PHPStan`, `Psalm taint`, `JS and CSS lint`, `Composer audit`, `npm audit`, `OSV-Scanner / osv-scan`, `License allowlist`, `Docs check`, `gitleaks`, `Suppressions and workflow lint`, `Gate proof` | G1; weekly run = G5 |
+| `.github/workflows/ci.yml` | pull request, push to `main`, weekly | `PHP lint (7.4, 8.1, 8.3, 8.4)`, `PHPUnit (7.4, 8.1, 8.3, 8.4)`, `Integration (wp-env)`, `POT up to date`, `PHPCS`, `PHPStan`, `Psalm taint`, `JS and CSS lint`, `Composer audit`, `npm audit`, `OSV-Scanner / osv-scan`, `License allowlist`, `Docs check`, `gitleaks`, `Suppressions and workflow lint`, `Gate proof` | G1; weekly run = G5 |
 | `.github/workflows/codeql.yml` | pull request, push to `main`, weekly | `CodeQL (actions)`, `CodeQL (javascript-typescript)` | G1; weekly run = G5 |
 | `.github/workflows/semgrep.yml` | pull request, push to `main`, weekly | `Semgrep` | G1; weekly run = G5 |
 | `.github/workflows/dependency-review.yml` | pull request | `Dependency review` | G1 |
@@ -33,6 +33,8 @@ Status: phase 0 skeleton. Release and deploy workflows (G2, G3) come in phase 1.
 | gitleaks | `bin/install-gitleaks.sh` (pinned CLI, SHA-256 check), `.gitleaks.toml` | A secret is found in the git history. |
 | Suppressions and workflow lint | `bin/check-suppressions.php`, `bin/check-workflows.php`, actionlint | An inline ignore has no valid suppression id; a suppression expired; an action is not pinned by SHA; a job has no `permissions` or `timeout-minutes`. |
 | Gate proof | `bin/gate-proof.sh` | A check does not block its fixture, or the real code does not pass. |
+| Integration (wp-env) | `npx wp-env start`, then PHPUnit with `phpunit-integration.xml.dist` in the `tests-cli` container | A REST route has no real permission check, a role or nonce check fails, or uninstall deletes the wrong data. |
+| POT up to date | `bin/check-pot.sh` (WP-CLI `i18n make-pot` from Composer) | `plugins/<slug>/languages/<slug>.pot` differs from a fresh run (creation date ignored). Fix: `composer make-pot`. |
 | CodeQL | `security-extended` queries | Merge blocked by the ruleset code scanning rule (high or critical alert). |
 | Semgrep | `p/php`, `p/wordpress`, `p/secrets`, `p/owasp-top-ten`, `p/github-actions`, `packages/coding-standards/semgrep/` | 1 finding at ERROR level. The job also proves that the DEXTORA rules block their fixture. |
 | Dependency review | `actions/dependency-review-action` | A pull request adds a dependency with a high or critical vulnerability. |
@@ -62,6 +64,8 @@ Docs check
 gitleaks
 Suppressions and workflow lint
 Gate proof
+Integration (wp-env)
+POT up to date
 CodeQL (actions)
 CodeQL (javascript-typescript)
 Semgrep
@@ -110,8 +114,9 @@ Update these by hand. Update the version and the hash together.
 | `npm run check:docs` or `node bin/check-user-docs.mjs` | Docs check |
 | `composer check:suppressions`, `composer check:workflows` | Suppressions and workflow lint |
 | `composer gate-proof` | Gate proof |
+| `composer check:pot`, `composer make-pot` | POT check, POT regeneration |
 
-`@wordpress/scripts` and `@wordpress/env` need Node.js ≥ 22.22.2. `.wp-env.json` starts WordPress (latest), WooCommerce (latest stable) and the core plugin on PHP 8.3. Use `WP_ENV_PHP_VERSION=7.4` for the PHP 7.4 run. The CI jobs for integration and e2e tests are not added yet.
+`@wordpress/scripts` and `@wordpress/env` need Node.js ≥ 22.22.2. `.wp-env.json` starts WordPress (latest), WooCommerce (latest stable) and the core plugin on PHP 8.3. Use `WP_ENV_PHP_VERSION=7.4` for the PHP 7.4 run. The CI job `Integration (wp-env)` runs the integration tests; e2e jobs come later.
 
 ### Integration tests
 
