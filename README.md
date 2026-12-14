@@ -3,7 +3,7 @@
 A family of free, GPL WordPress and WooCommerce plugins by [DEXTORA](https://dextora.agency/).
 One core plugin gives the shared admin, settings, log, diagnostics and PHP library. Each feature set is a separate wordpress.org plugin that requires the core.
 
-Status: **specification only**. There is no plugin code yet.
+Status: **phase 0**. Specification, CI skeleton ([docs/handbook/CI.md](docs/handbook/CI.md)) and a minimal core plugin skeleton in `plugins/dextora/`.
 
 ## Plugins
 
@@ -35,6 +35,7 @@ All plugins are free in full: no Pro version, no locked features. Updates come o
 | [docs/handbook/MODULE-API.md](docs/handbook/MODULE-API.md) | The contract for module authors, with PHP examples |
 | [docs/handbook/SECURITY.md](docs/handbook/SECURITY.md) | Security gates G0–G5 and secure coding rules |
 | [docs/handbook/QUALITY.md](docs/handbook/QUALITY.md) | Platform minimums, standards, tests, CI matrix, release and wordpress.org checklists, docs site plan |
+| [docs/handbook/CI.md](docs/handbook/CI.md) | Workflows, the gate of each check, required status checks, gate proof |
 | [docs/handbook/UI.md](docs/handbook/UI.md) | Admin UI technology, principles, screens, components, accessibility (visuals in Figma) |
 | [docs/handbook/I18N.md](docs/handbook/I18N.md) | Text domains, translation workflow |
 | [docs/handbook/TELEMETRY.md](docs/handbook/TELEMETRY.md) | Opt-in telemetry: consent, data allowlist, transport, tests |
@@ -55,8 +56,8 @@ All modules, wave-3 candidates and skipped niches: [docs/MODULES-REGISTRY.md](do
 
 | File | Plugin | Status |
 |---|---|---|
-| [docs/threat-models/core.md](docs/threat-models/core.md) | `dextora` (core) | G0: awaiting owner approval |
-| [docs/threat-models/ua-b2b.md](docs/threat-models/ua-b2b.md) | `dextora-ua-b2b` | G0: awaiting owner approval |
+| [docs/threat-models/core.md](docs/threat-models/core.md) | `dextora` (core) | G0: approved by the owner on 2026-12-14 |
+| [docs/threat-models/ua-b2b.md](docs/threat-models/ua-b2b.md) | `dextora-ua-b2b` | G0: approved by the owner on 2026-12-14 |
 
 ### Decisions, plan, questions
 

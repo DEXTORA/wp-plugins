@@ -1,0 +1,16 @@
+{
+	"hooks": [
+		{
+			"name": "before_woocommerce_init",
+			"file": "woocommerce/includes/class-woocommerce.php",
+			"type": "action",
+			"doc": {
+				"description": "Fires before WooCommerce init. Plugins declare feature compatibility (HPOS, cart and checkout blocks) here.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 0
+		}
+	]
+}

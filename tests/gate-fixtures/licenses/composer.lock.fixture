@@ -1,0 +1,25 @@
+{
+    "_readme": [
+        "Gate fixture (license allowlist): a shipped package with a proprietary license. Must FAIL."
+    ],
+    "content-hash": "0",
+    "packages": [
+        {
+            "name": "acme/closed-sdk",
+            "version": "1.0.0",
+            "type": "library",
+            "license": [
+                "proprietary"
+            ]
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {},
+    "platform-dev": {},
+    "plugin-api-version": "2.6.0"
+}

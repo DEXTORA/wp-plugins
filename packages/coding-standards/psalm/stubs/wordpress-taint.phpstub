@@ -1,0 +1,162 @@
+<?php
+/**
+ * Taint annotations for WordPress functions (SECURITY.md G1).
+ *
+ * humanmade/psalm-plugin-wordpress gives the WordPress stubs, but it does not mark
+ * the WordPress escaping and sanitising functions as taint escapes, and it does not
+ * mark the wpdb query methods as SQL sinks. These stubs add that information.
+ *
+ * Rules:
+ * - An escape function keeps the taint flow from its input to its return value
+ *   (@psalm-flow) and removes only the taint kinds that it really escapes.
+ * - Never add a broad escape for convenience; it hides real findings.
+ *
+ * @package Dextora
+ */
+
+/**
+ * @psalm-flow ($text) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function esc_html( $text ): string {}
+
+/**
+ * @psalm-flow ($text) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function esc_attr( $text ): string {}
+
+/**
+ * @psalm-flow ($text) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function esc_textarea( $text ): string {}
+
+/**
+ * @psalm-flow ($text) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function esc_js( $text ): string {}
+
+/**
+ * @psalm-flow ($url) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function esc_url( $url, $protocols = null, $_context = 'display' ): string {}
+
+/**
+ * @psalm-flow ($text, $domain) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function esc_html__( $text, $domain = 'default' ): string {}
+
+/**
+ * @psalm-flow ($text, $domain) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function esc_attr__( $text, $domain = 'default' ): string {}
+
+/**
+ * @psalm-flow ($content) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function wp_kses( $content, $allowed_html, $allowed_protocols = array() ): string {}
+
+/**
+ * @psalm-flow ($data) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function wp_kses_post( $data ): string {}
+
+/**
+ * @psalm-flow ($data) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function wp_kses_data( $data ): string {}
+
+/**
+ * Strips tags and line breaks; quotes stay.
+ *
+ * @psalm-flow ($str) -> return
+ * @psalm-taint-escape html
+ */
+function sanitize_text_field( $str ): string {}
+
+/**
+ * Strips tags; quotes and line breaks stay.
+ *
+ * @psalm-flow ($str) -> return
+ * @psalm-taint-escape html
+ */
+function sanitize_textarea_field( $str ): string {}
+
+/**
+ * Keeps only a-z, 0-9, "_" and "-".
+ *
+ * @psalm-flow ($key) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ * @psalm-taint-escape sql
+ */
+function sanitize_key( $key ): string {}
+
+/**
+ * Returns a non-negative integer: no taint can pass.
+ */
+function absint( $maybeint ): int {}
+
+/**
+ * @psalm-flow ($data) -> return
+ * @psalm-taint-escape sql
+ */
+function esc_sql( $data ) {}
+
+/**
+ * Removes slashes only; the taint stays.
+ *
+ * @psalm-flow ($value) -> return
+ */
+function wp_unslash( $value ) {}
+
+class wpdb {
+	/**
+	 * @psalm-flow ($query, $args) -> return
+	 * @psalm-taint-escape sql
+	 */
+	public function prepare( $query, ...$args ) {}
+
+	/**
+	 * @psalm-taint-sink sql $query
+	 */
+	public function query( $query ) {}
+
+	/**
+	 * @psalm-taint-sink sql $query
+	 */
+	public function get_results( $query = null, $output = OBJECT ) {}
+
+	/**
+	 * @psalm-taint-sink sql $query
+	 */
+	public function get_row( $query = null, $output = OBJECT, $y = 0 ) {}
+
+	/**
+	 * @psalm-taint-sink sql $query
+	 */
+	public function get_col( $query = null, $x = 0 ) {}
+
+	/**
+	 * @psalm-taint-sink sql $query
+	 */
+	public function get_var( $query = null, $x = 0, $y = 0 ) {}
+}

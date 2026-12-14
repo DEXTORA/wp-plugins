@@ -1,0 +1,27 @@
+{
+	"name": "@dextora/wp-plugins",
+	"version": "0.0.0",
+	"private": true,
+	"description": "DEXTORA WordPress plugins monorepo. Workspace root: dev tools only, nothing here ships.",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=22.22.2"
+	},
+	"scripts": {
+		"lint:js": "wp-scripts lint-js . --max-warnings=0",
+		"lint:css": "wp-scripts lint-style \"plugins/**/*.{css,scss}\" --allow-empty-input",
+		"lint": "npm run lint:js && npm run lint:css",
+		"check:licenses": "node bin/check-licenses.mjs",
+		"wp-env": "wp-env"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^12.3.0",
+		"@wordpress/scripts": "^37.3.0"
+	},
+	"overrides": {
+		"ws@^8": "^8.23.0",
+		"js-yaml@^5": "^5.4.1",
+		"qs@^6": "^6.16.1",
+		"smol-toml@^1": "^1.9.0"
+	}
+}

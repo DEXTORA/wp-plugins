@@ -1,0 +1,8 @@
+{
+    "name": "dextora/gate-fixture-audit",
+    "description": "Gate fixture (dependency audit). Must FAIL.",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "guzzlehttp/psr7": "1.8.0"
+    }
+}

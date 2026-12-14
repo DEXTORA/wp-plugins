@@ -1,0 +1,10 @@
+# Gate fixture (workflow lint): action pinned to a tag, no permissions, no timeout. Must FAIL.
+name: Unpinned
+on:
+  pull_request_target:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "${{ github.event.pull_request.title }}"

@@ -1,0 +1,39 @@
+# DEXTORA Semgrep rules (SECURITY.md G1 "Pattern scan", §9 secure coding rules).
+rules:
+  - id: dextora-no-unserialize
+    languages: [php]
+    severity: ERROR
+    message: >-
+      Do not call unserialize() or maybe_unserialize(). Use json_decode() with a depth limit
+      (SECURITY.md §9 rule 4).
+    pattern-either:
+      - pattern: unserialize(...)
+      - pattern: maybe_unserialize(...)
+
+  - id: dextora-no-eval
+    languages: [php]
+    severity: ERROR
+    message: Do not use eval() or create_function() (SECURITY.md §9 rule 4).
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: create_function(...)
+
+  - id: dextora-no-request-superglobal
+    languages: [php]
+    severity: ERROR
+    message: >-
+      Do not read $_REQUEST. Read $_GET or $_POST explicitly, with a nonce and a capability check
+      (SECURITY.md §9 rule 1).
+    pattern: $_REQUEST
+
+  - id: dextora-safe-remote-request
+    languages: [php]
+    severity: ERROR
+    message: >-
+      Use wp_safe_remote_get/post/head/request() (or the core HTTP service). The safe functions
+      block private and link-local targets (SECURITY.md §9 rule 8).
+    pattern-either:
+      - pattern: wp_remote_get(...)
+      - pattern: wp_remote_post(...)
+      - pattern: wp_remote_head(...)
+      - pattern: wp_remote_request(...)

@@ -1,0 +1,9 @@
+# gitleaks config (SECURITY.md G1 "Secrets"): the default rules plus one path allowlist.
+title = "DEXTORA gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Deliberate fake secrets for bin/gate-proof.sh (not real credentials)"
+paths = ['''^tests/gate-fixtures/''']

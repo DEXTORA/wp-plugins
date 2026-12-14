@@ -1,0 +1,53 @@
+# Gate G1 (SECURITY.md §4): Semgrep pattern scan with registry packs and DEXTORA rules.
+# Runs "semgrep scan" (no Semgrep cloud account or token).
+name: Semgrep
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: semgrep-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    container:
+      # Pinned by digest; Dependabot does not update it (update tag and digest together).
+      image: semgrep/semgrep:1.189.0@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Gate proof: the DEXTORA rules must block their fixture (tests/gate-fixtures/semgrep).
+      - name: Gate proof (DEXTORA rules block the fixture)
+        run: |
+          mkdir -p "$RUNNER_TEMP/fixture"
+          cp tests/gate-fixtures/semgrep/* "$RUNNER_TEMP/fixture/"
+          if semgrep scan --metrics=off --error --severity ERROR \
+            --config packages/coding-standards/semgrep/ "$RUNNER_TEMP/fixture"; then
+            echo "::error::The DEXTORA Semgrep rules did not block the gate fixture."
+            exit 1
+          fi
+      # 0 findings at error level (SECURITY.md G1). .semgrepignore skips tests/gate-fixtures/.
+      - name: Scan
+        run: |
+          semgrep scan --metrics=off --error --severity ERROR \
+            --config p/php \
+            --config p/wordpress \
+            --config p/secrets \
+            --config p/owasp-top-ten \
+            --config p/github-actions \
+            --config packages/coding-standards/semgrep/ \
+            .

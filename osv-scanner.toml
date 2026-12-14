@@ -1,0 +1,46 @@
+# OSV-Scanner config for the root lock files (SECURITY.md G1 "Dependencies").
+# Pass rule: 0 high or critical. A moderate or low finding needs an issue, not a block.
+# OSV-Scanner has no severity threshold, so each accepted moderate or low finding is listed
+# here with a reason and an end date. All entries below are in dev-only npm tooling of
+# @wordpress/scripts (nothing ships); the fix needs a major version of the parent package.
+# Review the list when Dependabot updates @wordpress/scripts or before the end date.
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-03-14T00:00:00Z
+reason = "Moderate or low, dev-only (css-what via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = 2027-03-14T00:00:00Z
+reason = "Moderate or low, dev-only (css-what via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-03-14T00:00:00Z
+reason = "Moderate or low, dev-only (css-what via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+ignoreUntil = 2027-03-14T00:00:00Z
+reason = "Moderate or low, dev-only (glob via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-03-14T00:00:00Z
+reason = "Moderate or low, dev-only (glob via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+
+[[IgnoredVulns]]
+id = "GHSA-238p-pmpm-9mq7"
+ignoreUntil = 2027-03-14T00:00:00Z
+reason = "Moderate or low, dev-only (katex via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2027-03-14T00:00:00Z
+reason = "Moderate or low, dev-only (minimatch via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2027-03-14T00:00:00Z
+reason = "Moderate or low, dev-only (minimatch via @wordpress/scripts), not shipped; fix needs a major update of the parent package."

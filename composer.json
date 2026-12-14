@@ -1,0 +1,54 @@
+{
+    "name": "dextora/wp-plugins",
+    "description": "DEXTORA WordPress plugins monorepo. Workspace root: dev tools only, nothing here ships.",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require-dev": {
+        "brain/monkey": "^2.6",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "php-stubs/woocommerce-stubs": "^11.3",
+        "php-stubs/wordpress-stubs": "^6.9 || ^7.0",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^9.6",
+        "squizlabs/php_codesniffer": "^3.13",
+        "symfony/yaml": "^5.4",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "wp-coding-standards/wpcs": "^3.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Dextora\\Core\\": "plugins/dextora/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Dextora\\Core\\Tests\\Unit\\": "plugins/dextora/tests/unit/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
+        },
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint:php": "bin/php-lint.sh plugins",
+        "phpcs": "phpcs",
+        "phpstan": [
+            "phpstan analyse --no-progress --memory-limit=1G",
+            "bin/phpstan-security.sh"
+        ],
+        "psalm": "packages/coding-standards/psalm/vendor/bin/psalm --no-cache --taint-analysis",
+        "test": "phpunit",
+        "check:suppressions": "php bin/check-suppressions.php",
+        "check:workflows": "php bin/check-workflows.php",
+        "check:licenses": "node bin/check-licenses.mjs",
+        "gate-proof": "bin/gate-proof.sh"
+    }
+}

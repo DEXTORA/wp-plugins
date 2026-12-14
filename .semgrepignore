@@ -1,0 +1,7 @@
+# Paths that Semgrep does not scan in a normal run.
+vendor/
+node_modules/
+build/
+coverage/
+# Deliberately bad code for bin/gate-proof.sh.
+tests/gate-fixtures/
