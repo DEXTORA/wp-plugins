@@ -9,7 +9,7 @@
 | Core API | `1.x` minimum |
 | Roadmap phase | 10 (ADR 0008) |
 | Supports DEXTORA service | Online stores: https://dextora.agency/en/services/online-stores/ |
-| Threat model (G0) | `docs/modules/ua-nbu-pricing-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/threat-models/ua-nbu-pricing.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).

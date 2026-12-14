@@ -9,7 +9,7 @@
 | Core API | `1.0` minimum (+ minor additions if needed) |
 | Roadmap phase | 3 |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/modules/ua-installments-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/threat-models/ua-installments.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).

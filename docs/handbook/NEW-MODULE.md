@@ -14,7 +14,7 @@ Use this checklist for every new DEXTORA plugin. Do the steps in order. Do not s
 ## Step 2 — Spec and threat model (gate G0)
 
 - [ ] Copy [templates/module-spec.md](templates/module-spec.md) to `docs/modules/<id>.md`. Fill every section.
-- [ ] Copy [templates/threat-model.md](templates/threat-model.md) to `docs/modules/<id>-threat-model.md`. Fill it.
+- [ ] Copy [templates/threat-model.md](templates/threat-model.md) to `docs/threat-models/<id>.md`. Fill it.
 - [ ] Add the module's open questions to [../OPEN-QUESTIONS.md](../OPEN-QUESTIONS.md).
 - [ ] Add sources to [../SOURCES.md](../SOURCES.md).
 - [ ] Owner approves the spec and the threat model (pull request review). G0 passes.

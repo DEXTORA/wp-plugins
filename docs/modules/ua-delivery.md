@@ -9,7 +9,7 @@
 | Core API | `1.x` minimum |
 | Roadmap phase | 4 |
 | Supports DEXTORA service | Online stores (order → payment → receipt → waybill → CRM): https://dextora.agency/en/services/online-stores/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/modules/ua-delivery-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/threat-models/ua-delivery.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).

@@ -10,7 +10,7 @@
 | WooCommerce minimum | 9.9 (conditional fields in the block checkout, see §4.2) |
 | Roadmap phase | 1 |
 | Supports DEXTORA service | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/modules/ua-b2b-threat-model.md` (to write before code) |
+| Threat model (G0) | [../threat-models/ua-b2b.md](../threat-models/ua-b2b.md) (G0 status: awaiting owner approval) |
 | Status | Draft (v1.0 scope §2–§15; v1.x addition §16) |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).
@@ -49,7 +49,7 @@ Ukrainian shops sell to companies (ТОВ, ПП) and to individual entrepreneurs
 | `fields_enabled` | toggle | on | Business fields at checkout. |
 | `vat_field` | toggle | off | Show the optional VAT payer number field. |
 | `phone_check` | select: off / validate / validate + mask | validate + mask | Mask only in classic checkout. |
-| `supplier_name` | text (max 140) | — | Legal name of the seller. Required for invoices. |
+| `supplier_name` | text (max 140) | — | Legal name of the seller. Required for invoices. Section `supplier` (see below). |
 | `supplier_code` | edrpou or rnokpp | — | Checksum checked. |
 | `supplier_iban` | iban | — | UA, 29 characters, mod-97 check. |
 | `supplier_bank` | text | — | Bank name. |
@@ -67,6 +67,8 @@ Ukrainian shops sell to companies (ТОВ, ПП) and to individual entrepreneurs
 | `qr_format` | select: 002 / 003 | 002 | See §7.4 and open question 3. |
 | `qr_enabled` | toggle | on | |
 | `credit_footer` | toggle | off | Optional "Made with DEXTORA" footer on the PDF (guideline 10 [S1]: off by default). |
+
+Section `supplier` (`supplier_name`, `supplier_code`, `supplier_iban`, `supplier_bank`): `capability` = `manage_options`, `audit` = `true` (MODULE-API.md §6.1). A shop manager sees these fields read-only. Every change writes a log line and sends an e-mail to the site admin address. Reason: a changed IBAN sends the buyers' money to another account ([../threat-models/ua-b2b.md](../threat-models/ua-b2b.md) AC-B2B-13). The invoice box marks open invoices "outdated" when these details differ from the details at generation.
 
 Gateway settings (WooCommerce > Settings > Payments): enable, title, description, instructions, order status after checkout (default "On hold").
 
@@ -98,7 +100,11 @@ Gateway settings (WooCommerce > Settings > Payments): enable, title, description
 - Thank-you page: invoice download button and payment details block (text same as the invoice).
 - My Account > Orders: "Invoice" action for orders with an invoice.
 - E-mails: PDF attachment on "Order on-hold" and "Customer invoice / Order details" e-mails (setting per e-mail).
-- Download URL: `?dextora-ua-b2b-invoice=<order id>&key=<order key>` for guests, or a capability check for logged-in users. No direct file URL.
+- Download URL: `?dextora-ua-b2b-invoice=<order id>&exp=<unix time>&sig=<signature>`. No direct file URL. No bare order key in the URL (SECURITY.md §9 rule 16).
+  - Guest: `sig` = `HMAC-SHA256( order_id | order_key | exp )` with the module secret `link_key` (random, made at activation, kept in the secrets store). Compare with `hash_equals()`. Expiry: 24 hours (proposal; owner confirms). The thank-you page and My Account make a fresh link on each view. E-mails carry the PDF as an attachment, not a link.
+  - Logged-in: the user is the order customer, or has `edit_shop_orders`.
+  - Response headers: `Content-Type: application/pdf`, `Content-Disposition: attachment` with a sanitised file name, `X-Content-Type-Options: nosniff`, `Cache-Control: private, no-store`.
+  - Failed checks count per IP; HTTP 429 after the limit.
 
 ## 5. Admin behaviour
 
@@ -219,9 +225,11 @@ Choice: **dompdf 3.x** [S28].
 Rules:
 
 - Bundle dompdf with Strauss and a module prefix (`Dextora\B2B\Vendor\…`), so that another plugin with dompdf does not conflict [S29].
-- Options: `isRemoteEnabled = false`, `isPhpEnabled = false`, `isJavascriptEnabled = false`, `chroot` = the module template folder.
+- Options: `isRemoteEnabled = false`, `isPhpEnabled = false`, `isJavascriptEnabled = false`.
+- `chroot` = a dedicated temporary folder per render (random name, outside the public invoice folder). The module puts into it only the rendered template and validated copies of the logo and signature images. It deletes the folder after the render.
 - The template is a PHP file. Every value is escaped with `esc_html()`. No user HTML goes into the template.
-- Logo and signature images are read from the local file of the attachment, never by URL.
+- Logo and signature: read the local file of the attachment, never a URL. Check the type by content (PNG or JPEG), size and pixel dimensions, then re-encode the image (no metadata) into the temporary folder. Refuse stream wrappers (`phar://`, `file://`).
+- Fonts: only the bundled fonts; no `@font-face` in the template; the font cache is not in a public folder.
 - Font: DejaVu Sans with subsetting.
 
 ## 8. Callbacks and webhooks
@@ -241,7 +249,7 @@ None.
 | Files | `wp-content/uploads/dextora-ua-b2b/<random>/<hash>.pdf` | invoice PDF | yes |
 | Option | `dextora_ua_b2b_invoice_seq` | next number | no |
 
-Invoice folder: random name, `index.php` and deny rules, file names not guessable. Files are served only through the download endpoint (§4.3). Privacy: export and erase hooks cover the customer meta. Order meta stays with the order (accounting).
+Invoice folder: outside the web root when the host allows it; else a random folder name and random file names (at least 128 bits, not derived from order data) with `index.php`. Do not rely on `.htaccess` deny rules: Nginx ignores them. Diagnostics request a probe file directly and warn when the server serves it. Files are served only through the download endpoint (§4.3). Privacy: export and erase hooks cover the customer meta. Order meta stays with the order (accounting).
 
 Number sequence: increment in one SQL `UPDATE … SET option_value = option_value + 1` with a read inside a lock (`GET_LOCK`), or a small custom table with `AUTO_INCREMENT`. Decide in implementation; requirement: no duplicate numbers under parallel checkouts.
 
@@ -251,7 +259,8 @@ None. The QR code is generated locally. The URL inside the QR code (`bank.gov.ua
 
 ## 11. Security notes
 
-- Invoice download: order key or capability check; no direct file URL; rate limit per IP on failed keys.
+- Invoice download: signed link with expiry for guests, ownership or `edit_shop_orders` for logged-in users; no direct file URL; rate limit per IP on failed checks (§4.3).
+- Supplier bank details: `manage_options`, audit log line and admin e-mail on each change (§3).
 - No user-controlled HTML in the PDF (§7.6).
 - Media uploads for logo and signature: type by content, PNG or JPEG only.
 - Tax code values are digits only after sanitising; never output without escaping.

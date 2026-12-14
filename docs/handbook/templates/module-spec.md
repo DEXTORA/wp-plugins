@@ -16,7 +16,7 @@ Never invent API fields. When docs are not public, write "Docs not public" and l
 | Core API | `1.x` minimum |
 | Roadmap phase | <n> |
 | Supports DEXTORA service | <service name>: <page URL on dextora.agency> ([../BUSINESS-FIT.md](../BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/modules/<id>-threat-model.md` (from `handbook/templates/threat-model.md`) |
+| Threat model (G0) | `docs/threat-models/<id>.md` (from `handbook/templates/threat-model.md`) |
 | Status | Draft / Approved by owner |
 
 ## 1. Purpose

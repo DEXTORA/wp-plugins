@@ -10,7 +10,7 @@ Update this file when a data flow, an endpoint or an external service changes. T
 | Module | `dextora` (core plugin, core API 1.x) |
 | Version of this model | 1 |
 | Author / reviewer | DEXTORA team / owner or named security reviewer (SECURITY.md §3) |
-| Status | Draft |
+| Status | Draft. G0 status: **Awaiting owner approval** |
 | Scope | Core 1.0 deliverables of ROADMAP phase 1: admin shell, catalog, settings framework, secrets store, log and viewer, diagnostics and Site Health, onboarding wizard, opt-in telemetry, shared PHP library |
 | Related | [../handbook/ARCHITECTURE.md](../handbook/ARCHITECTURE.md), [../handbook/MODULE-API.md](../handbook/MODULE-API.md), [../handbook/SECURITY.md](../handbook/SECURITY.md), [../handbook/TELEMETRY.md](../handbook/TELEMETRY.md), ADR [0004](../decisions/0004-security-gates.md), [0007](../decisions/0007-opt-in-telemetry.md), [0009](../decisions/0009-owner-defaults-for-open-questions.md), [0010](../decisions/0010-geo-markets-in-slugs-and-catalog.md) |
 
@@ -203,7 +203,7 @@ Columns: Imp = impact, Lik = likelihood (rating scale at the top). "Enforced by"
 | 4-R | Repudiation | Install without trace | M | L | Log line with user id, slug, version, result | T-CORE-06 | L |
 | 4-I | Information disclosure | Upgrader output (paths, FTP prompts) leaks to the browser | L | M | Capture upgrader skin output; return a status code and a request id | §9 rule 13; T-CORE-19 | L |
 | 4-D | Denial of service | Parallel install requests or a half-installed plugin | M | L | One lock per slug (transient); WordPress upgrader maintenance mode | T-CORE-20 (I) | L |
-| 4-E | Elevation of privilege | Sub-site admin on multisite installs a plugin for the whole network, or a shop manager reaches the install route | H | M | Install and update only in network admin context on multisite and only with the capability there; sub-site admin sees "Ask the network administrator"; activation follows the WordPress network rules (ARCHITECTURE.md §7) | AC-CORE-03; T-CORE-21 (I, multisite) | L |
+| 4-E | Elevation of privilege | Sub-site admin on multisite installs a plugin for the whole network, or a shop manager reaches the install route | H | M | On multisite, catalog install, update and activation only for super admins; install and update only in network admin; sub-site admin sees "Ask the network administrator" | §9 rule 18; AC-CORE-03; T-CORE-21 (I, multisite) | L |
 
 ### Flow 5 — wordpress.org API and downloads
 
@@ -236,7 +236,7 @@ Columns: Imp = impact, Lik = likelihood (rating scale at the top). "Enforced by"
 | 7-R | Repudiation | Log cleared without trace | M | L | A "log cleared" line (user id, module, row count) is written after the clear | T-CORE-06 | L |
 | 7-I | Information disclosure | Shop manager or customer reads the log | M | M | Log routes need `manage_options` (ARCHITECTURE.md §9) | G1 negative tests; T-CORE-03 | L |
 | 7-I2 | Information disclosure | Stored XSS in the viewer or the detail drawer (AC-CORE-04) | H | M | React text nodes only; no `dangerouslySetInnerHTML`, no `innerHTML` (lint rule); JSON context shown with `JSON.stringify` in a `<pre>` as text | CodeQL; ESLint rule; T-CORE-29 (E) | L |
-| 7-I3 | Information disclosure | CSV export carries formulas (`=HYPERLINK(...)`) that run in a spreadsheet (AC-CORE-05) | M | M | Prefix cells that start with `=`, `+`, `-`, `@`, tab or CR with `'`; export redacted rows only | T-CORE-30 (U) | L |
+| 7-I3 | Information disclosure | CSV export carries formulas (`=HYPERLINK(...)`) that run in a spreadsheet (AC-CORE-05) | M | M | Prefix cells that start with `=`, `+`, `-`, `@`, tab or CR with `'`; export redacted rows only | §9 rule 17; T-CORE-30 (U) | L |
 | 7-D | Denial of service | Export of 50,000 rows with large context exhausts memory | L | M | Stream the CSV in pages; row cap per export | T-CORE-31 | L |
 | 7-E | Elevation of privilege | n/a: read-only flow; write path covered by 7-S | — | — | — | — | — |
 
@@ -314,7 +314,7 @@ Template cases AC-1 … AC-3 are about provider callbacks. The core has no callb
 |---|---|---|---|
 | AC-CORE-01 | CSRF on module install, activate or update: a page that the admin visits sends the catalog request | 403, no plugin installed or activated, no files written | T-CORE-17 |
 | AC-CORE-02 | Admin request with a slug that is not in the catalog (`hello-dolly`, `../x`, a URL) | 400, nothing downloaded | T-CORE-18 |
-| AC-CORE-03 | Sub-site admin on multisite uses the catalog to install or network-activate a plugin | 403 on the sub-site; install only in network admin for super admins | T-CORE-21 |
+| AC-CORE-03 | Sub-site admin on multisite uses the catalog to install, update or activate a plugin | 403; catalog actions only for super admins; install and update only in network admin | T-CORE-21 |
 | AC-CORE-04 | Stored XSS in the log viewer: `<img src=x onerror=alert(1)>` in a provider error, user agent or form field reaches a log line | Shown as text in the table, the drawer and the CSV; no script runs | T-CORE-29 |
 | AC-CORE-05 | CSV export cell starts with `=HYPERLINK(...)` | Cell prefixed with `'` | T-CORE-30 |
 | AC-CORE-06 | Secrets leak through "Copy support report" or the diagnostics screen | Known test secret, salts, key, e-mail, phone, domain absent from the report | T-CORE-35 |
@@ -345,6 +345,7 @@ Template cases AC-1 … AC-3 are about provider callbacks. The core has no callb
 
 | Item | Value |
 |---|---|
+| G0 status | Awaiting owner approval |
 | Approval | Pending: owner or named security reviewer (SECURITY.md §3) |
 | Pull request | Pending |
 | Next review | When a flow, an endpoint or an external service of the core changes |
@@ -370,7 +371,7 @@ Each requirement is testable. The test runs in CI (G1) unless the "Gate" column 
 | SR-CORE-13 | The registry rejects a manifest with a missing required field or a wrong type, and does not boot a module with an incompatible `core_api`. | T-CORE-13 | U | G1 |
 | SR-CORE-14 | A module `boot()` that throws does not break wp-admin, the front or other modules. | T-CORE-15: fixture module that throws; e2e opens admin and checkout | I, E | G1 |
 | SR-CORE-15 | Manifest strings are rendered as text. Manifest URLs pass `esc_url()` and must be https. The icon path must resolve inside the module folder. | T-CORE-16 | U, E | G1 |
-| SR-CORE-16 | Catalog actions accept only slugs from the static catalog JSON. Each action checks its own capability (`install_plugins`, `activate_plugins`, `update_plugins`) and a nonce. On multisite, install and update run only in network admin. | T-CORE-17, T-CORE-18, T-CORE-21 | I | G1 |
+| SR-CORE-16 | Catalog actions accept only slugs from the static catalog JSON. Each action checks its own capability (`install_plugins`, `activate_plugins`, `update_plugins`) and a nonce. On multisite, install, update and activation are only for super admins, and install and update run only in network admin (SECURITY.md §9 rule 18). Settings, secrets and log rows are read and written only for the current blog id. | T-CORE-17, T-CORE-18, T-CORE-21 | I | G1 |
 | SR-CORE-17 | The support report is built from an allowlist (versions, module ids, check codes and states, last 50 redacted log lines). It contains no option dump, no constants, no server variables, no domain, no e-mail. | T-CORE-35: site with known domain, e-mails, secrets, salts → none in the report | I | G2 |
 | SR-CORE-18 | Package downloads go only to hosts in the wordpress.org allowlist over HTTPS with certificate check. | T-CORE-22: fake `plugins_api` answer with another host → refused | I | G1 |
 | SR-CORE-19 | The core makes no outbound request on page load. Catalog data is fetched only on the catalog screen, cached 12 hours. | T-CORE-24 = G1 "No phoning home" HTTP spy over the e2e run | E | G1 |
@@ -399,5 +400,5 @@ Each requirement is testable. The test runs in CI (G1) unless the "Gate" column 
 | SR-CORE-42 | The diagnostics screen shows the text "DEXTORA never asks for keys or passwords" next to "Copy support report". | T-CORE-34 | E | G1 |
 | SR-CORE-43 | "Show the last sent report" shows the exact stored payload. | T-CORE-38 | I | G1 |
 | SR-CORE-44 | Telemetry posts only to the constant endpoint host over HTTPS, with timeout 5 s, `blocking => false` and no retries. | T-CORE-40 | U | G1 |
-| SR-CORE-45 | The settings schema supports a `capability` key per section that is stricter than the module capability. The REST route rejects a save that changes a field of that section without the stricter capability. Needs an update of MODULE-API.md §6 (core API 1.0). | T-CORE-54: shop manager saves a `manage_options` section → 403; other sections save | I | G1 |
+| SR-CORE-45 | The settings schema supports `capability` and `audit` per section (MODULE-API.md §6.1). The REST route rejects (403, nothing saved) a save that changes a field of a section without its capability. The UI shows a locked section read-only. An audited change writes `core.settings.audit` and e-mails the site admin address without full values. | T-CORE-54: shop manager changes a `manage_options` section → 403, nothing saved; unchanged locked section + other sections save; audit log line and e-mail (mail catcher) without full values | I | G1 |
 | SR-CORE-46 | Core validators and the NBU QR payload builder (ADR 0009): EDRPOU and RNOKPP checksums [S21][S22]; IBAN `UA` + 29 characters + mod-97; QR fields typed, CR/LF/control characters removed, field limits and the 475-byte payload limit for format 002 [S20], amount as `UAH` + shortest form from minor units, UAH only, Base64URL without padding. | T-CORE-55: unit vectors of ua-b2b.md §13 + hostile inputs (LF, NUL, over-long, non-UAH) | U | G1 |
