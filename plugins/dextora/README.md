@@ -3,7 +3,7 @@
 The core plugin of the DEXTORA family: admin shell, module catalog, settings, log and diagnostics.
 Architecture and the module contract: [docs/handbook/ARCHITECTURE.md](../../docs/handbook/ARCHITECTURE.md), [docs/handbook/MODULE-API.md](../../docs/handbook/MODULE-API.md).
 
-Status: phase 1 backend (core API 1.0). Module registry, settings, secrets, log, diagnostics, catalog, onboarding and telemetry consent, with REST routes under `dextora/v1`. The React admin UI comes in a later PR. Contract details: [ADR 0011](../../docs/decisions/0011-core-api-1-0-contract-details.md), catalog: [ADR 0012](../../docs/decisions/0012-catalog-wordpress-org-query.md).
+Status: phase 1 backend (core API 1.0). Module registry, settings, secrets, log, diagnostics, catalog, onboarding and telemetry consent, with REST routes under `dextora/v1`. The React admin UI comes in a later PR. Contract details: [ADR 0013](../../docs/decisions/0013-core-api-1-0-contract-details.md), catalog: [ADR 0012](../../docs/decisions/0012-catalog-wordpress-org-query.md).
 
 ## Layout
 
@@ -34,8 +34,11 @@ Integration tests need Docker; see "Integration tests" in [CI.md](../../docs/han
 
 ## Translations
 
-Regenerate `languages/dextora.pot` after string changes (WP-CLI with the i18n command):
+Regenerate `languages/dextora.pot` after string changes. WP-CLI `i18n` comes from Composer (dev dependency):
 
 ```sh
-wp i18n make-pot plugins/dextora plugins/dextora/languages/dextora.pot --domain=dextora --exclude=tests,vendor,node_modules,build
+composer make-pot
+composer check:pot
 ```
+
+CI job "POT up to date" fails when the file is out of date.
