@@ -51,6 +51,13 @@ All plugins are free in full: no Pro version, no locked features. Updates come o
 
 All modules, wave-3 candidates and skipped niches: [docs/MODULES-REGISTRY.md](docs/MODULES-REGISTRY.md).
 
+### Threat models (gate G0)
+
+| File | Plugin | Status |
+|---|---|---|
+| [docs/threat-models/core.md](docs/threat-models/core.md) | `dextora` (core) | Draft, waits for owner approval |
+| [docs/threat-models/ua-b2b.md](docs/threat-models/ua-b2b.md) | `dextora-ua-b2b` | Draft, waits for owner approval |
+
 ### Decisions, plan, questions
 
 - [docs/decisions/](docs/decisions/) — ADR 0001–0010 (owner decisions of 2026-12-14; geo slugs: ADR 0010)
