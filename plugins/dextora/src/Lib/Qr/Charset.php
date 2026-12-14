@@ -211,11 +211,7 @@ final class Charset {
 				throw new \InvalidArgumentException( 'Byte outside the NBU QR set.' );
 			}
 
-			$char = mb_chr( $code_point, 'UTF-8' );
-			if ( false === $char ) {
-				throw new \InvalidArgumentException( 'Byte outside the NBU QR set.' );
-			}
-			$text .= $char;
+			$text .= self::utf8_char( $code_point );
 		}
 
 		return $text;
@@ -269,9 +265,42 @@ final class Charset {
 
 		$points = array();
 		foreach ( $chars as $char ) {
-			$points[] = (int) mb_ord( $char, 'UTF-8' );
+			$points[] = self::utf8_ord( $char );
 		}
 
 		return $points;
+	}
+
+	/**
+	 * UTF-8 character of a code point. mb_chr() is not used: Plugin Check counts it as a
+	 * WordPress 7.1 polyfill and the plugin supports older WordPress versions.
+	 *
+	 * @param int $code_point Unicode code point.
+	 * @throws \InvalidArgumentException When mbstring cannot convert the code point.
+	 */
+	private static function utf8_char( int $code_point ): string {
+		$utf32 = chr( ( $code_point >> 24 ) & 0xFF ) . chr( ( $code_point >> 16 ) & 0xFF ) . chr( ( $code_point >> 8 ) & 0xFF ) . chr( $code_point & 0xFF );
+		$char  = mb_convert_encoding( $utf32, 'UTF-8', 'UTF-32BE' );
+		if ( ! is_string( $char ) || '' === $char ) {
+			throw new \InvalidArgumentException( 'Byte outside the NBU QR set.' );
+		}
+
+		return $char;
+	}
+
+	/**
+	 * Code point of one UTF-8 character (mb_ord() is not used, see utf8_char()).
+	 *
+	 * @param string $char One UTF-8 character.
+	 * @throws \InvalidArgumentException When mbstring cannot convert the character.
+	 */
+	private static function utf8_ord( string $char ): int {
+		$bytes = mb_convert_encoding( $char, 'UTF-32BE', 'UTF-8' );
+		$parts = is_string( $bytes ) && 4 === strlen( $bytes ) ? unpack( 'N', $bytes ) : false;
+		if ( ! is_array( $parts ) || ! isset( $parts[1] ) || ! is_int( $parts[1] ) ) {
+			throw new \InvalidArgumentException( 'Text is not valid UTF-8.' );
+		}
+
+		return $parts[1];
 	}
 }

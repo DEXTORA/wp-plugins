@@ -49,6 +49,7 @@ Result:
 - Not allowed: "WayForPay for WooCommerce by DEXTORA". The name starts with the WayForPay trademark.
 - Allowed: "DEXTORA Payments for WayForPay". The slug starts with `dextora-`.
 - The WooCommerce trademark guidelines [S9] say: "Use your distinctive product name immediately preceding the use of 'compatible with WooCommerce' or 'for WooCommerce.'" Our names start with DEXTORA, so "… for WooCommerce" at the end is acceptable when the owner wants it.
+- Owner decision 2026-12-14: the core plugin shows the name "DEXTORA for WooCommerce". The slug stays `dextora`.
 
 The final names are an owner decision (OPEN-QUESTIONS.md).
 

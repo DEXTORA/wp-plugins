@@ -11,7 +11,7 @@ faq:
   - q: "Do I need WooCommerce for the core?"
     a: "No. The core works without WooCommerce. Store modules, for example B2B invoices or payment methods, require WooCommerce 9.9 or later."
   - q: "Why do I need the core for a module?"
-    a: "Each module is a separate plugin that requires the core. The core gives the shared menu, settings, encrypted secrets, the event log and diagnostics. WordPress 6.5 or later does not activate a module while the core is not active."
+    a: "Each module is a separate plugin that requires the core. The core gives the shared menu, settings, encrypted secrets, the event log and diagnostics. WordPress 6.6 or later does not activate a module while the core is not active."
   - q: "Does the core send data from my site to DEXTORA?"
     a: "Only after an administrator clicks Allow for anonymous usage data. Before that, the core makes no request to a DEXTORA server. The data has no domain, no e-mails, no customer or order data and no keys. You can turn it off at any time in DEXTORA > Settings."
   - q: "Where do updates come from?"

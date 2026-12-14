@@ -17,7 +17,7 @@ import { useState } from '@wordpress/element';
  * Internal dependencies
  */
 import config from '../config';
-import { copyText } from '../lib/clipboard';
+import { copyText } from '../lib/copy';
 import { reasonText } from '../lib/labels';
 import { moneyToText, textToMoney } from '../lib/settings';
 import SecretField from './SecretField';

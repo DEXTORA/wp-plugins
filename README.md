@@ -11,7 +11,7 @@ Status values: **In development** = code in this repo, not released; **Spec** = 
 
 | Plugin | Slug | What it does | Phase | Status |
 |---|---|---|---|---|
-| DEXTORA | `dextora` | Core: module catalog, settings framework, encrypted secrets, event log, diagnostics, onboarding, opt-in telemetry, shared PHP library | 1 | In development (0.1.0 backend, core API 1.0) |
+| DEXTORA for WooCommerce | `dextora` | Core: module catalog, settings framework, encrypted secrets, event log, diagnostics, onboarding, opt-in telemetry, shared PHP library | 1 | 0.1.0 release candidate (admin UI, core API 1.0) |
 | DEXTORA B2B for Ukraine | `dextora-ua-b2b` | EDRPOU / RNOKPP fields with checksums, company name, +380 phone check, invoice PDF with the NBU payment QR code | 1 | Spec (threat model approved, user docs draft) |
 | DEXTORA Payments for WayForPay | `dextora-wayforpay` | WayForPay gateway: hosted page, callbacks, refunds, HPOS, block checkout | 2 | Spec |
 | DEXTORA Installments for Ukraine | `dextora-ua-installments` | PrivatBank "Оплата частинами", monobank "Покупка частинами", A-Bank (when the API is available) | 3 | Spec |

@@ -15,7 +15,7 @@ import { useCallback, useEffect, useRef, useState } from '@wordpress/element';
  */
 import { get, send } from '../api';
 import config from '../config';
-import { copyText } from '../lib/clipboard';
+import { copyText } from '../lib/copy';
 import {
 	LEVELS,
 	cleanFilters,
@@ -624,7 +624,7 @@ export function EventLog() {
 						accessibleWhenDisabled
 						onClick={ () => setPage( page - 1 ) }
 					>
-						{ __( 'Previous', 'dextora' ) }
+						{ _x( 'Previous', 'log page', 'dextora' ) }
 					</Button>
 					<Button
 						variant="secondary"
@@ -632,7 +632,7 @@ export function EventLog() {
 						accessibleWhenDisabled
 						onClick={ () => setPage( page + 1 ) }
 					>
-						{ __( 'Next', 'dextora' ) }
+						{ _x( 'Next', 'log page', 'dextora' ) }
 					</Button>
 				</nav>
 			) }

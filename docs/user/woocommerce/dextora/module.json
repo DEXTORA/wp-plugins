@@ -3,8 +3,8 @@
 	"slug": "dextora",
 	"platform": "woocommerce",
 	"name": {
-		"uk": "DEXTORA",
-		"en": "DEXTORA"
+		"uk": "DEXTORA for WooCommerce",
+		"en": "DEXTORA for WooCommerce"
 	},
 	"short_description": {
 		"uk": "Ядро плагінів DEXTORA: спільне меню, каталог модулів, налаштування, журнал подій і діагностика для WordPress і WooCommerce.",
@@ -24,7 +24,7 @@
 	},
 	"version": "",
 	"requires": {
-		"wordpress": "6.5",
+		"wordpress": "6.6",
 		"php": "7.4",
 		"woocommerce": null,
 		"plugins": []

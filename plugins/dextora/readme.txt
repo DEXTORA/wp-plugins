@@ -1,7 +1,7 @@
-=== DEXTORA ===
+=== DEXTORA for WooCommerce ===
 Contributors: dextora
 Tags: woocommerce, diagnostics, site health, logging, settings
-Requires at least: 6.5
+Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.1.0
@@ -14,15 +14,18 @@ Free core for DEXTORA WooCommerce modules: module catalog, encrypted settings, e
 
 DEXTORA is the free core plugin of the DEXTORA plugin family for WordPress and WooCommerce. Each DEXTORA module is a separate plugin that requires this core. The core gives the modules one set of settings, encrypted secrets, an event log and diagnostics.
 
-This version has the core backend. The admin screens come in a later version.
+The core adds one "DEXTORA" menu to wp-admin with a dashboard, the module catalog, settings, the event log with diagnostics and a short setup wizard.
 
 = What the core does =
 
+* Dashboard: module status, problems to fix and the site check on one screen.
+* Module catalog with a market filter: the modules of your store country come first. Install and activate a module with one click.
+* Setup wizard: shop profile, module choice for your country and a checklist. You can skip it.
 * Module registration API with version checks (core API 1.0).
 * Settings with typed fields, per-section permissions and an audit e-mail for sensitive sections.
 * Encrypted secrets storage (libsodium). Secrets are never shown in full.
-* Event log with personal data redaction, retention of 7 to 90 days and CSV export.
-* Diagnostics, Site Health tests and a support report that you copy by hand. Nothing is sent automatically.
+* Event log with filters, entry details, personal data redaction, retention of 7 to 90 days and CSV export.
+* Diagnostics, Site Health tests and a support report that you copy with one button. Nothing is sent automatically.
 * Module catalog sorted by the store country.
 * Compatibility declaration for HPOS and for the cart and checkout blocks.
 
@@ -42,7 +45,7 @@ If you change the key or the salts later, enter the module secrets again.
 
 = Requirements =
 
-* WordPress 6.5 or later.
+* WordPress 6.6 or later.
 * PHP 7.4 or later.
 * WooCommerce 9.9 or later for the shop modules. The core works without WooCommerce.
 
@@ -111,6 +114,7 @@ Installation of a module from the catalog uses the standard WordPress installer 
 == Changelog ==
 
 = 0.1.0 =
+* Admin screens: dashboard, module catalog with a market filter, settings, event log and diagnostics, setup wizard.
 * Core backend: module registry (core API 1.0), settings, secrets, event log, diagnostics, Site Health tests, support report, module catalog, onboarding state.
 * REST API under `dextora/v1` for the admin screens.
 * HPOS and checkout blocks compatibility declaration.
