@@ -46,3 +46,6 @@ if ( class_exists( 'WC_Install' ) ) {
 	$GLOBALS['wp_roles'] = null;
 	wp_roles();
 }
+
+// The activation hook does not run in the test install: create the log table and the onboarding state.
+\Dextora\Core\Lifecycle\Activator::activate( false );
