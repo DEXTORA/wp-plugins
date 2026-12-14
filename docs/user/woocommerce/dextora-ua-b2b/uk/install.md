@@ -1,7 +1,7 @@
 ---
-title: "Установлення DEXTORA B2B для України"
+title: "Установлення DEXTORA B2B for Ukraine"
 nav_title: "Установлення"
-description: "Установіть і активуйте ядро DEXTORA та модуль DEXTORA B2B для України в магазині на WooCommerce."
+description: "Установіть і активуйте ядро DEXTORA та модуль DEXTORA B2B for Ukraine в магазині на WooCommerce."
 order: 10
 updated: "2026-12-14"
 applies_to: "unreleased"

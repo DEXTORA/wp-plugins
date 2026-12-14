@@ -3,7 +3,7 @@
 	"slug": "dextora-ua-b2b",
 	"platform": "woocommerce",
 	"name": {
-		"uk": "DEXTORA B2B для України",
+		"uk": "DEXTORA B2B for Ukraine",
 		"en": "DEXTORA B2B for Ukraine"
 	},
 	"short_description": {
@@ -19,8 +19,8 @@
 	},
 	"github_path": "plugins/dextora-ua-b2b",
 	"service_url": {
-		"uk": "TODO(owner)",
-		"en": "TODO(owner)"
+		"uk": "/uk/services/online-stores/",
+		"en": "/en/services/online-stores/"
 	},
 	"version": "",
 	"requires": {

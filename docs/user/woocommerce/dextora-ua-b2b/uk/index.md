@@ -1,5 +1,5 @@
 ---
-title: "DEXTORA B2B для України: огляд"
+title: "DEXTORA B2B for Ukraine: огляд"
 nav_title: "Огляд"
 description: "Поля для бізнес-покупців з перевіркою ЄДРПОУ і РНОКПП, перевірка номера +380 і рахунок на оплату в PDF з QR-кодом НБУ для WooCommerce."
 order: 1

@@ -1,7 +1,7 @@
 ---
-title: "DEXTORA B2B для України: зміни"
+title: "DEXTORA B2B for Ukraine: зміни"
 nav_title: "Зміни"
-description: "Усі випущені версії DEXTORA B2B для України та їхні зміни. Модуль заплановано, випуску ще немає."
+description: "Усі випущені версії DEXTORA B2B for Ukraine та їхні зміни. Модуль заплановано, випуску ще немає."
 order: 99
 updated: "2026-12-14"
 applies_to: "unreleased"

@@ -19,8 +19,8 @@
 	},
 	"github_path": "plugins/dextora",
 	"service_url": {
-		"uk": "TODO(owner)",
-		"en": "TODO(owner)"
+		"uk": "/uk/services/online-stores/",
+		"en": "/en/services/online-stores/"
 	},
 	"version": "",
 	"requires": {
