@@ -9,13 +9,13 @@ draft: true
 
 ## Onboarding wizard
 
-The wizard opens one time after the first activation. You can skip it. Open it again from the **Dashboard**.
+After the first activation, the **DEXTORA** dashboard shows the block "Set up DEXTORA". Click **Start setup**, or go to **DEXTORA > Getting started**. You can skip the wizard at any step.
 
 1. Read the welcome step.
 2. Check the store profile: the country, the currency and the checkout type. The wizard reads the country from the WooCommerce store address. Change the country if it is not correct.
 3. Select the modules for your store. The wizard proposes the modules for the store country. Nothing installs without your click.
-4. Set up each selected module in the embedded module form.
-5. Choose "Allow" or "No, thanks" on the step "Help improve DEXTORA". See [Anonymous usage data](guides/usage-data.md).
+4. Open the settings of each installed module from the list on the step "Set up modules".
+5. Read the step "Help improve DEXTORA". In this version the sharing is not active: **Allow** is not available, and the core sends no data. Click **No, thanks** to continue. See [Anonymous usage data](guides/usage-data.md).
 6. Finish the checklist.
 
 ## Core settings

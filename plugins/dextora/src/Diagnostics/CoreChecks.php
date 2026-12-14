@@ -26,7 +26,7 @@ final class CoreChecks {
 	 * Minimum versions (QUALITY.md §1).
 	 */
 	public const MIN_PHP = '7.4';
-	public const MIN_WP  = '6.5';
+	public const MIN_WP  = '6.6';
 	public const MIN_WC  = '9.9';
 
 	/**

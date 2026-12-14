@@ -28,4 +28,26 @@ module.exports = [
 			'no-console': 'off',
 		},
 	},
+	{
+		// Admin apps render every value as text (SR-CORE-22): no raw HTML sinks.
+		files: [ 'plugins/*/admin/**/*.js' ],
+		rules: {
+			'react/no-danger': 'error',
+			'no-restricted-syntax': [
+				'error',
+				{
+					selector:
+						'AssignmentExpression > MemberExpression.left[property.name=/^(innerHTML|outerHTML)$/]',
+					message:
+						'Do not write HTML strings into the DOM (SR-CORE-22).',
+				},
+				{
+					selector:
+						"CallExpression[callee.property.name='insertAdjacentHTML']",
+					message:
+						'Do not write HTML strings into the DOM (SR-CORE-22).',
+				},
+			],
+		},
+	},
 ];

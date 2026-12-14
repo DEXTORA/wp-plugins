@@ -184,6 +184,9 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run lint
+      # Admin app: unit tests of the UI logic, then a production build (UI.md §1).
+      - run: npm run test:js
+      - run: npm run build
 
   composer-audit:
     name: Composer audit

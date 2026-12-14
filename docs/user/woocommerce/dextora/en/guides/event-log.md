@@ -18,7 +18,7 @@ nav_title: "Event log"
 
 ## Find an event
 
-1. Go to **DEXTORA > Logs**.
+1. Go to **DEXTORA > Log and diagnostics**.
 2. Select the module in the filter.
 3. Select the level, for example `error`.
 4. Set the date range.

@@ -1,5 +1,6 @@
 # Paths that Semgrep does not scan in a normal run.
 vendor/
+vendor-prefixed/
 node_modules/
 build/
 coverage/

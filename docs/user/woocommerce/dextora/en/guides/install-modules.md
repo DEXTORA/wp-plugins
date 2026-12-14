@@ -21,7 +21,7 @@ nav_title: "Install modules"
 2. Find the module. Use the market filter or the category filters.
 3. Click **Install** on the module card. The core downloads the module only from wordpress.org.
 4. Click **Activate**.
-5. Click **Set up**.
+5. Click **Settings**.
 6. Fill in the module settings.
 7. Save the settings.
 
@@ -34,7 +34,7 @@ You need the WordPress capabilities `install_plugins` and `activate_plugins`.
 | Not installed | Click **Install**. |
 | Installed, inactive | Click **Activate**. |
 | Active, needs newer core | Update the DEXTORA core on the **Plugins** screen. |
-| Active, needs setup | Click **Set up** and fill in the settings. |
+| Active, needs setup | Click **Settings** and fill in the settings. |
 | Active, ready | Click **Settings** to change the settings. |
 | Active, not connected | Open the error from the log. See [Troubleshooting](../troubleshooting.md). |
 

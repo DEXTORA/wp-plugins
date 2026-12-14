@@ -34,7 +34,7 @@ DEXTORA is the core plugin of a family of free plugins for WordPress and WooComm
 
 | Item | Minimum |
 |---|---|
-| WordPress | 6.5 |
+| WordPress | 6.6 |
 | PHP | 7.4 |
 | WooCommerce | Not required for the core. Store modules require WooCommerce 9.9 or later. |
 

@@ -9,6 +9,7 @@ parameters:
     excludePaths:
         analyse:
             - plugins/*/vendor/*
+            - plugins/*/vendor-prefixed/*
             - plugins/*/build/*
             - plugins/*/node_modules/*
             # Integration tests need the WordPress test library (wp-env); no stubs for it.

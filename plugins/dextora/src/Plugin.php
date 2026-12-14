@@ -10,12 +10,15 @@ declare( strict_types = 1 );
 namespace Dextora\Core;
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
+use Dextora\Core\Admin\Menu;
 use Dextora\Core\Admin\Notices;
 use Dextora\Core\Catalog\Actions as CatalogActions;
 use Dextora\Core\Catalog\Catalog;
 use Dextora\Core\Diagnostics\Diagnostics;
 use Dextora\Core\Diagnostics\SiteHealth;
 use Dextora\Core\Diagnostics\SupportReport;
+use Dextora\Core\Lib\Qr\NbuQr;
+use Dextora\Core\Lib\Validate\Validators;
 use Dextora\Core\Lifecycle\Activator;
 use Dextora\Core\Log\Cleanup;
 use Dextora\Core\Log\CsvExporter;
@@ -171,6 +174,8 @@ final class Plugin {
 		add_action( 'dextora_settings_saved', array( $this->core_settings(), 'on_saved' ), 10, 3 );
 		add_filter( 'site_status_tests', array( $this, 'site_status_tests' ), 10, 1 );
 		add_action( 'admin_notices', array( $this, 'admin_notices' ), 10, 0 );
+		add_action( 'admin_menu', array( $this, 'admin_menu' ), 10, 0 );
+		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue' ), 10, 1 );
 		add_action( 'wp_initialize_site', array( $this, 'on_new_site' ), 20, 1 );
 
 		register_activation_hook( $this->file, array( Activator::class, 'activate' ) );
@@ -270,6 +275,29 @@ final class Plugin {
 	 */
 	public function admin_notices(): void {
 		( new Notices( $this->modules ) )->render();
+	}
+
+	/**
+	 * Adds the DEXTORA menu and screens.
+	 */
+	public function admin_menu(): void {
+		$this->admin()->register();
+	}
+
+	/**
+	 * Loads the admin app on DEXTORA screens only.
+	 *
+	 * @param mixed $hook_suffix Hook suffix of the admin screen.
+	 */
+	public function admin_enqueue( $hook_suffix ): void {
+		$this->admin()->enqueue( $hook_suffix );
+	}
+
+	/**
+	 * Admin menu and app loader.
+	 */
+	public function admin(): Menu {
+		return $this->service( 'admin_menu', fn (): Menu => new Menu( $this ) );
 	}
 
 	/**
@@ -485,6 +513,20 @@ final class Plugin {
 			'telemetry',
 			fn (): Telemetry => new Telemetry( $this->modules, $this->log_repository(), $this->log( Ids::CORE ), $this->version, Telemetry::BUILD_ENABLED, Telemetry::ENDPOINT )
 		);
+	}
+
+	/**
+	 * Validators of the shared library: edrpou(), rnokpp(), iban(), iban_ua(), phone_ua() (MODULE-API.md §8).
+	 */
+	public function validate(): Validators {
+		return $this->service( 'validate', static fn (): Validators => new Validators() );
+	}
+
+	/**
+	 * NBU payment QR builder of the shared library: build(), svg(), png() (ADR 0009).
+	 */
+	public function nbu_qr(): NbuQr {
+		return $this->service( 'nbu_qr', fn (): NbuQr => new NbuQr( $this->validate() ) );
 	}
 
 	/**

@@ -266,13 +266,13 @@ final class ModuleRegistryTest extends TestCase {
 				'ua-b2b',
 				array(
 					'name' => static function (): string {
-						return '<b>B2B</b> for Ukraine';
+						return '<b>B2B Invoices</b> for WooCommerce';
 					},
 				)
 			)
 		);
 
-		self::assertSame( 'B2B for Ukraine', $registry->name( 'ua-b2b' ) );
+		self::assertSame( 'B2B Invoices for WooCommerce', $registry->name( 'ua-b2b' ) );
 		self::assertSame( 'nope', $registry->name( 'nope' ) );
 	}
 

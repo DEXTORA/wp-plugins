@@ -193,8 +193,31 @@ Format 003 (option). Start `https://qr.bank.gov.ua/` + Base64URL(payload). Diffe
 
 Checks before rendering:
 
-- Payload ≤ 475 bytes. When it is longer, the module does not cut the purpose (the text must match the invoice). It shows an admin error and generates the invoice without the QR.
+- Base64URL part ≤ 475 bytes and whole link ≤ 507 bytes (see the note below). When it is longer, the module does not cut the purpose (the text must match the invoice). It shows an admin error and generates the invoice without the QR.
 - Currency is UAH. Else no QR.
+
+Implementation in the core library (ADR 0009): `dextora()->nbu_qr()` (`Dextora\Core\Lib\Qr\NbuQr`, see [plugins/dextora/README.md](../../plugins/dextora/README.md#library)). Decisions taken from the act text, as built:
+
+- The 475-byte limit applies to the Base64URL element: Annex 3 and Annex 4, table 1, row 2 give "475 B, Base64URL". The 507-byte limit applies to all data in the QR code (Annex 3 item 11, Annex 4 item 8). The builder checks both; with the 23-byte start code the link is at most 498 bytes. This is stricter than "raw payload ≤ 475 bytes".
+- Characters: Annex 1 item 4 allows bytes 0x20–0xFF of Windows-1251 except 0x7F, 0x98, 0xA0, or the same characters in UTF-8. Thus `₴`, emoji and Latin letters with diacritics are rejected in both encodings. CR, LF, tabs and other controls are replaced or removed before the check (AC-B2B-07).
+- Encoding: default Windows-1251 (`2`), because Annex 1 item 3 asks for the smallest data; UTF-8 (`1`) is an option. All NBU examples of 002 and 003 use `2`.
+- Line end: LF only. Format 002 ends with the empty element 13 (two LF at the end), as the maximal example of Annex 3 (table 7).
+- Start code: 002 uses `https://bank.gov.ua/qr/` (allowed with `https://qr.bank.gov.ua/`; all 002 examples use it); 003 uses `https://qr.bank.gov.ua/` only, never a bank's own start code.
+- Error correction: Q when the link fits version 17 at Q (364 bytes in byte mode), else M (504 bytes at 17-M). Never L. QR version 10–17. The circle diameter follows Annex 1 item 11.
+- A purpose or display text that starts with `?` is rejected: in 003 the `?` prefix turns the field into parameters or ISO 20022 XML (Annex 4 items 4.12–4.13).
+- Amount: from integer kopiyky only; `UAH` + shortest form; 1 kopiyka … 999 999 999.99.
+
+TODO(spec) — ambiguities of NBU Resolution No. 97 [S20], to confirm with banking-app tests (§13) or with the NBU:
+
+1. Field 17 of 003 ("Electronic signature", reserved): the table marks it optional, but all four examples of Annex 4 put the text `RFU` in it, without a line end. The library follows the examples (`…\nRFU`). An empty field 17 is the other reading.
+2. Format 002 example 1 of Annex 3 (table 3) has no element 13; example 3 (table 7) has it. The library always writes element 13.
+3. Edit-lock mask (003 field 14): the example `FEFF` = "all locked except field 8" means bit N = field N, counted from bit 0. Then fields 16 and 17, which "must always be locked", do not fit into the 4 hex digits (0–FFFF). The library writes bits 0–15 (default `FFFF`).
+4. Dates (003 fields 15–16, `YYMMDDHHMMSS`): the act gives no time zone. The library writes Kyiv time (`Europe/Kiev`).
+5. Reference (003 field 11) has coding "A" (ISO 646), but Annex 4 example 3 puts `№` in it. The library allows ISO 646 only.
+6. Amount below 1 hryvnia: "zeros before the amount are forbidden", but the act gives no example under 1. The library writes `UAH0.50`.
+7. Recipient code: the act says only "the code required by the NBU". The library accepts EDRPOU (8) or RNOKPP (10) with a valid check digit. A person without RNOKPP (passport number, open question 5) gets no QR.
+8. The shape of the ₴ sign is "defined by the NBU" (Annex 1 item 14), but the act has no vector. The library draws a simple stroked sign (`HryvniaSign`) until the official vector is known (open question 4).
+9. The NBU examples contain errors: the IBANs of the 002 examples fail the MOD 97-10 check, the codes `40723823`–`40723825` fail the EDRPOU check, the IBAN of 003 example 1 has a trailing space, and the hex of its field 9 repeats field 8. The golden tests use only the examples that decode cleanly (002 example 3, 003 example 3) and only at the byte layer.
 
 Library: chillerlan/php-qrcode 5.0.x — license MIT or Apache-2.0 (we use it under MIT), PHP ^7.4, only `ext-mbstring`; pure-PHP SVG output; logo space option [S25]. Version 6.x needs PHP 8.2, so stay on 5.x while the minimum is PHP 7.4. The ₴ sign shape is defined by NBU; we need the official vector (open question 4).
 
@@ -282,8 +305,8 @@ None. The QR code is generated locally. The URL inside the QR code (`bank.gov.ua
 ## 13. Test plan
 
 - Unit: EDRPOU and RNOKPP validators with valid, invalid and edge vectors (leading zeros, second pass, 30000000/59999999/60000000 boundaries); amount format; amount in words (0, 1, 2, 5, 11, 21, 1 000 001, kopiyky); QR payload builder (byte length, Base64URL without padding, LF endings); IBAN check.
-- QR decode test: render the SVG/PNG, decode it with a QR decoder in CI, compare the payload.
-- Manual QR test: scan with the apps of at least three Ukrainian banks (owner chooses) for 002 and 003.
+- QR decode test: render the PNG, decode it with the decoder of chillerlan/php-qrcode (dev only, no extra dependency) in CI, compare the link (`plugins/dextora/tests/unit/Lib/Qr/QrRendererTest.php`). The SVG uses the same module matrix; it is checked for structure, the circle size and the absence of remote content.
+- Manual QR test: scan with the apps of at least three Ukrainian banks (owner chooses) for 002 and 003, both encodings (`windows-1251`, `utf-8`), one small and one maximal payload. Also confirm TODO(spec) items 1 and 3 of §7.4.
 - Integration: order meta on HPOS and posts storage; invoice sequence with parallel requests; e-mail attachments.
 - E2E (Playwright, wp-env): classic and block checkout; business switch on/off; invalid code errors; guest and logged-in; invoice download from thank-you page and My Account; another customer's order key fails.
 - Security (SECURITY.md G1/G2): download endpoint without key, with wrong key, other user; admin actions without nonce or with a low-capability user; PDF injection test (HTML in company name is printed as text).
