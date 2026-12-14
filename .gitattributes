@@ -2,3 +2,5 @@
 *.png binary
 *.jpg binary
 *.zip binary
+# Dev-only content: never in an export or a plugin build.
+/tests/gate-fixtures export-ignore

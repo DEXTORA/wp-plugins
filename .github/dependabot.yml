@@ -1,0 +1,47 @@
+# Dependabot version and security updates (SECURITY.md G5). Weekly, one grouped PR per ecosystem.
+# Not covered: the gitleaks pin in bin/install-gitleaks.sh and the container digests in
+# the workflows; update those by hand (docs/handbook/CI.md).
+version: 2
+updates:
+  - package-ecosystem: composer
+    directories:
+      - "/"
+      - "/packages/coding-standards/psalm"
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      composer-dev-tools:
+        patterns: ["*"]
+    commit-message:
+      prefix: "build"
+      include: scope
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      npm-dev-tools:
+        patterns: ["*"]
+    commit-message:
+      prefix: "build"
+      include: scope
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"

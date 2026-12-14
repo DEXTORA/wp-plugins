@@ -1,0 +1,10 @@
+{
+  "name": "dextora-gate-fixture-audit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Gate fixture (npm audit). Must FAIL.",
+  "license": "GPL-2.0-or-later",
+  "dependencies": {
+    "lodash": "4.17.15"
+  }
+}

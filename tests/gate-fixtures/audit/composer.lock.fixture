@@ -1,0 +1,30 @@
+{
+    "_readme": [
+        "Gate fixture (composer audit, OSV-Scanner): guzzlehttp/psr7 1.8.0 has high-severity advisories. Must FAIL."
+    ],
+    "content-hash": "0",
+    "packages": [
+        {
+            "name": "guzzlehttp/psr7",
+            "version": "1.8.0",
+            "type": "library",
+            "license": [
+                "MIT"
+            ],
+            "source": {
+                "type": "git",
+                "url": "https://github.com/guzzle/psr7.git",
+                "reference": "1afdd860a2566ed3c2b0b4a3de6e23434a79ec85"
+            }
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {},
+    "platform-dev": {},
+    "plugin-api-version": "2.6.0"
+}
