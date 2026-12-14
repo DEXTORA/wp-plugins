@@ -14,6 +14,9 @@
 	},
 	"env": {
 		"tests": {
+			"mappings": {
+				"wp-content/dextora-repo": "."
+			},
 			"config": {
 				"WP_DEBUG_DISPLAY": true
 			}

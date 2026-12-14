@@ -11,3 +11,5 @@ parameters:
             - plugins/*/vendor/*
             - plugins/*/build/*
             - plugins/*/node_modules/*
+            # Integration tests need the WordPress test library (wp-env); no stubs for it.
+            - plugins/*/tests/integration/*

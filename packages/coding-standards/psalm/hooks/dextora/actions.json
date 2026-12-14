@@ -1,0 +1,40 @@
+{
+	"hooks": [
+		{
+			"name": "dextora_log_cleanup",
+			"file": "plugins/dextora/src/Log/Cleanup.php",
+			"type": "action",
+			"doc": {
+				"description": "Daily log cleanup job of the DEXTORA core (Action Scheduler or WP-Cron).",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 0
+		},
+		{
+			"name": "dextora_telemetry_send",
+			"file": "plugins/dextora/src/Telemetry/Telemetry.php",
+			"type": "action",
+			"doc": {
+				"description": "Weekly telemetry job of the DEXTORA core (runs only after opt-in).",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 0
+		},
+		{
+			"name": "dextora_settings_saved",
+			"file": "plugins/dextora/src/Settings/SettingsService.php",
+			"type": "action",
+			"doc": {
+				"description": "Fires after a settings save: owner id, new values, old values, changed field ids.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 4
+		}
+	]
+}
