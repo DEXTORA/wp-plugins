@@ -13,8 +13,9 @@ Related: [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md), [QUALIT
 2. Do not run module code at file load. Register the module on the core hook only.
 3. Give a manifest. The core reads it, checks the core API version and boots the module.
 4. Use the core services (settings, secrets, log, HTTP, orders, signatures). Do not copy them.
-5. Use your own text domain (the plugin slug), your own PHP namespace and your own option prefix.
-6. Pass all gates in [SECURITY.md](SECURITY.md) before release.
+5. Use your own text domain (= the plugin slug), your own PHP namespace and your own option prefix.
+6. Choose the slug and the display name by [ADR 0010](../decisions/0010-geo-markets-in-slugs-and-catalog.md) and declare the `markets` of the module.
+7. Pass all gates in [SECURITY.md](SECURITY.md) before release.
 
 ## 2. Plugin header
 
@@ -48,7 +49,7 @@ Notes:
 
 ## 3. Load order and the boot hook
 
-WordPress loads active plugins in the sorted order of their paths. `dextora-b2b/dextora-b2b.php` sorts before `dextora/dextora.php`, because `-` (0x2D) is lower than `/` (0x2F). Thus a module file loads **before** the core file. For this reason:
+WordPress loads active plugins in the sorted order of their paths. `dextora-ua-b2b/dextora-ua-b2b.php` sorts before `dextora/dextora.php`, because `-` (0x2D) is lower than `/` (0x2F). Thus a module file loads **before** the core file. For this reason:
 
 - A module must not call core functions at file load.
 - The core fires its hooks on `plugins_loaded`. All core functions exist at that time.
@@ -78,6 +79,8 @@ add_action( 'dextora_register_modules', static function () {
 			'plugin_file'       => plugin_basename( FILE ),
 			'name'              => __( 'WayForPay payments', 'dextora-wayforpay' ),
 			'version'           => VERSION,
+			'markets'           => array( 'ua' ),      // ISO 3166-1 alpha-2, lower case; array( '*' ) = all.
+			'languages'         => array( 'uk', 'en' ), // Default UI languages (§4.1).
 			'core_api'          => '1.2',            // Minimum core API (same major).
 			'requires'          => array( 'woocommerce' => '9.9' ),
 			'capability'        => 'manage_woocommerce',
@@ -106,7 +109,9 @@ add_action( 'plugins_loaded', static function () {
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `id` | string `[a-z0-9-]{2,32}` | yes | Unique module id. Also the base of option names and log source. |
+| `id` | string `[a-z0-9-]{2,32}` | yes | Unique module id = the slug without `dextora-` (e.g. `ua-b2b`, `wayforpay`). In option names, table names, hook names and PHP identifiers, write it with underscores (`dextora_ua_b2b_settings`). Also the log source. |
+| `markets` | string[] | yes | Markets of the module: ISO 3166-1 alpha-2 codes in lower case (`ua`, `pl`, `bg`), `eu` for EU-wide, or `["*"]` for market-agnostic modules. The catalog and the wizard use it (ARCHITECTURE.md §7). |
+| `languages` | string[] | no | Default UI languages to ship and test first (§4.1). Default: from the market table. |
 | `plugin_file` | string | yes | `plugin_basename()` of the module main file. |
 | `name` | string (translated) | yes | Name in the catalog and menu. |
 | `version` | semver string | yes | Module version. |
@@ -125,6 +130,20 @@ add_action( 'plugins_loaded', static function () {
 | `boot` | callable | yes | Called once when the module is compatible and enabled. |
 
 The core rejects a manifest with a missing required field. It writes the reason to the log and shows it in the catalog.
+
+### 4.1 Text domain and default UI languages
+
+- Text domain = plugin slug (`dextora-ua-b2b`). See [I18N.md](I18N.md).
+- Source strings are in English for every module, also for country-specific modules (translate.wordpress.org needs English source strings).
+- Default UI languages per market (the module ships and tests these first; other languages come from translate.wordpress.org):
+
+| Market | Default UI languages |
+|---|---|
+| `ua` | `uk`, `en` |
+| `*` (market-agnostic) | `en`, `uk` |
+| other markets | the official language(s) of the country + `en` (set in the module spec; e.g. `pl` → `pl`, `en`; `bg` → `bg`, `en`) |
+
+- Fixed-language documents (for example a Ukrainian invoice) stay in the market's document language (I18N.md §2).
 
 ## 5. Core API versions
 
@@ -269,8 +288,8 @@ The core renders the module page from the schema. A module that needs a custom p
 
 ```js
 // Depends on the core script handle 'dextora-admin'.
-window.dextora.registerPanel( 'b2b', 'invoice-preview', {
-	title: __( 'Invoice preview', 'dextora-b2b' ),
+window.dextora.registerPanel( 'ua-b2b', 'invoice-preview', {
+	title: __( 'Invoice preview', 'dextora-ua-b2b' ),
 	render: ( props ) => <InvoicePreview { ...props } />,
 } );
 ```
@@ -300,7 +319,7 @@ function diagnostics(): array {
 Each module documents its public hooks in its module file. Naming: `dextora_<id>_<event>`. Examples:
 
 - `dextora_wayforpay_payment_approved( WC_Order $order, array $callback )`
-- `dextora_b2b_invoice_generated( WC_Order $order, string $path )`
+- `dextora_ua_b2b_invoice_generated( WC_Order $order, string $path )`
 
 Do not pass secrets or full provider responses to public hooks. Pass the order and a redacted array.
 

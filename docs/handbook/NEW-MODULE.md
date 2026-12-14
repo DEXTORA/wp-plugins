@@ -6,6 +6,8 @@ Use this checklist for every new DEXTORA plugin. Do the steps in order. Do not s
 
 - [ ] Read [BUSINESS-FIT.md](BUSINESS-FIT.md). Write which DEXTORA service the module supports and where it links.
 - [ ] Check prior art on wordpress.org (free and paid features). Write how the module differs.
+- [ ] Choose the market code and the slug by [ADR 0010](../decisions/0010-geo-markets-in-slugs-and-catalog.md): market-agnostic `dextora-<product>`, provider-named `dextora-<provider>`, country-specific `dextora-<cc>-<function>` (ISO 3166-1 alpha-2, lower case; `eu` for EU-wide). Set the display name by the same ADR. Set `markets` and the default UI languages in the manifest (MODULE-API.md §4).
+- [ ] For a new market: a market study exists ([../MODULES-REGISTRY.md §5](../MODULES-REGISTRY.md#5-other-markets--research-pending)).
 - [ ] Check the slug with the plugin info API (`https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=<slug>`) and the naming rule ([ARCHITECTURE.md §2.1](ARCHITECTURE.md#21-naming-rule-trademarks)).
 - [ ] For each external service: find the public API docs. If there are none, list what to request from the provider. Do not plan features on unverified APIs.
 

@@ -16,7 +16,7 @@ Links: [ARCHITECTURE.md](ARCHITECTURE.md), [QUALITY.md](QUALITY.md), [../ROADMAP
   gate: G1
   tool: phpcs
   rule: WordPress.Security.EscapeOutput.OutputNotEscaped
-  location: plugins/dextora-b2b/src/Invoice/Template.php:42
+  location: plugins/dextora-ua-b2b/src/Invoice/Template.php:42
   reason: "Value is the output of wp_kses_post() two lines above; sniff cannot follow it."
   approved_by: owner
   approved_on: 2026-12-14

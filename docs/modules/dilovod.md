@@ -3,8 +3,9 @@
 | Item | Value |
 |---|---|
 | Module id | `dilovod` |
-| Proposed slug / name | `dextora-dilovod` / DEXTORA Sync for Dilovod (owner confirms) |
+| Slug / name (ADR 0010) | `dextora-dilovod` / DEXTORA Sync for Dilovod |
 | Requires Plugins | `dextora`, `woocommerce` |
+| Markets | `ua` (provider-named slug, ADR 0010) |
 | Core API | `1.x` minimum |
 | Roadmap phase | 9 (ADR 0008) |
 | Supports DEXTORA service | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ |

@@ -1,14 +1,15 @@
-# Module: DEXTORA Delivery for Ukraine (`dextora-delivery`)
+# Module: DEXTORA Delivery for Ukraine (`dextora-ua-delivery`)
 
 | Item | Value |
 |---|---|
-| Module id | `delivery` |
-| Proposed slug / name | `dextora-delivery` / DEXTORA Delivery for Ukraine (owner confirms; slug free on 2026-12-14 [S2]) |
+| Module id | `ua-delivery` |
+| Slug / name (ADR 0010) | `dextora-ua-delivery` / DEXTORA Delivery for Ukraine (slug free on 2026-12-14 [S2]) |
 | Requires Plugins | `dextora`, `woocommerce` |
+| Markets | `ua` |
 | Core API | `1.x` minimum |
 | Roadmap phase | 4 |
 | Supports DEXTORA service | Online stores (order → payment → receipt → waybill → CRM): https://dextora.agency/en/services/online-stores/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/modules/delivery-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/modules/ua-delivery-threat-model.md` (to write before code) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).
@@ -193,12 +194,12 @@ None. All three carriers: no webhooks found [S111][S112][S113]. Status updates c
 
 | Where | Key / table | What | Personal data |
 |---|---|---|---|
-| Table | `{prefix}dextora_delivery_points` | carrier points (id, carrier, city ref, number, type, address, limits, updated) | no |
-| Table | `{prefix}dextora_delivery_cities` | carrier cities | no |
+| Table | `{prefix}dextora_ua_delivery_points` | carrier points (id, carrier, city ref, number, type, address, limits, updated) | no |
+| Table | `{prefix}dextora_ua_delivery_cities` | carrier cities | no |
 | Order meta | `_dextora_dlv_carrier`, `_dextora_dlv_point`, `_dextora_dlv_city` | selection | address: yes |
 | Order meta | `_dextora_dlv_waybill`, `_dextora_dlv_waybill_ref` | waybill number and carrier ref | no |
 | Order meta | `_dextora_dlv_status`, `_dextora_dlv_history` | last status, last 20 events | no |
-| Secrets | `dextora_delivery_secrets` | NP key, Rozetka token, Meest password/token | n/a |
+| Secrets | `dextora_ua_delivery_secrets` | NP key, Rozetka token, Meest password/token | n/a |
 
 Directory tables are dropped on uninstall. Order meta stays.
 
@@ -237,7 +238,7 @@ Directory tables are dropped on uninstall. Order meta stays.
 
 ## 14. Open questions for the owner
 
-1. Plugin name and slug (`dextora-delivery`).
+1. Plugin name and slug (`dextora-ua-delivery`).
 2. NP: may CI create and delete real test waybills with a DEXTORA key?
 3. Rozetka: who signs the logistics contract for tests; static partner token available?
 4. Rozetka: tariff table for price calculation (no API).

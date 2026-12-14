@@ -10,8 +10,9 @@ Never invent API fields. When docs are not public, write "Docs not public" and l
 | Item | Value |
 |---|---|
 | Module id | `<id>` |
-| Proposed slug / name | `<slug>` / <name> (owner confirms) |
+| Slug / name (ADR 0010) | `<slug>` / <name> |
 | Requires Plugins | `dextora`, `woocommerce` |
+| Markets | `<cc>` list or `*` (ADR 0010) |
 | Core API | `1.x` minimum |
 | Roadmap phase | <n> |
 | Supports DEXTORA service | <service name>: <page URL on dextora.agency> ([../BUSINESS-FIT.md](../BUSINESS-FIT.md)) |

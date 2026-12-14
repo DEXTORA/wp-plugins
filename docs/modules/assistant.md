@@ -3,8 +3,9 @@
 | Item | Value |
 |---|---|
 | Module id | `assistant` |
-| Proposed slug / name | `dextora-assistant` / DEXTORA Assistant (owner confirms) |
+| Slug / name (ADR 0010) | `dextora-assistant` / DEXTORA Assistant |
 | Requires Plugins | `dextora` (WooCommerce optional, needed for catalog features) |
+| Markets | `*` |
 | Core API | `1.x` minimum |
 | Roadmap phase | 5 |
 | Supports DEXTORA service | DEXTORA Assistant (AI chat and CRM). Page URL: owner confirms (no Assistant page in the sitemap on 2026-12-14; fallback https://dextora.agency/en/services/online-stores/) ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |

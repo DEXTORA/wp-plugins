@@ -8,7 +8,7 @@ Each item needs an owner decision. "Blocks" says which phase cannot finish witho
 
 | # | Question | Options / notes | Blocks |
 |---|---|---|---|
-| A1 | Plugin display names and slugs | Proposed: DEXTORA (`dextora`, fallback `dextora-core`), DEXTORA B2B for Ukraine (`dextora-b2b`), DEXTORA Payments for WayForPay (`dextora-wayforpay`), DEXTORA Installments for Ukrainian Banks (`dextora-installments`), DEXTORA Delivery for Ukraine (`dextora-delivery`), DEXTORA Assistant (`dextora-assistant`). Names must not start with a third-party mark (ARCHITECTURE.md §2.1). Slugs are permanent after approval. | 0 |
+| A1 | Plugin display names and slugs | Proposed: DEXTORA (`dextora`, fallback `dextora-core`), DEXTORA B2B for Ukraine (`dextora-ua-b2b`), DEXTORA Payments for WayForPay (`dextora-wayforpay`), DEXTORA Installments for Ukraine (`dextora-ua-installments`), DEXTORA Delivery for Ukraine (`dextora-ua-delivery`), DEXTORA Assistant (`dextora-assistant`). Names must not start with a third-party mark (ARCHITECTURE.md §2.1). Slugs are permanent after approval. **Decided:** ADR 0009, then ADR 0010 (geo slugs `dextora-ua-*` and the name pattern "DEXTORA <Function> for <Country/Provider>"). | 0 |
 | A2 | wordpress.org account | One organisation account for DEXTORA (multiple accounts are not allowed). Use an e-mail on dextora.agency (a free-mail address is likely flagged for brand plugins). Who holds it? 2FA is mandatory. | 0 |
 | A3 | Ask the wordpress.org review team about the core + module model before submission? | Recommended (ARCHITECTURE.md §2.3). Who writes to plugins@wordpress.org? | 0 |
 | A4 | Support channel | wordpress.org forums only, or also e-mail / form on dextora.agency? | 1 |
@@ -63,16 +63,16 @@ Each item needs an owner decision. "Blocks" says which phase cannot finish witho
 
 See §14 of each spec:
 
-- B2B: [modules/b2b.md §14](modules/b2b.md#14-open-questions-for-the-owner) — QR format 002 vs 003, ₴ sign vector, delivery note/act, buyers without RNOKPP, accountant.
+- B2B: [modules/ua-b2b.md §14](modules/ua-b2b.md#14-open-questions-for-the-owner) — QR format 002 vs 003, ₴ sign vector, delivery note/act, buyers without RNOKPP, accountant.
 - WayForPay: [modules/wayforpay.md §14](modules/wayforpay.md#14-open-questions-for-the-owner) — currencies, apiVersion, refund in processing, unknown references, CI tunnel, expired orders.
-- Installments: [modules/installments.md §14](modules/installments.md#14-open-questions-for-the-owner).
-- Delivery: [modules/delivery.md §14](modules/delivery.md#14-open-questions-for-the-owner).
+- Installments: [modules/ua-installments.md §14](modules/ua-installments.md#14-open-questions-for-the-owner).
+- Delivery: [modules/ua-delivery.md §14](modules/ua-delivery.md#14-open-questions-for-the-owner).
 - Assistant: [modules/assistant.md §9](modules/assistant.md#9-open-questions-for-the-owner).
-- IBAN payments: [modules/iban-payments.md §14](modules/iban-payments.md#14-open-questions-for-the-owner).
-- CRM bridge: [modules/crm-bridge.md §14](modules/crm-bridge.md#14-open-questions-for-the-owner).
-- PRRO: [modules/prro.md §14](modules/prro.md#14-open-questions-for-the-owner).
+- IBAN payments: [modules/ua-iban-payments.md §14](modules/ua-iban-payments.md#14-open-questions-for-the-owner).
+- CRM bridge: [modules/ua-crm-bridge.md §14](modules/ua-crm-bridge.md#14-open-questions-for-the-owner).
+- PRRO: [modules/ua-prro.md §14](modules/ua-prro.md#14-open-questions-for-the-owner).
 - Dilovod: [modules/dilovod.md §14](modules/dilovod.md#14-open-questions-for-the-owner).
-- NBU pricing: [modules/nbu-pricing.md §14](modules/nbu-pricing.md#14-open-questions-for-the-owner).
+- NBU pricing: [modules/ua-nbu-pricing.md §14](modules/ua-nbu-pricing.md#14-open-questions-for-the-owner).
 - Phase order 6–10: the owner can reorder (ADR 0008).
 
 ## F. Competitive note

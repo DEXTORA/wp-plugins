@@ -1,6 +1,6 @@
 # 0008. Wave-2 modules
 
-- Status: Accepted
+- Status: Accepted (slugs and names amended by [ADR 0010](0010-geo-markets-in-slugs-and-catalog.md))
 - Date: 2026-12-14
 - Decided by: owner
 
@@ -23,11 +23,11 @@ Add five modules after the current phases 0–5. The owner can change the order:
 
 | Phase | Module | Spec |
 |---|---|---|
-| 6 | `dextora-iban-payments` | [../modules/iban-payments.md](../modules/iban-payments.md) |
-| 7 | `dextora-crm-bridge` | [../modules/crm-bridge.md](../modules/crm-bridge.md) |
-| 8 | `dextora-prro` | [../modules/prro.md](../modules/prro.md) |
+| 6 | `dextora-iban-payments` | [../modules/ua-iban-payments.md](../modules/ua-iban-payments.md) |
+| 7 | `dextora-crm-bridge` | [../modules/ua-crm-bridge.md](../modules/ua-crm-bridge.md) |
+| 8 | `dextora-prro` | [../modules/ua-prro.md](../modules/ua-prro.md) |
 | 9 | `dextora-dilovod` | [../modules/dilovod.md](../modules/dilovod.md) |
-| 10 | `dextora-nbu-pricing` | [../modules/nbu-pricing.md](../modules/nbu-pricing.md) |
+| 10 | `dextora-nbu-pricing` | [../modules/ua-nbu-pricing.md](../modules/ua-nbu-pricing.md) |
 
 The EDRPOU autofill goes into the B2B module as a v1.x feature (after 1.0). It uses a "bring your own key" adapter.
 

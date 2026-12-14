@@ -3,8 +3,9 @@
 | Item | Value |
 |---|---|
 | Module id | `wayforpay` |
-| Proposed slug / name | `dextora-wayforpay` / DEXTORA Payments for WayForPay (owner confirms) |
+| Slug / name (ADR 0010) | `dextora-wayforpay` / DEXTORA Payments for WayForPay |
 | Requires Plugins | `dextora`, `woocommerce` |
+| Markets | `ua` (provider-named slug, ADR 0010) |
 | Core API | `1.0` minimum |
 | Roadmap phase | 2 |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |

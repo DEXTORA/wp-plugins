@@ -17,21 +17,28 @@ Related handbook files: [MODULE-API.md](MODULE-API.md) (module contract), [SECUR
 
 ## 2. Plugins and names
 
-| Folder in monorepo | Proposed wp.org slug | Proposed display name | Requires Plugins |
-|---|---|---|---|
-| `plugins/dextora` | `dextora` (fallback `dextora-core`) | DEXTORA | — |
-| `plugins/dextora-b2b` | `dextora-b2b` | DEXTORA B2B for Ukraine | `dextora, woocommerce` |
-| `plugins/dextora-wayforpay` | `dextora-wayforpay` | DEXTORA Payments for WayForPay | `dextora, woocommerce` |
-| `plugins/dextora-installments` | `dextora-installments` | DEXTORA Installments for Ukrainian Banks | `dextora, woocommerce` |
-| `plugins/dextora-delivery` | `dextora-delivery` | DEXTORA Delivery for Ukraine | `dextora, woocommerce` |
-| `plugins/dextora-assistant` | `dextora-assistant` | DEXTORA Assistant | `dextora` |
-| `plugins/dextora-iban-payments` | `dextora-iban-payments` | DEXTORA IBAN Payments with Auto-Confirm | `dextora, woocommerce, dextora-b2b` (open question) |
-| `plugins/dextora-crm-bridge` | `dextora-crm-bridge` | DEXTORA CRM Bridge | `dextora` |
-| `plugins/dextora-prro` | `dextora-prro` | DEXTORA PRRO for Checkbox and Vchasno.Kasa | `dextora, woocommerce` |
-| `plugins/dextora-dilovod` | `dextora-dilovod` | DEXTORA Sync for Dilovod | `dextora, woocommerce` |
-| `plugins/dextora-nbu-pricing` | `dextora-nbu-pricing` | DEXTORA NBU Pricing | `dextora, woocommerce` |
+| Folder in monorepo | wp.org slug (ADR 0010) | Display name (ADR 0010) | Markets | Requires Plugins |
+|---|---|---|---|---|
+| `plugins/dextora` | `dextora` (fallback `dextora-core`) | DEXTORA | `*` | — |
+| `plugins/dextora-ua-b2b` | `dextora-ua-b2b` | DEXTORA B2B for Ukraine | `ua` | `dextora, woocommerce` |
+| `plugins/dextora-wayforpay` | `dextora-wayforpay` | DEXTORA Payments for WayForPay | `ua` | `dextora, woocommerce` |
+| `plugins/dextora-ua-installments` | `dextora-ua-installments` | DEXTORA Installments for Ukraine | `ua` | `dextora, woocommerce` |
+| `plugins/dextora-ua-delivery` | `dextora-ua-delivery` | DEXTORA Delivery for Ukraine | `ua` | `dextora, woocommerce` |
+| `plugins/dextora-assistant` | `dextora-assistant` | DEXTORA Assistant | `*` | `dextora` |
+| `plugins/dextora-ua-iban-payments` | `dextora-ua-iban-payments` | DEXTORA IBAN Payments for Ukraine | `ua` | `dextora, woocommerce` |
+| `plugins/dextora-ua-crm-bridge` | `dextora-ua-crm-bridge` | DEXTORA CRM Bridge for Ukraine | `ua` | `dextora` |
+| `plugins/dextora-ua-prro` | `dextora-ua-prro` | DEXTORA PRRO for Ukraine | `ua` | `dextora, woocommerce` |
+| `plugins/dextora-dilovod` | `dextora-dilovod` | DEXTORA Sync for Dilovod | `ua` | `dextora, woocommerce` |
+| `plugins/dextora-ua-nbu-pricing` | `dextora-ua-nbu-pricing` | DEXTORA NBU Pricing for Ukraine | `ua` | `dextora, woocommerce` |
 
 All modules, candidates and skipped niches: [../MODULES-REGISTRY.md](../MODULES-REGISTRY.md).
+
+Slug and name convention ([ADR 0010](../decisions/0010-geo-markets-in-slugs-and-catalog.md)):
+
+- Market-agnostic: `dextora`, `dextora-<product>` → "DEXTORA", "DEXTORA <Product>".
+- Provider-named: `dextora-<provider>` → "DEXTORA <Function> for <Provider>".
+- Country-specific: `dextora-<cc>-<function>` (ISO 3166-1 alpha-2, lower case; `eu` for EU-wide) → "DEXTORA <Function> for <Country>".
+- Examples only, not plans: `dextora-pl-delivery`, `dextora-bg-delivery`, `dextora-eu-vat`, `dextora-de-einvoice`.
 
 ### 2.1 Naming rule (trademarks)
 
@@ -47,7 +54,7 @@ The final names are an owner decision (OPEN-QUESTIONS.md).
 
 ### 2.2 Slug status
 
-Checked on 2026-12-14 with the plugin info API [S2]. The slugs `dextora`, `dextora-core`, `dextora-b2b`, `dextora-wayforpay`, `dextora-installments`, `dextora-delivery`, `dextora-assistant` return "Plugin not found". A closed plugin returns a different answer (`"closed": true`), so no public or closed plugin has these slugs. Pending submissions are not visible in that API (UNVERIFIED). The submission form gives the final check [S5].
+Checked on 2026-12-14 with the plugin info API [S2]. The slugs `dextora`, `dextora-core`, `dextora-wayforpay`, `dextora-dilovod`, `dextora-assistant`, `dextora-ua-b2b`, `dextora-ua-delivery`, `dextora-ua-installments`, `dextora-ua-prro`, `dextora-ua-iban-payments`, `dextora-ua-crm-bridge`, `dextora-ua-nbu-pricing` return "Plugin not found". A closed plugin returns a different answer (`"closed": true`), so no public or closed plugin has these slugs. Pending submissions are not visible in that API (UNVERIFIED). The submission form gives the final check [S5].
 
 Slugs are permanent after approval. A slug can be changed once, before approval [S5].
 
@@ -98,10 +105,10 @@ wp-plugins/                       # future GitHub repo DEXTORA/wp-plugins
 │   │   ├── composer.json         # runtime deps (prefixed with Strauss)
 │   │   ├── package.json
 │   │   └── tests/ (unit, integration, e2e)
-│   ├── dextora-b2b/
+│   ├── dextora-ua-b2b/
 │   ├── dextora-wayforpay/
-│   ├── dextora-installments/
-│   ├── dextora-delivery/
+│   ├── dextora-ua-installments/
+│   ├── dextora-ua-delivery/
 │   └── dextora-assistant/
 ├── packages/                     # shared dev tooling, never shipped as is
 │   ├── coding-standards/         # phpcs.xml, PHPStan and Psalm base config, Semgrep rules
@@ -162,7 +169,15 @@ The PHP library is part of the core plugin. Modules call it through `dextora()`.
 
 ## 7. Module catalog
 
-The catalog is a static JSON file inside the core release. The core does not fetch the list from a DEXTORA server.
+The catalog is a static JSON file inside the core release. The core does not fetch the list from a DEXTORA server. Each entry carries the `markets` list of the module (MODULE-API.md §4).
+
+Market order:
+
+1. The core reads the store country from the WooCommerce option `woocommerce_default_country` (value `CC` or `CC:STATE`; the core takes the part before `:`). Without WooCommerce, the core uses the country chosen in the onboarding wizard, else no market.
+2. The catalog shows first the modules whose `markets` contain the store country (lower case), then modules with `markets = ["*"]`.
+3. Modules of other markets appear only under the filter "All markets". The filter also lists each market code with a count.
+4. EU members also see modules with `eu`. The core keeps a static list of EU country codes.
+5. The onboarding wizard proposes the module set for the store country (UI.md §3). The admin can change the set.
 
 | Status | Main action | Capability |
 |---|---|---|

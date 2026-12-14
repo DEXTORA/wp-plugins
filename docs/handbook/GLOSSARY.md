@@ -7,6 +7,8 @@ One term, one meaning. Use these terms in all docs and code comments.
 | Core | The plugin `dextora`. It gives the admin shell, the shared PHP library and the module registry. |
 | Module | A separate wordpress.org plugin that requires the core and registers with it. |
 | Manifest | The array a module passes to `dextora_register_module()`. |
+| Market | A country (ISO 3166-1 alpha-2 code in lower case, e.g. `ua`), `eu` for EU-wide, or `*` for all. Declared in the manifest `markets`. |
+| Store country | The country part of the WooCommerce option `woocommerce_default_country`. |
 | Core API version | `MAJOR.MINOR` version of the public core interface. Separate from the core plugin version. |
 | Catalog | The core screen that lists all DEXTORA modules with install and activate actions. |
 | Settings schema | The array that describes the settings of a module. The core renders it. |

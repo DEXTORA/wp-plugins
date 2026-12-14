@@ -1,15 +1,16 @@
-# Module: DEXTORA B2B for Ukraine (`dextora-b2b`)
+# Module: DEXTORA B2B for Ukraine (`dextora-ua-b2b`)
 
 | Item | Value |
 |---|---|
-| Module id | `b2b` |
-| Proposed slug / name | `dextora-b2b` / DEXTORA B2B for Ukraine (owner confirms) |
+| Module id | `ua-b2b` |
+| Slug / name (ADR 0010) | `dextora-ua-b2b` / DEXTORA B2B for Ukraine |
 | Requires Plugins | `dextora`, `woocommerce` |
+| Markets | `ua` |
 | Core API | `1.0` minimum |
 | WooCommerce minimum | 9.9 (conditional fields in the block checkout, see §4.2) |
 | Roadmap phase | 1 |
 | Supports DEXTORA service | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/modules/b2b-threat-model.md` (to write before code) |
+| Threat model (G0) | `docs/modules/ua-b2b-threat-model.md` (to write before code) |
 | Status | Draft (v1.0 scope §2–§15; v1.x addition §16) |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).
@@ -82,9 +83,9 @@ Gateway settings (WooCommerce > Settings > Payments): enable, title, description
 ### 4.2 Block checkout
 
 - Register the fields with `woocommerce_register_additional_checkout_field()` on `woocommerce_init` [S7]:
-  - `dextora-b2b/is-business` — `checkbox`.
-  - `dextora-b2b/tax-code` — `text`, `required` and `hidden` controlled by a JSON Schema rule on `is-business` (needs WooCommerce 9.9 [S7]).
-  - `dextora-b2b/vat-number` — `text`, optional, hidden unless `is-business`.
+  - `dextora-ua-b2b/is-business` — `checkbox`.
+  - `dextora-ua-b2b/tax-code` — `text`, `required` and `hidden` controlled by a JSON Schema rule on `is-business` (needs WooCommerce 9.9 [S7]).
+  - `dextora-ua-b2b/vat-number` — `text`, optional, hidden unless `is-business`.
 - Location: the values must be on the order and should pre-fill for a returning customer. `contact` and `address` fields are saved to the customer; `order` fields are saved to the order only [S7]. Choose the location in implementation after a test of both stores on WooCommerce 9.9 and the current release. (Open technical point; it does not change the user flow.)
 - Company name: `billing_company` is a core address field. When the switch is on, the module makes it required with server validation in `woocommerce_blocks_validate_location_address_fields` [S7]. Whether a block-checkout core field can be made required on the client by condition is UNVERIFIED; fallback is a server error under the field.
 - Validation: `validate_callback` of each field, plus `woocommerce_blocks_validate_location_{location}_fields` for cross-field rules [S7].
@@ -97,7 +98,7 @@ Gateway settings (WooCommerce > Settings > Payments): enable, title, description
 - Thank-you page: invoice download button and payment details block (text same as the invoice).
 - My Account > Orders: "Invoice" action for orders with an invoice.
 - E-mails: PDF attachment on "Order on-hold" and "Customer invoice / Order details" e-mails (setting per e-mail).
-- Download URL: `?dextora-b2b-invoice=<order id>&key=<order key>` for guests, or a capability check for logged-in users. No direct file URL.
+- Download URL: `?dextora-ua-b2b-invoice=<order id>&key=<order key>` for guests, or a capability check for logged-in users. No direct file URL.
 
 ## 5. Admin behaviour
 
@@ -237,8 +238,8 @@ None.
 | Order meta | `_dextora_b2b_invoice_number`, `_dextora_b2b_invoice_date` | invoice id and date | no |
 | Order meta | `_dextora_b2b_invoice_file` | relative path of the PDF | no |
 | Customer meta | same keys for pre-fill | last used values | yes |
-| Files | `wp-content/uploads/dextora-b2b/<random>/<hash>.pdf` | invoice PDF | yes |
-| Option | `dextora_b2b_invoice_seq` | next number | no |
+| Files | `wp-content/uploads/dextora-ua-b2b/<random>/<hash>.pdf` | invoice PDF | yes |
+| Option | `dextora_ua_b2b_invoice_seq` | next number | no |
 
 Invoice folder: random name, `index.php` and deny rules, file names not guessable. Files are served only through the download endpoint (§4.3). Privacy: export and erase hooks cover the customer meta. Order meta stays with the order (accounting).
 
@@ -281,7 +282,7 @@ None. The QR code is generated locally. The URL inside the QR code (`bank.gov.ua
 
 ## 14. Open questions for the owner
 
-1. Plugin name and slug (`dextora-b2b`, "DEXTORA B2B for Ukraine").
+1. Plugin name and slug (`dextora-ua-b2b`, "DEXTORA B2B for Ukraine").
 2. Do we add the delivery note (видаткова накладна) or the act in v1, or later?
 3. QR format default: 002 (wide support, fewer fields) or 003 (reference, validity, edit lock)? Needs a test with banking apps.
 4. Source of the official ₴ sign vector for the QR centre (request from NBU or take from the act annex).
