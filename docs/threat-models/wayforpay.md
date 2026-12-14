@@ -10,7 +10,7 @@ Update this file when a data flow, an endpoint or an external service changes. T
 | Module | `dextora-wayforpay` (module id `wayforpay`) |
 | Version of this model | 1 |
 | Author / reviewer | DEXTORA team / owner or named security reviewer (SECURITY.md §3) |
-| Status | Draft. G0 status: **awaiting owner approval** |
+| Status | Draft. G0 status: **Approved by the owner on 2026-12-15** |
 | Scope | v1 scope of [../modules/wayforpay.md](../modules/wayforpay.md) §2–§13: hosted payment page (redirect), classic and block checkout, serviceUrl callback, status map, refunds, CHECK_STATUS (admin click and scheduled job), test mode. Out of scope: §2.1 (AUTH/settle, recurring, saved cards, widget, invoices, P2P, payouts) |
 | Related | [core.md](core.md) (core threat model), [../handbook/SECURITY.md](../handbook/SECURITY.md) (G2 payment callback suite, G4), [../handbook/MODULE-API.md](../handbook/MODULE-API.md), ADR [0004](../decisions/0004-security-gates.md), [0006](../decisions/0006-module-order.md), [0010](../decisions/0010-geo-markets-in-slugs-and-catalog.md) |
 
@@ -363,7 +363,7 @@ Template cases AC-1 … AC-5 map to the module cases: AC-1 → AC-WFP-01, AC-2 �
 |---|---|
 | Approval | Pending: owner or named security reviewer (SECURITY.md §3) |
 | Pull request | Pending |
-| G0 status | Awaiting owner approval |
+| G0 status | Approved by the owner on 2026-12-15 (defaults marked "proposal" accepted) |
 | Spec changes made for this model | Spec §16 lists the open TODO(spec) items that block code |
 | Next review | Before code of §2.1 features (AUTH, recurring, widget); when a flow or an endpoint changes; before 1.0 (G4 external review) |
 
@@ -422,4 +422,4 @@ These items are listed in [../modules/wayforpay.md §16](../modules/wayforpay.md
 | W-6 | Refund rules: partial and multiple refunds, idempotency, whether the refund response is signed. | SR-WFP-24 … SR-WFP-26 |
 | W-7 | Owner decisions: open questions 2 (currencies), 5 (RefundInProcessing), 6 (unknown reference answer), 8 (expired orders), and the test-mode visibility default (SR-WFP-12). | Status map, SR-WFP-12 |
 
-G0 status: awaiting owner approval
+G0 status: approved by the owner on 2026-12-15
