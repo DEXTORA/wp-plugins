@@ -1,7 +1,7 @@
 ---
-title: "Установлення DEXTORA B2B for Ukraine"
-nav_title: "Установлення"
-description: "Установіть і активуйте ядро DEXTORA та модуль DEXTORA B2B for Ukraine в магазині на WooCommerce."
+title: "Встановлення DEXTORA B2B for Ukraine"
+nav_title: "Встановлення"
+description: "Встановіть і активуйте ядро DEXTORA та модуль DEXTORA B2B for Ukraine в магазині на WooCommerce."
 order: 10
 updated: "2026-12-14"
 applies_to: "unreleased"
@@ -21,11 +21,11 @@ draft: true
 
 Модулю потрібен плагін ядра DEXTORA. WordPress не активує модуль, поки ядро не активне.
 
-## Установіть ядро
+## Встановіть ядро
 
-Виконайте кроки зі сторінки [Установлення DEXTORA](../../dextora/uk/install.md).
+Виконайте кроки зі сторінки [Встановлення DEXTORA](../../dextora/uk/install.md).
 
-## Установіть модуль
+## Встановіть модуль
 
 1. В адмінці відкрийте «Плагіни» > «Додати новий плагін».
 2. Знайдіть «DEXTORA B2B for Ukraine».
