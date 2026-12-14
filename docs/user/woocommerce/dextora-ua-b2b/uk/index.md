@@ -32,7 +32,7 @@ draft: true
 
 ## Вимоги
 
-- Плагін ядра DEXTORA ([установіть ядро](../../dextora/uk/install.md)).
+- Плагін ядра DEXTORA ([встановіть ядро](../../dextora/uk/install.md)).
 - WordPress 6.5 або новіший.
 - WooCommerce 9.9 або новіший.
 - PHP 7.4 або новіший.
@@ -48,6 +48,6 @@ draft: true
 
 ## Що далі
 
-1. [Установіть модуль](install.md).
+1. [Встановіть модуль](install.md).
 2. [Налаштуйте модуль](setup.md).
 3. Прочитайте [часті запитання](faq.md).
