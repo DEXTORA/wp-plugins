@@ -31,6 +31,9 @@ const ALLOWED = new Set( [
 	'GPL-2.0',
 	'LGPL-2.1-or-later',
 	'LGPL-2.1+',
+	// LGPL-2.1-only (dompdf): approved by owner 2026-12-15.
+	'LGPL-2.1-only',
+	'LGPL-2.1',
 	'LGPL-3.0-or-later',
 	'LGPL-3.0+',
 	'MIT',
@@ -47,6 +50,10 @@ const ALLOWED = new Set( [
 const CONDITIONS = {
 	'GPL-2.0-only': 'allowed only while the plugin stays GPL-2.0',
 	'GPL-2.0': 'allowed only while the plugin stays GPL-2.0',
+	'LGPL-2.1-only':
+		'approved by owner 2026-12-15 (dompdf); LGPL-2.1 section 3 allows use under GPL-2.0 or later',
+	'LGPL-2.1':
+		'approved by owner 2026-12-15 (dompdf); LGPL-2.1 section 3 allows use under GPL-2.0 or later',
 	'LGPL-3.0-or-later': 'allowed only for GPLv3-compatible use',
 	'LGPL-3.0+': 'allowed only for GPLv3-compatible use',
 	'Apache-2.0': 'allowed only while the plugin is GPL-2.0-or-later',

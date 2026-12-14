@@ -1,9 +1,9 @@
-# Module: DEXTORA B2B for Ukraine (`dextora-ua-b2b`)
+# Module: DEXTORA B2B Invoices for WooCommerce (`dextora-ua-b2b`)
 
 | Item | Value |
 |---|---|
 | Module id | `ua-b2b` |
-| Slug / name (ADR 0010) | `dextora-ua-b2b` / DEXTORA B2B for Ukraine |
+| Slug / name (ADR 0010) | `dextora-ua-b2b` / DEXTORA B2B Invoices for WooCommerce (owner decision 2026-12-15; first name "DEXTORA B2B for Ukraine") |
 | Requires Plugins | `dextora`, `woocommerce` |
 | Markets | `ua` |
 | Core API | `1.0` minimum |
@@ -11,7 +11,7 @@
 | Roadmap phase | 1 |
 | Supports DEXTORA service | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
 | Threat model (G0) | [../threat-models/ua-b2b.md](../threat-models/ua-b2b.md) (G0 status: approved by the owner on 2026-12-14) |
-| Status | Draft (v1.0 scope §2–§15; v1.x addition §16) |
+| Status | Implemented as 0.1.0 (test release, branch `feat/ua-b2b`); decisions of the build in §17 (approved by the owner on 2026-12-15), compatibility in §18. v1.x addition §16 not implemented |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).
 
@@ -64,7 +64,10 @@ Ukrainian shops sell to companies (ТОВ, ПП) and to individual entrepreneurs
 | `invoice_next_number` | number | 1 | Next sequence number. Change only with a confirmation. |
 | `invoice_valid_days` | number | 3 | Validity period shown on the invoice. |
 | `payment_purpose` | text template | `Оплата за рахунком № {number} від {date}, {vat}` | Max 140 characters after expansion (field limit, §7.4). |
-| `qr_format` | select: 002 / 003 | 002 | See §7.4 and open question 3. |
+| `qr_format` | select: 002 / 003 | 002 | See §7.4 and open question 3 (decision D1 in §17). |
+| `qr_category_purpose` | text `[A-Z]{4}/[A-Z]{4}` | — | Required when `qr_format` = 003; no default (decision D5). |
+| `email_attach_on_hold`, `email_attach_invoice` | toggle | on | Attachment per e-mail (§4.3). |
+| `delete_documents` | toggle | off | Delete the invoice PDFs on uninstall (threat model 13-T). |
 | `qr_enabled` | toggle | on | |
 | `credit_footer` | toggle | off | Optional "Made with DEXTORA" footer on the PDF (guideline 10 [S1]: off by default). |
 
@@ -101,7 +104,7 @@ Gateway settings (WooCommerce > Settings > Payments): enable, title, description
 - My Account > Orders: "Invoice" action for orders with an invoice.
 - E-mails: PDF attachment on "Order on-hold" and "Customer invoice / Order details" e-mails (setting per e-mail).
 - Download URL: `?dextora-ua-b2b-invoice=<order id>&exp=<unix time>&sig=<signature>`. No direct file URL. No bare order key in the URL (SECURITY.md §9 rule 16).
-  - Guest: `sig` = `HMAC-SHA256( order_id | order_key | exp )` with the module secret `link_key` (random, made at activation, kept in the secrets store). Compare with `hash_equals()`. Expiry: 24 hours (proposal; owner confirms). The thank-you page and My Account make a fresh link on each view. E-mails carry the PDF as an attachment, not a link.
+  - Guest: `sig` = `HMAC-SHA256( order_id | order_key | exp )` with the module secret `link_key` (random, made at activation, kept in the secrets store). Compare with `hash_equals()`. Expiry: 24 hours (decision D2 in §17). The thank-you page and My Account make a fresh link on each view. E-mails carry the PDF as an attachment, not a link.
   - Logged-in: the user is the order customer, or has `edit_shop_orders`.
   - Response headers: `Content-Type: application/pdf`, `Content-Disposition: attachment` with a sanitised file name, `X-Content-Type-Options: nosniff`, `Cache-Control: private, no-store`.
   - Failed checks count per IP; HTTP 429 after the limit.
@@ -152,7 +155,7 @@ Source: python-stdnum `ua/rntrc` [S22].
 1. Weights `[-1,5,7,9,4,6,10,5,7]` on d1..d9.
 2. Check digit = `(Σ mod 11) mod 10`. Compare with d10.
 
-Test vector: `1759013776` valid (Σ = 270, 270 mod 11 = 6) [S22]. Digits 1–5 relate to the birth date [S23]; the module does not use this. A person can refuse an RNOKPP for religious reasons and use a passport number; then the tax code field accepts no code and shows a hint (open question 5).
+Test vector: `1759013776` valid (Σ = 270, 270 mod 11 = 6) [S22]. Digits 1–5 relate to the birth date [S23]; the module does not use this. A person can refuse an RNOKPP for religious reasons and use a passport number; then the buyer buys as a private person in 0.1.0 (decision D3 in §17; open question 5).
 
 ### 7.3 VAT payer number (12 digits)
 
@@ -314,7 +317,7 @@ None. The QR code is generated locally. The URL inside the QR code (`bank.gov.ua
 
 ## 14. Open questions for the owner
 
-1. Plugin name and slug (`dextora-ua-b2b`, "DEXTORA B2B for Ukraine").
+1. Plugin name and slug (`dextora-ua-b2b`, "DEXTORA B2B for Ukraine"). Decided: name "DEXTORA B2B Invoices for WooCommerce", slug unchanged (owner, 2026-12-15).
 2. Do we add the delivery note (видаткова накладна) or the act in v1, or later?
 3. QR format default: 002 (wide support, fewer fields) or 003 (reference, validity, edit lock)? Needs a test with banking apps.
 4. Source of the official ₴ sign vector for the QR centre (request from NBU or take from the act annex).
@@ -324,7 +327,7 @@ None. The QR code is generated locally. The URL inside the QR code (`bank.gov.ua
 
 ## 15. Sources
 
-S1, S7, S20–S30, S124 in [../SOURCES.md](../SOURCES.md).
+S1, S7, S20–S30, S124, S150, S151 in [../SOURCES.md](../SOURCES.md).
 
 ## 16. v1.x: EDRPOU autofill ("bring your own key")
 
@@ -373,3 +376,43 @@ The EDRPOU code (a public company identifier) goes to the chosen provider only a
 
 1. Default provider and whether to show a provider choice in the onboarding wizard (OPEN-QUESTIONS.md D15).
 2. Use the free official open data set (bulk import into a local table) as an offline option? Large data set, no contacts (§16.2).
+
+## 17. Decisions made in the 0.1.0 build
+
+The TODO(spec) items and open points of this spec got the safest documented default. The owner can change each one; the code keeps it in one place.
+
+| Id | Open point | Decision in 0.1.0 | Where |
+|---|---|---|---|
+| D1 | QR format default (open question 3) | Format **002** (the act's default format, more banking apps; the spec default). 003 is an option. Encoding: the library default Windows-1251 (Annex 1 item 3). | `SettingsSchema::DEFAULTS` |
+| D2 | Expiry of the guest link (§4.3, RR-B2B-7) | **24 hours**; a link with an expiry further than 24 h + 60 s in the future is refused. | `LinkSigner::TTL` |
+| D3 | Buyers without RNOKPP (open question 5) | **Not accepted** in the tax code field: only EDRPOU (8) or RNOKPP (10) with a valid check digit. Such a buyer orders with the switch off (private person). No unvalidated free text reaches the invoice or the QR code. | `BusinessInput` |
+| D4 | Failed download limit (threat model 6-D proposal) | **20 failures per IP in 10 minutes**, then HTTP 429. Valid links and logged-in owners are never blocked. IP = `REMOTE_ADDR` only. | `RateLimiter` |
+| D5 | Category/purpose code of format 003 (open question 6) | **No default.** The field is required when format 003 is chosen; without it the invoice has no QR code and an order note says why. The module does not invent an ISO 20022 code. | `SettingsSchema`, `QrFactory` |
+| D6 | Logo and stamp limits (SR-B2B-18 proposal) | **PNG or JPEG, ≤ 1 MB, ≤ 2000 × 2000 px**, read from the header before the decode; re-encoded PNG copy without metadata (GD). Without GD: no images on the invoice. | `ImageCopy` |
+| D7 | Block checkout field location (§4.2 open technical point) | Location **`order`**: values are saved on the order only, not on the customer. Smaller personal data footprint (threat model 3-I); no WooCommerce pre-fill path for guests (3-S). Pre-fill works in the classic checkout for the logged-in customer from the module's own customer meta. | `BlockCheckout` |
+| D8 | Company required in the block checkout (§4.2 UNVERIFIED) | Server check in `woocommerce_store_api_checkout_update_order_from_request` (HTTP 400 `dextora_ua_b2b_company`); the field is not made required on the client. Verified on WooCommerce 11.3.2 with the Store API. | `BlockCheckout::update_order()` |
+| D9 | Phone mask in the block checkout (§4.2 UNVERIFIED) | No mask; server validation through `woocommerce_blocks_validate_location_address_fields` (HTTP 400 with the field error). Classic checkout: the number is formatted when the field loses focus. | `BlockCheckout`, `assets/js/checkout-classic.js` |
+| D10 | Number sequence (§9) | One options row; `UPDATE … SET option_value = LAST_INSERT_ID( value + 1 )`, then `SELECT LAST_INSERT_ID()` on the same connection; the row is created with `INSERT IGNORE` (never overwritten). No `GET_LOCK`, no custom table. | `Sequence` |
+| D11 | Invoice folder (§9) | Constant `DEXTORA_UA_B2B_INVOICE_DIR` moves the folder outside the web root; else `uploads/dextora-ua-b2b/<32 hex>/<32 hex>.pdf` with `index.php`, `.htaccess`, `web.config`. Diagnostics remote check requests a probe file. On the Local (Nginx) test site the check gives "warn", as designed. | `Storage`, `Diagnostics` |
+| D12 | VAT amount on the invoice for a VAT payer (§7.5) | The VAT line shows the stored order tax total. The module does not compute VAT itself. | `InvoiceBuilder` |
+| D13 | Lines (§7.5) | Items after discounts with taxes, fees, and shipping as "Доставка"; unit "шт." or the product attribute `unit` (filter `dextora_ua_b2b_invoice_unit`). No separate discount line. | `InvoiceBuilder` |
+| D14 | Invoice language with WPML/Polylang (owner request 2026-12-14) | The PDF stays in Ukrainian (I18N.md §2: fixed-language accounting document). Merchant texts of the gateway are translatable through `wpml-config.xml`. | `wpml-config.xml` |
+| D15 | Display name (owner decisions 2026-12-14 and 2026-12-15) | "DEXTORA B2B Invoices for WooCommerce"; slug unchanged. | plugin header, readme, user docs |
+
+Core services that MODULE-API.md §8 lists but core API 1.0 does not have yet (`sign()`, `rate_limit()`, `orders()`, `money()`): the module uses `hash_hmac()` + `hash_equals()`, a transient counter, `WC_Order` CRUD and an integer parser (`Money`) inside its own namespace. Replace them with the core services when they exist.
+
+## 18. Compatibility (owner request 2026-12-14)
+
+Checked on the Local test site (WordPress 7.2, PHP 8.2, WooCommerce 11.3.2, Nginx), plugins from wordpress.org, one at a time with the module active. Checks: module boots, classic and block fields registered, gateway registered, invoice regenerates, e-mail attachment present.
+
+| Plugin | Version | Result |
+|---|---|---|
+| PDF Invoices & Packing Slips for WooCommerce | 6.0.1 | Pass. It bundles its own prefixed dompdf (`WPO\IPS\Vendor\Dompdf`); the module's Strauss-prefixed copy loads next to it. Separate documents and files; no shared hooks. |
+| Checkout Field Editor (Checkout Manager) for WooCommerce | 2.2.2 | Pass. Field keys are unique (`dextora_ua_b2b_*`, `dextora-ua-b2b/*`). |
+| LiteSpeed Cache | 7.9.5 | Pass. The download answers with `Cache-Control: private, no-store, max-age=0` and `X-LiteSpeed-Cache-Control: no-cache` [S151] (the effect of `no-cache` in that header is UNVERIFIED in the LiteSpeed docs). Not tested on a LiteSpeed web server (the test site runs Nginx). |
+| TranslatePress | 3.4.2 | Pass. |
+| Polylang | 3.9.3 | Pass. Polylang finds `plugins/dextora-ua-b2b/wpml-config.xml` and reads the 3 admin-text keys (gateway title, description, instructions). |
+| WPML | — | Not tested (paid). WPML reads `wpml-config.xml` from the root folder of the plugin [S150]. The nested `admin-texts` syntax for an option array is UNVERIFIED against WPML docs; Polylang reads it (row above). |
+
+Multi-currency: the payment method is shown only when the store currency is UAH; the invoice and the QR code use the stored order total and currency; a non-UAH order gets an invoice without the QR code and an order note.
+

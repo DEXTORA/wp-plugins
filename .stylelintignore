@@ -1,0 +1,5 @@
+# Third-party and generated code: not ours to restyle (same as the PHP gates).
+**/vendor/**
+**/vendor-prefixed/**
+**/node_modules/**
+**/build/**

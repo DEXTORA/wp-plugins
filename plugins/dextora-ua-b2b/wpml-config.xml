@@ -1,0 +1,14 @@
+<wpml-config>
+	<!--
+		Texts that the merchant enters and the customer sees, translatable with WPML String
+		Translation or Polylang (both read this file). The invoice PDF is a Ukrainian accounting
+		document and stays in Ukrainian (I18N.md §2).
+	-->
+	<admin-texts>
+		<key name="woocommerce_dextora_ua_b2b_invoice_settings">
+			<key name="title"/>
+			<key name="description"/>
+			<key name="instructions"/>
+		</key>
+	</admin-texts>
+</wpml-config>
