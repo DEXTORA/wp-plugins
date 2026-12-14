@@ -9,7 +9,7 @@
 | Core API | `1.0` minimum (+ minor additions if needed) |
 | Roadmap phase | 3 |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/threat-models/ua-installments.md` (to write before code) |
+| Threat model (G0) | [../threat-models/ua-installments.md](../threat-models/ua-installments.md) (draft, awaiting owner approval) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).
@@ -261,3 +261,30 @@ Links to each bank's terms and privacy policy: owner confirms the URLs.
 ## 15. Sources
 
 S1, S7, S45, S50–S56 in [../SOURCES.md](../SOURCES.md).
+
+## 16. Open TODO(spec) items that block code
+
+Source: threat model [../threat-models/ua-installments.md §10](../threat-models/ua-installments.md#10-open-items-todospec-that-block-code). Code of the affected part waits until the item is closed with a source in [../SOURCES.md](../SOURCES.md).
+
+| Id | TODO(spec) | Blocks |
+|---|---|---|
+| I-1 | PrivatBank: callback answer (status code, body) and retry policy. Not in [S51]. | Callback handler |
+| I-2 | monobank: callback answer and retry policy; whether `SUCCESS/ACTIVE` sends a callback (the page contradicts itself [S52]). | Callback handler, poll plan |
+| I-3 | Signature test vectors. PrivatBank examples show empty request signatures and 32-hex response signatures that do not match base64 SHA-1 [S51]. Get one real pair per call from each bank or sandbox. | Signature builders |
+| I-4 | monobank `total_sum` and product `sum` format (units, decimals) and the minimum (page ≥ 2 vs Swagger ≥ 1 [S52][S53]). | Create request |
+| I-5 | monobank `/api/v2/client/validate`: terms of use and limits; owner decides whether to call it. | Phone check at checkout |
+| I-6 | Widget and checkout wording approved by the owner and each bank (§14 question 3). | Widget |
+| I-7 | Permission to ship bank logos and names in a public GPL plugin (§14 question 4). | Widget, gateway titles |
+| I-8 | Default confirm mode: manual or on "Completed" (§14 question 5). Threat model default: manual. | Hold confirm flow |
+| I-9 | monobank `return`: is a repeat with the same `store_return_id` safe; partial return rules. | Refund retry |
+| I-10 | A-Bank: all 10 items of §7.3. No A-Bank code until version 2 of the threat model is approved. | All A-Bank code |
+| I-11 | PrivatBank programmes and limits (II, PP, others) and confirmation that the Google Doc [S51] is the bank's current spec [S50]. | Settings limits |
+| I-12 | Merchant agreements and private test credentials for both banks (§14 question 1). | E2E tests |
+
+Spec changes that the threat model proposes (apply after owner approval of G0):
+
+- Store the amount sent to the bank (minor units) and the mode (test or live) on the order.
+- Treat a callback only as a trigger. The `state` call (PrivatBank with `showAmount=true`) decides the status, because the PrivatBank callback signature does not cover the amount and the monobank callback has no amount [S51][S52].
+- Do not store the PrivatBank callback fields `iban` and `info{}`.
+- No standalone `client/validate` endpoint; no PrivatBank `sendPhone` push in v1.
+

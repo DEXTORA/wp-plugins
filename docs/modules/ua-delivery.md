@@ -9,7 +9,7 @@
 | Core API | `1.x` minimum |
 | Roadmap phase | 4 |
 | Supports DEXTORA service | Online stores (order → payment → receipt → waybill → CRM): https://dextora.agency/en/services/online-stores/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/threat-models/ua-delivery.md` (to write before code) |
+| Threat model (G0) | [../threat-models/ua-delivery.md](../threat-models/ua-delivery.md) (draft, awaiting owner approval) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).
@@ -144,7 +144,7 @@ Rules: the admin can edit the map. A final WooCommerce status (Completed, Refund
 - Endpoint: `https://api.novaposhta.ua/v2.0/json/`. Body: `{"apiKey", "modelName", "calledMethod", "methodProperties": {}}`.
 - The response is HTTP 200 also for logic errors: always check `success`, `errors`, `errorCodes`, `warnings`.
 - Rate limits: no numbers in the docs; error codes exist for daily limit, attempt limit and IP brute-force limit. The module uses a local directory and backs off on these codes.
-- `getWarehouses` can answer with HTTP 303 to a cached file; follow the redirect only to `novaposhta.ua` hosts. Max 500 per page.
+- `getWarehouses` can answer with HTTP 303 to a cached file; follow the redirect only to `novaposhta.ua` hosts. Max 500 per page. UNVERIFIED: the current official portal does not document the 303 answer [S115]; TODO(spec) D-2.
 
 | Purpose | Model.method | Main properties |
 |---|---|---|
@@ -164,7 +164,7 @@ Rules: the admin can edit the map. A final WooCommerce status (Completed, Refund
 
 Recipient approach: v1 uses `Counterparty.save` + contact person (documented, stable). The "string address" variant (`NewAddress=1`) marks `EDRPOU` as required also for private persons in the schema; test with a real key before use (UNVERIFIED) [S111].
 
-Printing: NP print URLs contain the API key in the path (`my.novaposhta.ua/orders/printDocument/…/apiKey/{KEY}`, `printMarking100x100`, `printMarking85x85`, `scanSheet/printScanSheet`) [S111]. The module never sends these URLs to the browser. A server endpoint (capability `edit_shop_orders` + nonce) fetches the PDF and streams it.
+Printing: NP print URLs contain the API key in the path (`my.novaposhta.ua/orders/printDocument/…/apiKey/{KEY}`, `printMarking100x100`, `printMarking85x85`, `scanSheet/printScanSheet`) [S111]. UNVERIFIED: the current official portal does not document these URLs [S115]; TODO(spec) D-1. The module never sends these URLs to the browser. A server endpoint (capability `edit_shop_orders` + nonce) fetches the PDF and streams it.
 
 ### 7.2 Rozetka Delivery [S112]
 
@@ -248,4 +248,23 @@ Directory tables are dropped on uninstall. Order meta stays.
 
 ## 15. Sources
 
-S7, S110–S114 in [../SOURCES.md](../SOURCES.md).
+S7, S102, S110–S115 in [../SOURCES.md](../SOURCES.md).
+
+## 16. Open TODO(spec) items that block code
+
+Source: threat model [../threat-models/ua-delivery.md §10](../threat-models/ua-delivery.md#10-open-items-todospec-that-block-code). Code of the affected part waits until the item is closed with a source in [../SOURCES.md](../SOURCES.md).
+
+| Id | TODO(spec) | Blocks |
+|---|---|---|
+| D-1 | Nova Poshta print forms: the current official portal does not document the print-form URLs or whether the API key is in the path [S115]. Confirm the mechanism, the content type and the max documents per print. | NP print proxy |
+| D-2 | Nova Poshta: does `getWarehouses` answer with HTTP 303, to which hosts; error codes for daily limit, attempt limit and IP block (not in [S115]). | NP directory sync, back-off rules |
+| D-3 | Nova Poshta key scope and rotation: a key with limited rights, or more than one key per account. | Key rotation steps (G4) |
+| D-4 | Nova Poshta: which field of `InternetDocument.getDocumentList` carries the shop order number (reconcile after a timeout). | Duplicate-waybill guard (SR-DLV-18) |
+| D-5 | Rozetka static token: lifetime, scope, revocation; can a merchant get one without the module storing the password. The same bearer token also reaches billing endpoints [S112]. | Rozetka auth |
+| D-6 | Rozetka rate limits, error format and a test environment (not in [S112]). | Back-off rules, e2e tests |
+| D-7 | Rozetka: idempotency of `POST /api/track`; list filter by `visible_id`. | SR-DLV-18 for Rozetka |
+| D-8 | Meest current v3.0 docs: auth, endpoints, tracking status list, rate limit, print answer type, test account, permission for a public plugin [S113]. | All Meest code |
+| D-9 | Block checkout extension points for the point selector and Store API validation (§4.2; ADR first). | Block checkout code |
+| D-10 | Owner decision: may CI create and delete real NP test waybills (§14 question 2). | Waybill e2e suite (G2), not code |
+| D-11 | Carrier terms and privacy URLs for readme.txt (§10). | Release (G3), not code |
+

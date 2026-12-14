@@ -70,7 +70,7 @@ Test credentials published by providers are referenced by link only. They are no
 
 | Id | Source | URL |
 |---|---|---|
-| S40 | WayForPay Purchase (fields, signature, serviceUrl, answer) | https://wiki.wayforpay.com/en/view/852102 (UA: https://wiki.wayforpay.com/view/852102) |
+| S40 | WayForPay Purchase (fields, signature, serviceUrl, answer). Re-checked 2026-12-14 for the G0 threat model: the page example string and key do not reproduce the published signature | https://wiki.wayforpay.com/en/view/852102 (UA: https://wiki.wayforpay.com/view/852102) |
 | S41 | WayForPay transaction statuses and reason codes | https://wiki.wayforpay.com/en/view/852131 |
 | S42 | WayForPay Refund | https://wiki.wayforpay.com/en/view/852115 |
 | S43 | WayForPay Check Status | https://wiki.wayforpay.com/en/view/852117 |
@@ -85,6 +85,7 @@ Test credentials published by providers are referenced by link only. They are no
 | S56 | Tranzzo: A-Bank installments as a payment method | https://docs.tranzzo.com/docs/payment-methods/buy-now-pay-later/abank/ |
 | S60 | PCI SSC: updates for merchants validating to SAQ A (2025-01-30) | https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a |
 | S61 | PCI SSC FAQ 1588 | https://www.pcisecuritystandards.org/faqs/1588/ |
+| S62 | RFC 6151, §2.3: HMAC-MD5 has no known practical MAC attack; not for new protocol designs | https://www.rfc-editor.org/rfc/rfc6151 |
 
 ## Delivery carriers
 
@@ -95,6 +96,7 @@ Test credentials published by providers are referenced by link only. They are no
 | S112 | Rozetka Delivery OpenAPI ("RZ-Delivery") | https://rz-delivery.rozetka.ua/api/docs/ |
 | S113 | Meest openAPI v3.0: official Postman collection (2020); current wiki not readable by tools | https://documenter.getpostman.com/view/12823986/TVRq1QqQ , https://wiki.meest-group.com/api/ua/v3.0/openAPI |
 | S114 | Rozetka Delivery registration process | https://help.rozetka.delivery/p28-registration-process.html |
+| S115 | Nova Poshta API 2.0, general information on the official API portal (JSON and XML endpoints, API key in the business cabinet, HTTP 200 also for logic errors). The portal does not document print-form URLs or HTTP 303 answers (checked 2026-12-14) | https://api-portal.novapost.com/api-docs-ua/eng/general-information.md |
 
 ## Security tooling and GitHub
 
