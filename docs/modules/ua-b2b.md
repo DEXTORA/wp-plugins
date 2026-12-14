@@ -10,7 +10,7 @@
 | WooCommerce minimum | 9.9 (conditional fields in the block checkout, see §4.2) |
 | Roadmap phase | 1 |
 | Supports DEXTORA service | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | [../threat-models/ua-b2b.md](../threat-models/ua-b2b.md) (G0 status: awaiting owner approval) |
+| Threat model (G0) | [../threat-models/ua-b2b.md](../threat-models/ua-b2b.md) (G0 status: approved by the owner on 2026-12-14) |
 | Status | Draft (v1.0 scope §2–§15; v1.x addition §16) |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md).

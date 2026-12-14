@@ -56,8 +56,8 @@ All modules, wave-3 candidates and skipped niches: [docs/MODULES-REGISTRY.md](do
 
 | File | Plugin | Status |
 |---|---|---|
-| [docs/threat-models/core.md](docs/threat-models/core.md) | `dextora` (core) | G0: awaiting owner approval |
-| [docs/threat-models/ua-b2b.md](docs/threat-models/ua-b2b.md) | `dextora-ua-b2b` | G0: awaiting owner approval |
+| [docs/threat-models/core.md](docs/threat-models/core.md) | `dextora` (core) | G0: approved by the owner on 2026-12-14 |
+| [docs/threat-models/ua-b2b.md](docs/threat-models/ua-b2b.md) | `dextora-ua-b2b` | G0: approved by the owner on 2026-12-14 |
 
 ### Decisions, plan, questions
 
