@@ -16,6 +16,8 @@ use Dextora\Core\Catalog\Catalog;
 use Dextora\Core\Diagnostics\Diagnostics;
 use Dextora\Core\Diagnostics\SiteHealth;
 use Dextora\Core\Diagnostics\SupportReport;
+use Dextora\Core\Lib\Qr\NbuQr;
+use Dextora\Core\Lib\Validate\Validators;
 use Dextora\Core\Lifecycle\Activator;
 use Dextora\Core\Log\Cleanup;
 use Dextora\Core\Log\CsvExporter;
@@ -485,6 +487,20 @@ final class Plugin {
 			'telemetry',
 			fn (): Telemetry => new Telemetry( $this->modules, $this->log_repository(), $this->log( Ids::CORE ), $this->version, Telemetry::BUILD_ENABLED, Telemetry::ENDPOINT )
 		);
+	}
+
+	/**
+	 * Validators of the shared library: edrpou(), rnokpp(), iban(), iban_ua(), phone_ua() (MODULE-API.md §8).
+	 */
+	public function validate(): Validators {
+		return $this->service( 'validate', static fn (): Validators => new Validators() );
+	}
+
+	/**
+	 * NBU payment QR builder of the shared library: build(), svg(), png() (ADR 0009).
+	 */
+	public function nbu_qr(): NbuQr {
+		return $this->service( 'nbu_qr', fn (): NbuQr => new NbuQr( $this->validate() ) );
 	}
 
 	/**

@@ -22,11 +22,17 @@
 		<ignoreFiles allowMissingFiles="true">
 			<directory name="vendor"/>
 			<directory name="plugins/*/vendor"/>
+			<directory name="plugins/*/vendor-prefixed"/>
 			<directory name="plugins/*/build"/>
 			<directory name="plugins/*/node_modules"/>
 			<directory name="plugins/*/tests"/>
 		</ignoreFiles>
 	</projectFiles>
+
+	<!-- Strauss-prefixed third-party code: load its types, do not inspect it. -->
+	<extraFiles>
+		<directory name="plugins/dextora/vendor-prefixed"/>
+	</extraFiles>
 
 	<plugins>
 		<pluginClass class="PsalmWordPress\Plugin">

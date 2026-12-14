@@ -60,6 +60,8 @@ Test credentials published by providers are referenced by link only. They are no
 | S26 | Supreme Court position, case No. 915/641/19 (invoice is not a primary document) — secondary report | https://news.dtkt.ua/law/jurisprudence/62706-ci-je-raxunok-na-oplatu-za-tovar-ci-poslugu-pervinnim-dokumentom-poziciia-vs |
 | S27 | Law of Ukraine No. 996-XIV, art. 9 | https://zakon.rada.gov.ua/laws/show/996-14 |
 | S30 | ITU E.164 national numbering plans (Ukraine: +380 + 9 digits; PDF fetch failed, length from index snippet — UNVERIFIED) | https://www.itu.int/oth/T0202 |
+| S31 | IBAN in Ukraine: NBU Board Resolution No. 162 of 28.12.2018 (IBAN by DSTU-N 7167:2010 / ISO 13616); NBU Q&A on IBAN (29 characters: `UA`, 2 check digits, 6-digit NBU id, 19-character account). The MOD 97-10 algorithm is from ISO 13616 / ISO 7064 (standards not readable by tools; the algorithm is checked against the valid IBANs of the NBU QR examples [S20]) | https://bank.gov.ua/admin_uploads/law/28122018_162.pdf , https://finliteracy.bank.gov.ua/admin_uploads/article/Q&A_IBAN.pdf |
+| S32 | RFC 4648 §5, Base64URL (alphabet `-` `_`, padding can be skipped) | https://www.rfc-editor.org/rfc/rfc4648 |
 
 ## PHP libraries and build tools
 

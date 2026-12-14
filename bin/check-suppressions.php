@@ -24,7 +24,7 @@ const DEXTORA_SUP_ID_PATTERN = '/\bSUP-\d{4}\b/';
 const DEXTORA_SUP_MAX_DAYS   = 184;
 const DEXTORA_SUP_FIELDS     = array( 'id', 'gate', 'tool', 'rule', 'location', 'reason', 'approved_by', 'approved_on', 'expires_on' );
 const DEXTORA_SUP_EXTENSIONS = array( 'php', 'phpstub', 'js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx', 'css', 'scss', 'yml', 'yaml', 'sh', 'neon', 'xml', 'toml' );
-const DEXTORA_SUP_SKIP_DIRS  = array( 'vendor', 'node_modules', 'build', '.git', 'gate-fixtures' );
+const DEXTORA_SUP_SKIP_DIRS  = array( 'vendor', 'vendor-prefixed', 'node_modules', 'build', '.git', 'gate-fixtures' );
 
 /**
  * Builds the marker pattern from parts, so this file does not match itself.

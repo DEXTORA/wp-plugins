@@ -9,10 +9,15 @@ declare( strict_types = 1 );
 
 namespace Dextora\Core\Settings;
 
+use Dextora\Core\Lib\Validate\Checksum;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
  * IBAN (ISO 13616 mod-97) and EDRPOU (python-stdnum ua/edrpou [S21]) checks.
+ * The check digit algorithms live in the shared library
+ * (Dextora\Core\Lib\Validate\Checksum); this class adds the strict input
+ * form of the settings field types and the per-country IBAN length.
  *
  * @security-critical
  */
@@ -58,23 +63,7 @@ final class Validators {
 			return false;
 		}
 
-		$moved   = (string) substr( $iban, 4 ) . (string) substr( $iban, 0, 4 );
-		$numeric = '';
-		$length  = strlen( $moved );
-
-		for ( $i = 0; $i < $length; $i++ ) {
-			$char     = $moved[ $i ];
-			$numeric .= ctype_alpha( $char ) ? (string) ( ord( $char ) - 55 ) : $char;
-		}
-
-		$remainder = 0;
-		$length    = strlen( $numeric );
-
-		for ( $i = 0; $i < $length; $i++ ) {
-			$remainder = ( $remainder * 10 + (int) $numeric[ $i ] ) % 97;
-		}
-
-		return 1 === $remainder;
+		return 1 === Checksum::iban_mod97( $iban );
 	}
 
 	/**
@@ -87,24 +76,6 @@ final class Validators {
 			return false;
 		}
 
-		$digits  = array_map( 'intval', str_split( $code ) );
-		$weights = in_array( $digits[0], array( 3, 4, 5 ), true ) ? array( 7, 1, 2, 3, 4, 5, 6 ) : array( 1, 2, 3, 4, 5, 6, 7 );
-
-		$sum = 0;
-		for ( $i = 0; $i < 7; $i++ ) {
-			$sum += $digits[ $i ] * $weights[ $i ];
-		}
-
-		$check = $sum % 11;
-
-		if ( 10 === $check ) {
-			$sum = 0;
-			for ( $i = 0; $i < 7; $i++ ) {
-				$sum += $digits[ $i ] * ( $weights[ $i ] + 2 );
-			}
-			$check = ( $sum % 11 ) % 10;
-		}
-
-		return $check === $digits[7];
+		return Checksum::edrpou_check_digit( (string) substr( $code, 0, 7 ) ) === (int) $code[7];
 	}
 }

@@ -4,3 +4,5 @@
 *.zip binary
 # Dev-only content: never in an export or a plugin build.
 /tests/gate-fixtures export-ignore
+# Strauss output (bin/strauss.php): generated third-party code, collapsed in diffs.
+/plugins/*/vendor-prefixed/** linguist-generated=true

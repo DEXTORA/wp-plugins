@@ -7,6 +7,8 @@ updates:
     directories:
       - "/"
       - "/packages/coding-standards/psalm"
+      - "/packages/build/strauss"
+      - "/plugins/dextora"
     schedule:
       interval: weekly
       day: monday
