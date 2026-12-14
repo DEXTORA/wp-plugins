@@ -24,11 +24,6 @@ msgstr ""
 msgid "https://github.com/DEXTORA/wp-plugins"
 msgstr ""
 
-#. Author URI of the plugin
-#: dextora.php:10
-msgid "https://dextora.agency/"
-msgstr ""
-
 #. Description of the plugin
 #: dextora.php:5
 msgid "Free core for DEXTORA WooCommerce modules: dashboard, module catalog, encrypted settings, event log and Site Health diagnostics."
@@ -42,6 +37,11 @@ msgstr ""
 #: admin/src/pages/Dashboard.js:66
 #: admin/src/pages/Onboarding.js:472
 msgid "DEXTORA"
+msgstr ""
+
+#. Author URI of the plugin
+#: dextora.php:10
+msgid "https://dextora.agency/"
 msgstr ""
 
 #: src/Admin/Menu.php:106
