@@ -4,6 +4,8 @@ Use this checklist for every new DEXTORA plugin. Do the steps in order. Do not s
 
 Definition of Done for a module includes its user docs in `uk` and `en` ([../user/README.md](../user/README.md), [ADR 0011](../decisions/0011-user-docs-on-main-site.md)). A module without complete user docs is not done.
 
+Definition of Done also includes the discovery texts ([DISCOVERY.md](DISCOVERY.md)): `readme.txt` by DISCOVERY.md §2, the Ukrainian readme text in `docs/i18n/readme-uk/<slug>.md` (§4), and the GitHub README row and release notes (§5). A module without them is not done.
+
 ## Step 1 — Fit and scope
 
 - [ ] Read [BUSINESS-FIT.md](BUSINESS-FIT.md). Write which DEXTORA service the module supports and where it links.
@@ -46,10 +48,15 @@ Definition of Done for a module includes its user docs in `uk` and `en` ([../use
 - [ ] G2 passes on the protected tag.
 - [ ] G4 passes before 1.0 (payment, installments, delivery, connectors).
 - [ ] Release checklist ([QUALITY.md §5](QUALITY.md#5-release-checklist-per-plugin)) and wordpress.org submission checklist ([QUALITY.md §6](QUALITY.md#6-wordpressorg-submission-checklist)).
+- [ ] `readme.txt` follows [DISCOVERY.md §2](DISCOVERY.md#2-readmetxt-rules): name with the task term, short description as a direct answer (≤ 150 characters), max. 5 tags, FAQ from the user docs, current changelog. Plugin Check "Plugin Repo": 0 errors.
+- [ ] Ukrainian readme text ready in `docs/i18n/readme-uk/<slug>.md` ([DISCOVERY.md §4](DISCOVERY.md#4-ukrainian-readme-translation)).
+- [ ] Root `README.md` module table updated; GitHub Release with notes ([DISCOVERY.md §5](DISCOVERY.md#5-github)).
 - [ ] User docs complete for the release: no `TODO(`, `draft: true` removed from the pages to publish, `module.json` `status`, `version` and `distribution` set, `changelog.md` matches `CHANGELOG.md`.
 - [ ] G3: owner approves the deploy.
 
 ## Step 7 — After release
 
 - [ ] G5 controls active for the plugin (Dependabot, scans, advisories).
+- [ ] Ukrainian readme strings entered on translate.wordpress.org ([DISCOVERY.md §4](DISCOVERY.md#4-ukrainian-readme-translation)).
+- [ ] Support forum watched by the SLA of [DISCOVERY.md §6](DISCOVERY.md#6-support-forum); `Tested up to` and the release cadence kept ([DISCOVERY.md §3](DISCOVERY.md#3-release-cadence-and-freshness)).
 - [ ] ADRs written for the decisions made during the build.
