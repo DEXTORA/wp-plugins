@@ -20,7 +20,7 @@ import {
 const MODULES = [
 	{
 		slug: 'dextora-ua-b2b',
-		name: 'B2B for Ukraine',
+		name: 'B2B Invoices for WooCommerce',
 		description: 'Company buyers',
 		markets: [ 'ua' ],
 		category: 'b2b',

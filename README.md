@@ -12,7 +12,7 @@ Status values: **In development** = code in this repo, not released; **Spec** = 
 | Plugin | Slug | What it does | Phase | Status |
 |---|---|---|---|---|
 | DEXTORA for WooCommerce | `dextora` | Core: module catalog, settings framework, encrypted secrets, event log, diagnostics, onboarding, opt-in telemetry, shared PHP library | 1 | 0.1.0 release candidate (admin UI, core API 1.0) |
-| DEXTORA B2B for Ukraine | `dextora-ua-b2b` | EDRPOU / RNOKPP fields with checksums, company name, +380 phone check, invoice PDF with the NBU payment QR code | 1 | Spec (threat model approved, user docs draft) |
+| DEXTORA B2B Invoices for WooCommerce | `dextora-ua-b2b` | EDRPOU / RNOKPP fields with checksums, company name, +380 phone check, invoice PDF with the NBU payment QR code | 1 | Spec (threat model approved, user docs draft) |
 | DEXTORA Payments for WayForPay | `dextora-wayforpay` | WayForPay gateway: hosted page, callbacks, refunds, HPOS, block checkout | 2 | Spec |
 | DEXTORA Installments for Ukraine | `dextora-ua-installments` | PrivatBank "Оплата частинами", monobank "Покупка частинами", A-Bank (when the API is available) | 3 | Spec |
 | DEXTORA Delivery for Ukraine | `dextora-ua-delivery` | Nova Poshta, Rozetka Delivery, Meest: points, waybills, bulk, labels, prices, tracking, statuses | 4 | Spec |
@@ -57,7 +57,7 @@ Source of the plugin section on dextora.agency: `/<lang>/plugins/<platform>/<slu
 | [docs/user/README.md](docs/user/README.md) | Contract with the site build: layout, `module.json`, frontmatter, Markdown, translation and call-to-action rules |
 | [docs/user/platforms.json](docs/user/platforms.json) | Platforms: WooCommerce (active); Shopify, Horoshop, PrestaShop, Magento (planned) |
 | [docs/user/woocommerce/dextora/](docs/user/woocommerce/dextora/) | Core: starter pages (draft) |
-| [docs/user/woocommerce/dextora-ua-b2b/](docs/user/woocommerce/dextora-ua-b2b/) | B2B for Ukraine: starter pages (draft) |
+| [docs/user/woocommerce/dextora-ua-b2b/](docs/user/woocommerce/dextora-ua-b2b/) | B2B Invoices for WooCommerce: starter pages (draft) |
 
 Check: `node bin/check-user-docs.mjs` (CI job "Docs check"). This repo holds code for WooCommerce only. The code location for other platforms is open ([docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) C7).
 
