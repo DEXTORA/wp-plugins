@@ -1,5 +1,5 @@
 # Gate G1 (SECURITY.md §4): lint, static analysis, taint analysis, tests, dependency and
-# secret scans. Every job here is a required status check (docs/handbook/CI.md).
+# secret scans; plus the user docs contract check. Every job here is a required status check (docs/handbook/CI.md).
 name: CI
 
 on:
@@ -214,6 +214,22 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
       - run: node bin/check-licenses.mjs
+
+  docs-check:
+    name: Docs check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # User docs contract for the site build (docs/user/README.md, ADR 0011). No npm install needed.
+      - run: node bin/check-user-docs.mjs
 
   gitleaks:
     name: gitleaks

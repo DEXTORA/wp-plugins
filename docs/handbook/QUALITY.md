@@ -107,6 +107,8 @@ Based on the Detailed Plugin Guidelines [S1], the readme standard [S4] and the P
 
 ## 7. Documentation site plan (no publishing now)
 
+Decided by [ADR 0011](../decisions/0011-user-docs-on-main-site.md): source in `docs/user/`, URLs `/<lang>/plugins/<platform>/<slug>/`, contract in [../user/README.md](../user/README.md). The table below lists the page types.
+
 Pages on dextora.agency (owner decides the paths and languages; nothing is published in this phase):
 
 | Page | Content |

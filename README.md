@@ -45,6 +45,20 @@ All plugins are free in full: no Pro version, no locked features. Updates come o
 | [docs/handbook/templates/module-spec.md](docs/handbook/templates/module-spec.md) | Module spec template |
 | [docs/handbook/templates/threat-model.md](docs/handbook/templates/threat-model.md) | Threat model template (gate G0) |
 | [docs/handbook/GLOSSARY.md](docs/handbook/GLOSSARY.md) | Terms |
+| [docs/handbook/templates/user-docs/](docs/handbook/templates/user-docs/) | User docs page templates (uk, en) |
+
+### User docs (dextora.agency plugin section)
+
+Source of the plugin section on dextora.agency: `/<lang>/plugins/<platform>/<slug>/` ([ADR 0011](docs/decisions/0011-user-docs-on-main-site.md)). The site reads these files at build time.
+
+| Path | Content |
+|---|---|
+| [docs/user/README.md](docs/user/README.md) | Contract with the site build: layout, `module.json`, frontmatter, Markdown, translation and call-to-action rules |
+| [docs/user/platforms.json](docs/user/platforms.json) | Platforms: WooCommerce (active); Shopify, Horoshop, PrestaShop, Magento (planned) |
+| [docs/user/woocommerce/dextora/](docs/user/woocommerce/dextora/) | Core: starter pages (draft) |
+| [docs/user/woocommerce/dextora-ua-b2b/](docs/user/woocommerce/dextora-ua-b2b/) | B2B for Ukraine: starter pages (draft) |
+
+Check: `node bin/check-user-docs.mjs` (CI job "Docs check"). This repo holds code for WooCommerce only. The code location for other platforms is open ([docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) C7).
 
 ### Module specs
 
@@ -61,7 +75,7 @@ All modules, wave-3 candidates and skipped niches: [docs/MODULES-REGISTRY.md](do
 
 ### Decisions, plan, questions
 
-- [docs/decisions/](docs/decisions/) — ADR 0001–0010 (owner decisions of 2026-12-14; geo slugs: ADR 0010)
+- [docs/decisions/](docs/decisions/) — ADR 0001–0011 (owner decisions of 2026-12-14; geo slugs: ADR 0010; user docs on the main site: ADR 0011)
 - [docs/MODULES-REGISTRY.md](docs/MODULES-REGISTRY.md) — planned modules, candidates, skipped niches
 - [docs/ROADMAP.md](docs/ROADMAP.md) — phases 0–10 and exit criteria (all security gates required)
 - [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) — resolved by ADR 0009; owner actions left

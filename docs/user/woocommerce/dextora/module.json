@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA",
+		"en": "DEXTORA"
+	},
+	"short_description": {
+		"uk": "Ядро плагінів DEXTORA: спільне меню, каталог модулів, налаштування, журнал подій і діагностика для WordPress і WooCommerce.",
+		"en": "Core of the DEXTORA plugin family: shared admin, module catalog, settings, event log and diagnostics for WordPress and WooCommerce."
+	},
+	"category": "platform",
+	"markets": [ "*" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora",
+	"service_url": {
+		"uk": "/uk/services/online-stores/",
+		"en": "/en/services/online-stores/"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": null,
+		"plugins": []
+	}
+}

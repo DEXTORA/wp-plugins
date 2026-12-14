@@ -37,7 +37,9 @@ Each item needs an owner decision. "Blocks" says which phase cannot finish witho
 | C3 | Client contract clause for telemetry on client sites | Consent text in service contracts. | 1 |
 | C4 | Service page URLs per module for "Need setup or custom work?" | BUSINESS-FIT.md §2 table. | 1 |
 | C5 | Opt-in invoice footer credit "Made with DEXTORA" | Keep as an opt-in (off by default) or drop. | 1 |
-| C6 | Docs site paths and languages on dextora.agency | QUALITY.md §7. No publishing before approval. | 1 |
+| C6 | Docs site paths and languages on dextora.agency | Decided: ADR 0009 C6, ADR 0011 (multi-platform URLs, source in `docs/user/`). No prod publishing before the first plugin release. | 1 |
+| C7 | Code location for non-WooCommerce platforms (Shopify, Horoshop, PrestaShop, Magento) | Own repositories or top-level folders in this repo. This repo stays WooCommerce-only for code until decided (ADR 0011). | first non-WooCommerce module |
+| C8 | User docs: `service_url` per language in each `module.json`; Ukrainian display names of modules | `/uk/services/…/` and `/en/services/…/` paths; the call-to-action block stays hidden while `TODO(owner)` (docs/user/README.md §7). | 1 (prod docs) |
 
 ## D. Provider access (test accounts and agreements)
 

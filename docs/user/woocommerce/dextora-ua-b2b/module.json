@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora-ua-b2b",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA B2B for Ukraine",
+		"en": "DEXTORA B2B for Ukraine"
+	},
+	"short_description": {
+		"uk": "Поля ЄДРПОУ і РНОКПП з перевіркою контрольної цифри, перевірка номера +380 і рахунок на оплату в PDF з QR-кодом НБУ.",
+		"en": "EDRPOU and RNOKPP fields with checksum checks, a +380 phone check and a Ukrainian invoice PDF with the NBU payment QR code."
+	},
+	"category": "b2b",
+	"markets": [ "ua" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora-ua-b2b",
+	"service_url": {
+		"uk": "/uk/services/online-stores/",
+		"en": "/en/services/online-stores/"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": "9.9",
+		"plugins": [ "dextora", "woocommerce" ]
+	}
+}

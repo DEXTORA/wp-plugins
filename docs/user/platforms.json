@@ -1,0 +1,55 @@
+{
+	"$schema": "./platforms.schema.json",
+	"platforms": [
+		{
+			"id": "woocommerce",
+			"name": "WooCommerce",
+			"status": "active",
+			"short_description": {
+				"uk": "Безкоштовні плагіни для WordPress і WooCommerce: одне ядро DEXTORA і окремі модулі.",
+				"en": "Free plugins for WordPress and WooCommerce: one DEXTORA core and separate modules."
+			},
+			"distribution_channel": "WordPress.org Plugin Directory"
+		},
+		{
+			"id": "shopify",
+			"name": "Shopify",
+			"status": "planned",
+			"short_description": {
+				"uk": "Застосунки DEXTORA для Shopify. Заплановано, розробку не розпочато.",
+				"en": "DEXTORA apps for Shopify. Planned, development has not started."
+			},
+			"distribution_channel": "Shopify App Store"
+		},
+		{
+			"id": "horoshop",
+			"name": "Horoshop",
+			"status": "planned",
+			"short_description": {
+				"uk": "Інтеграції DEXTORA для Horoshop. Заплановано, розробку не розпочато.",
+				"en": "DEXTORA integrations for Horoshop. Planned, development has not started."
+			},
+			"distribution_channel": "TODO(owner): Horoshop integration channel"
+		},
+		{
+			"id": "prestashop",
+			"name": "PrestaShop",
+			"status": "planned",
+			"short_description": {
+				"uk": "Модулі DEXTORA для PrestaShop. Заплановано, розробку не розпочато.",
+				"en": "DEXTORA modules for PrestaShop. Planned, development has not started."
+			},
+			"distribution_channel": "PrestaShop Addons"
+		},
+		{
+			"id": "magento",
+			"name": "Magento",
+			"status": "planned",
+			"short_description": {
+				"uk": "Розширення DEXTORA для Magento (Adobe Commerce). Заплановано, розробку не розпочато.",
+				"en": "DEXTORA extensions for Magento (Adobe Commerce). Planned, development has not started."
+			},
+			"distribution_channel": "Adobe Commerce Marketplace"
+		}
+	]
+}
