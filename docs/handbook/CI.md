@@ -9,7 +9,7 @@ Status: phase 0 skeleton. Release and deploy workflows (G2, G3) come in phase 1.
 
 | Workflow | Trigger | Jobs (check names) | Gate |
 |---|---|---|---|
-| `.github/workflows/ci.yml` | pull request, push to `main`, weekly | `PHP lint (7.4, 8.1, 8.3, 8.4)`, `PHPUnit (7.4, 8.1, 8.3, 8.4)`, `PHPCS`, `PHPStan`, `Psalm taint`, `JS and CSS lint`, `Composer audit`, `npm audit`, `OSV-Scanner / osv-scan`, `License allowlist`, `gitleaks`, `Suppressions and workflow lint`, `Gate proof` | G1; weekly run = G5 |
+| `.github/workflows/ci.yml` | pull request, push to `main`, weekly | `PHP lint (7.4, 8.1, 8.3, 8.4)`, `PHPUnit (7.4, 8.1, 8.3, 8.4)`, `PHPCS`, `PHPStan`, `Psalm taint`, `JS and CSS lint`, `Composer audit`, `npm audit`, `OSV-Scanner / osv-scan`, `License allowlist`, `Docs check`, `gitleaks`, `Suppressions and workflow lint`, `Gate proof` | G1; weekly run = G5 |
 | `.github/workflows/codeql.yml` | pull request, push to `main`, weekly | `CodeQL (actions)`, `CodeQL (javascript-typescript)` | G1; weekly run = G5 |
 | `.github/workflows/semgrep.yml` | pull request, push to `main`, weekly | `Semgrep` | G1; weekly run = G5 |
 | `.github/workflows/dependency-review.yml` | pull request | `Dependency review` | G1 |
@@ -29,6 +29,7 @@ Status: phase 0 skeleton. Release and deploy workflows (G2, G3) come in phase 1.
 | npm audit | `npm audit --audit-level=high` | A high or critical advisory exists. |
 | OSV-Scanner | reusable workflow, config `osv-scanner.toml` | A vulnerability is found that `osv-scanner.toml` does not list. |
 | License allowlist | `bin/check-licenses.mjs` | A shipped package has a license outside the SECURITY.md G1 allowlist. |
+| Docs check | `bin/check-user-docs.mjs` (Node, no dependencies), contract [../user/README.md](../user/README.md) | `docs/user/` breaks the contract: schema error in `platforms.json`, `module.json` or page frontmatter; a required page or a language counterpart is missing; a relative link or an image does not resolve; an image has no alt text; a description is longer than 160 characters; the `faq` list has a wrong shape; `TODO(` in a published page. |
 | gitleaks | `bin/install-gitleaks.sh` (pinned CLI, SHA-256 check), `.gitleaks.toml` | A secret is found in the git history. |
 | Suppressions and workflow lint | `bin/check-suppressions.php`, `bin/check-workflows.php`, actionlint | An inline ignore has no valid suppression id; a suppression expired; an action is not pinned by SHA; a job has no `permissions` or `timeout-minutes`. |
 | Gate proof | `bin/gate-proof.sh` | A check does not block its fixture, or the real code does not pass. |
@@ -57,6 +58,7 @@ Composer audit
 npm audit
 OSV-Scanner / osv-scan
 License allowlist
+Docs check
 gitleaks
 Suppressions and workflow lint
 Gate proof
@@ -105,6 +107,7 @@ Update these by hand. Update the version and the hash together.
 | `npm run lint` | JS and CSS lint |
 | `composer audit`, `npm audit --audit-level=high` | Dependency audits |
 | `composer check:licenses` | License allowlist |
+| `npm run check:docs` or `node bin/check-user-docs.mjs` | Docs check |
 | `composer check:suppressions`, `composer check:workflows` | Suppressions and workflow lint |
 | `composer gate-proof` | Gate proof |
 

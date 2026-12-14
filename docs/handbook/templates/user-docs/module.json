@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "<slug>",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "<Display name in Ukrainian>",
+		"en": "<Display name in English>"
+	},
+	"short_description": {
+		"uk": "<Short description in Ukrainian, 50-160 characters>",
+		"en": "<Short description in English, 50-160 characters>"
+	},
+	"category": "<platform | b2b | payments | delivery | fiscal | crm | accounting | pricing | assistant>",
+	"markets": [ "<cc>" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/<slug>",
+	"service_url": {
+		"uk": "TODO(owner)",
+		"en": "TODO(owner)"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": "9.9",
+		"plugins": [ "dextora", "woocommerce" ]
+	}
+}

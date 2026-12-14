@@ -88,7 +88,7 @@ add_action( 'dextora_register_modules', static function () {
 			'secrets'           => array( 'secret_key' ),
 			'diagnostics'       => __NAMESPACE__ . '\\diagnostics',
 			'privacy'           => __NAMESPACE__ . '\\privacy_info',
-			'docs_url'          => 'https://dextora.agency/<docs path, owner decides>',
+			'docs_url'          => 'https://dextora.agency/en/plugins/woocommerce/dextora-wayforpay/',
 			'service_url'       => 'https://dextora.agency/<service page, owner decides>',
 			'icon'              => 'assets/icon.svg',
 			'external_services' => array( 'wayforpay' ),
@@ -122,7 +122,7 @@ add_action( 'plugins_loaded', static function () {
 | `secrets` | string[] | no | Setting keys that the core stores as secrets (§7). |
 | `diagnostics` | callable → Check[] | no | Diagnostic checks (§10). |
 | `privacy` | callable → array | no | Data the module stores and sends; text for the privacy policy guide (§12). |
-| `docs_url` | URL | no | Module documentation. |
+| `docs_url` | URL | no | Module page on dextora.agency: `https://dextora.agency/<lang>/plugins/<platform>/<slug>/` ([../user/README.md §9](../user/README.md#9-links-from-the-plugins), ADR 0011). |
 | `service_url` | URL | yes | Matching DEXTORA service page for the "Need setup or custom work?" block ([BUSINESS-FIT.md](BUSINESS-FIT.md)). The core adds the UTM tags. |
 | `error_codes` | string[] | no | Error codes the module counts for opt-in telemetry ([TELEMETRY.md](TELEMETRY.md)). Codes only, never messages. |
 | `icon` | path in module | no | SVG icon for the catalog (static file, not user content). |

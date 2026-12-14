@@ -2,6 +2,8 @@
 
 Use this checklist for every new DEXTORA plugin. Do the steps in order. Do not skip a step.
 
+Definition of Done for a module includes its user docs in `uk` and `en` ([../user/README.md](../user/README.md), [ADR 0011](../decisions/0011-user-docs-on-main-site.md)). A module without complete user docs is not done.
+
 ## Step 1 — Fit and scope
 
 - [ ] Read [BUSINESS-FIT.md](BUSINESS-FIT.md). Write which DEXTORA service the module supports and where it links.
@@ -29,6 +31,7 @@ Use this checklist for every new DEXTORA plugin. Do the steps in order. Do not s
 - [ ] Create `plugins/<slug>/` from the scaffold in `packages/build` (header with `Requires Plugins`, bootstrap, manifest, `uninstall.php`, `readme.txt`, `CHANGELOG.md`, `zip-allowlist.txt`, tests folders, `.wordpress-org/`).
 - [ ] Register CI path filters and the deploy job for the slug.
 - [ ] Add the module to the core catalog JSON (next core release).
+- [ ] Create the user docs folder `docs/user/<platform>/<slug>/` from [templates/user-docs/](templates/user-docs/): `module.json` and all required pages in `uk` and `en`, `draft: true` ([../user/README.md](../user/README.md)).
 - [ ] Declare HPOS and blocks compatibility when the module touches orders or checkout.
 
 ## Step 5 — Build
@@ -36,16 +39,17 @@ Use this checklist for every new DEXTORA plugin. Do the steps in order. Do not s
 - [ ] Follow [MODULE-API.md](MODULE-API.md), [SECURITY.md §9](SECURITY.md#9-secure-coding-rules), [I18N.md](I18N.md).
 - [ ] Write the tests of the spec test plan with the code, including negative security tests (G1).
 - [ ] Every pull request passes G1.
+- [ ] Every pull request with a user-visible change (setting, screen, label, behavior, error message, hook) updates the user docs in the same pull request. "Docs check" passes.
 
 ## Step 6 — Release
 
 - [ ] G2 passes on the protected tag.
 - [ ] G4 passes before 1.0 (payment, installments, delivery, connectors).
 - [ ] Release checklist ([QUALITY.md §5](QUALITY.md#5-release-checklist-per-plugin)) and wordpress.org submission checklist ([QUALITY.md §6](QUALITY.md#6-wordpressorg-submission-checklist)).
+- [ ] User docs complete for the release: no `TODO(`, `draft: true` removed from the pages to publish, `module.json` `status`, `version` and `distribution` set, `changelog.md` matches `CHANGELOG.md`.
 - [ ] G3: owner approves the deploy.
 
 ## Step 7 — After release
 
 - [ ] G5 controls active for the plugin (Dependabot, scans, advisories).
-- [ ] User docs pages drafted for dextora.agency ([DOCS-STYLE.md](DOCS-STYLE.md)).
 - [ ] ADRs written for the decisions made during the build.

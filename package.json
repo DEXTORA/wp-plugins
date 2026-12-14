@@ -12,6 +12,7 @@
 		"lint:css": "wp-scripts lint-style \"plugins/**/*.{css,scss}\" --allow-empty-input",
 		"lint": "npm run lint:js && npm run lint:css",
 		"check:licenses": "node bin/check-licenses.mjs",
+		"check:docs": "node bin/check-user-docs.mjs",
 		"wp-env": "wp-env"
 	},
 	"devDependencies": {

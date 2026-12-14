@@ -1,0 +1,39 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://github.com/DEXTORA/wp-plugins/docs/user/page.schema.json",
+	"title": "DEXTORA user docs: page frontmatter",
+	"description": "Frontmatter of docs/user/<platform>/<slug>/<lang>/**/*.md. Contract: docs/user/README.md section 5. Rules that depend on the file path (fixed order values, faq only in faq.md) are in bin/check-user-docs.mjs.",
+	"type": "object",
+	"additionalProperties": false,
+	"required": [ "title", "description", "order", "updated", "applies_to" ],
+	"properties": {
+		"title": { "type": "string", "minLength": 3, "maxLength": 70 },
+		"description": { "type": "string", "minLength": 50, "maxLength": 160 },
+		"order": { "type": "integer", "minimum": 1, "maximum": 99 },
+		"updated": {
+			"type": "string",
+			"pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+		},
+		"applies_to": {
+			"type": "string",
+			"pattern": "^(unreleased|\\*|(>=|>|<=|<|=)?\\d+\\.\\d+\\.\\d+( (<=|<)\\d+\\.\\d+\\.\\d+)?)$"
+		},
+		"draft": { "type": "boolean" },
+		"translation": { "const": "pending" },
+		"nav_title": { "type": "string", "minLength": 2, "maxLength": 40 },
+		"faq": {
+			"type": "array",
+			"minItems": 3,
+			"maxItems": 15,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": [ "q", "a" ],
+				"properties": {
+					"q": { "type": "string", "minLength": 10, "maxLength": 150, "pattern": "\\?$" },
+					"a": { "type": "string", "minLength": 10, "maxLength": 600 }
+				}
+			}
+		}
+	}
+}

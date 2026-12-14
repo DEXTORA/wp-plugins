@@ -1,0 +1,151 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://github.com/DEXTORA/wp-plugins/docs/user/module.schema.json",
+	"title": "DEXTORA user docs: module.json",
+	"description": "One file per module: docs/user/<platform>/<slug>/module.json. Contract: docs/user/README.md section 3.",
+	"type": "object",
+	"additionalProperties": false,
+	"required": [
+		"slug",
+		"platform",
+		"name",
+		"short_description",
+		"category",
+		"markets",
+		"status",
+		"languages",
+		"distribution",
+		"github_path",
+		"service_url",
+		"version",
+		"requires"
+	],
+	"properties": {
+		"$schema": { "type": "string" },
+		"slug": {
+			"type": "string",
+			"pattern": "^dextora(-[a-z0-9]+)*$",
+			"maxLength": 60
+		},
+		"platform": {
+			"enum": [ "woocommerce", "shopify", "horoshop", "prestashop", "magento" ]
+		},
+		"name": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [ "uk", "en" ],
+			"properties": {
+				"uk": { "type": "string", "minLength": 3, "maxLength": 70 },
+				"en": { "type": "string", "minLength": 3, "maxLength": 70 }
+			}
+		},
+		"short_description": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [ "uk", "en" ],
+			"properties": {
+				"uk": { "type": "string", "minLength": 50, "maxLength": 160 },
+				"en": { "type": "string", "minLength": 50, "maxLength": 160 }
+			}
+		},
+		"category": {
+			"enum": [ "platform", "b2b", "payments", "delivery", "fiscal", "crm", "accounting", "pricing", "assistant" ]
+		},
+		"markets": {
+			"type": "array",
+			"minItems": 1,
+			"uniqueItems": true,
+			"items": { "type": "string", "pattern": "^([a-z]{2}|\\*)$" }
+		},
+		"status": {
+			"enum": [ "planned", "beta", "stable" ]
+		},
+		"languages": {
+			"type": "array",
+			"minItems": 2,
+			"uniqueItems": true,
+			"items": { "enum": [ "uk", "en" ] }
+		},
+		"distribution": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"wordpress_org_url": {
+					"type": "string",
+					"pattern": "^(|https://wordpress\\.org/plugins/[a-z0-9-]+/)$"
+				},
+				"app_store_url": {
+					"type": "string",
+					"pattern": "^(|https://[^\\s]+)$"
+				},
+				"marketplace_url": {
+					"type": "string",
+					"pattern": "^(|https://[^\\s]+)$"
+				},
+				"note": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": [ "uk", "en" ],
+					"properties": {
+						"uk": { "type": "string", "maxLength": 300 },
+						"en": { "type": "string", "maxLength": 300 }
+					}
+				}
+			}
+		},
+		"github_path": {
+			"type": "string",
+			"pattern": "^(|[a-z0-9-]+(/[a-z0-9-]+)*)$"
+		},
+		"service_url": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [ "uk", "en" ],
+			"properties": {
+				"uk": { "type": "string", "pattern": "^(/uk/services/[a-z0-9/-]+/|TODO\\(owner\\).*)$" },
+				"en": { "type": "string", "pattern": "^(/en/services/[a-z0-9/-]+/|TODO\\(owner\\).*)$" }
+			}
+		},
+		"version": {
+			"type": "string",
+			"pattern": "^(|\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?)$"
+		},
+		"requires": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"wordpress": { "type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$" },
+				"php": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+				"woocommerce": { "type": [ "string", "null" ], "pattern": "^\\d+\\.\\d+(\\.\\d+)?$" },
+				"plugins": {
+					"type": "array",
+					"uniqueItems": true,
+					"items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+				}
+			}
+		}
+	},
+	"allOf": [
+		{
+			"if": { "properties": { "platform": { "const": "woocommerce" } } },
+			"then": {
+				"properties": {
+					"distribution": { "required": [ "wordpress_org_url" ] },
+					"requires": { "required": [ "wordpress", "php", "woocommerce", "plugins" ] }
+				}
+			}
+		},
+		{
+			"if": { "properties": { "platform": { "const": "shopify" } } },
+			"then": { "properties": { "distribution": { "required": [ "app_store_url" ] } } }
+		},
+		{
+			"if": { "properties": { "platform": { "const": "horoshop" } } },
+			"then": { "properties": { "distribution": { "required": [ "note" ] } } }
+		},
+		{
+			"if": { "properties": { "platform": { "enum": [ "prestashop", "magento" ] } } },
+			"then": { "properties": { "distribution": { "required": [ "marketplace_url" ] } } }
+		}
+	]
+}
