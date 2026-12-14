@@ -5,7 +5,7 @@
 # Usage: bin/gate-proof.sh
 #
 # Environment:
-#   GATE_PROOF_STRICT=1           A missing tool is a failure (CI). Default: the check is skipped.
+#   GATE_PROOF_STRICT=1           A missing tool or any SKIP is a failure (CI). Default: the check is skipped.
 #   GATE_PROOF_OPTIONAL="a b"     Tools that may be missing even in strict mode.
 #   GATE_PROOF_ONLINE=0           Skip the checks that need the network (audits, Semgrep packs).
 #
@@ -101,7 +101,8 @@ fi
 
 # 3. PHPStan level 8.
 if have phpstan phpstan vendor/bin/phpstan; then
-	expect_fail "phpstan" "argument\.type" vendor/bin/phpstan analyse --no-progress --memory-limit=1G --error-format=raw -c phpstan.neon.dist "$FIX/phpstan/type-error.php"
+	# JSON output always carries the error identifier; the raw format does not in every environment.
+	expect_fail "phpstan" '"identifier":"argument\.type"' vendor/bin/phpstan analyse --no-progress --memory-limit=1G --error-format=json -c phpstan.neon.dist "$FIX/phpstan/type-error.php"
 	expect_pass "phpstan" composer --no-interaction phpstan
 fi
 
@@ -196,5 +197,10 @@ printf '%s\n' "${summary[@]}"
 echo
 echo "Result: ${passed} OK, ${failed} FAIL, ${skipped} SKIP."
 echo "Not provable locally: CodeQL and dependency review (GitHub-hosted only)."
+
+if [ "$STRICT" = "1" ] && [ "$skipped" -gt 0 ]; then
+	echo "Strict mode: ${skipped} SKIP result(s) are not allowed."
+	exit 1
+fi
 
 [ "$failed" -eq 0 ]

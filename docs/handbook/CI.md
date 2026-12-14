@@ -75,7 +75,7 @@ Do not add path filters at the workflow level. A required check that does not ru
 `tests/gate-fixtures/` holds one deliberately bad file for each check. `bin/gate-proof.sh` runs each tool on its fixture and expects a failure. Then it runs the tool on the real code and expects a pass.
 
 - Run it locally: `composer gate-proof`. A missing tool gives SKIP.
-- CI runs it with `GATE_PROOF_STRICT=1`. Semgrep is proven in `semgrep.yml`.
+- CI runs it with `GATE_PROOF_STRICT=1`: a missing tool or any SKIP fails the job. `bin/install-gitleaks.sh` and `bin/install-gate-tools.sh` install the pinned tools. `semgrep.yml` proves the DEXTORA Semgrep rules again.
 - Normal runs exclude the fixtures: `phpcs.xml.dist`, `phpstan.neon.dist` and `psalm.xml` scan `plugins/` only; `eslint.config.cjs`, `.semgrepignore`, `.gitleaks.toml` and the CodeQL config ignore `tests/gate-fixtures/`.
 - Fixture lock files end with `.fixture`. Thus the dependency graph, Dependabot and OSV-Scanner do not read them. The script copies them to a temporary folder.
 - The fixtures are outside `plugins/`. Thus no plugin build contains them. `.gitattributes` marks them `export-ignore`.
@@ -89,6 +89,7 @@ Update these by hand. Update the version and the hash together.
 | Pin | File |
 |---|---|
 | gitleaks CLI version and SHA-256 | `bin/install-gitleaks.sh` |
+| OSV-Scanner and actionlint versions and SHA-256, Semgrep image digest | `bin/install-gate-tools.sh` |
 | Semgrep container image digest | `.github/workflows/semgrep.yml` |
 | actionlint container image digest | `.github/workflows/ci.yml` (`policy` job) |
 

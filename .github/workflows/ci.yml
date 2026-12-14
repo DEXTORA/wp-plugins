@@ -278,9 +278,9 @@ jobs:
       - run: composer install --no-progress --prefer-dist --working-dir=packages/coding-standards/psalm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: bin/install-gitleaks.sh
+      - run: bin/install-gate-tools.sh
       # Each G1 check must block its bad fixture and pass on the real code.
-      # Semgrep is proven in semgrep.yml; OSV-Scanner and actionlint are proven locally.
+      # Strict mode: a missing tool or any SKIP fails the job.
       - run: bin/gate-proof.sh
         env:
           GATE_PROOF_STRICT: "1"
-          GATE_PROOF_OPTIONAL: "semgrep osv-scanner actionlint"
