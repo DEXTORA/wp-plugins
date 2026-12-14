@@ -11,4 +11,30 @@
 #   approved_by: owner
 #   approved_on: 2026-12-14
 #   expires_on: 2027-06-14   # max 6 months, then review again
-[]
+- id: SUP-0001
+  gate: G1
+  tool: phpcs
+  rule: WordPress.WP.AlternativeFunctions
+  location: "*/tests/*"
+  reason: "Tests read fixture files and use PHP stream functions; WP filesystem wrappers are not loaded in unit tests. Test code is not shipped (export-ignore)."
+  approved_by: owner
+  approved_on: 2026-12-14
+  expires_on: 2027-06-14
+- id: SUP-0002
+  gate: G1
+  tool: phpcs
+  rule: WordPress.NamingConventions.PrefixAllGlobals
+  location: "*/tests/*"
+  reason: "Test doubles and shims declare unprefixed global functions that mirror WordPress core functions. Test code is not shipped (export-ignore)."
+  approved_by: owner
+  approved_on: 2026-12-14
+  expires_on: 2027-06-14
+- id: SUP-0003
+  gate: G1
+  tool: phpcs
+  rule: WordPress.WP.GlobalVariablesOverride
+  location: "*/tests/*"
+  reason: "Tests set WordPress globals (for example $wpdb, $current_user) to build the test state. Test code is not shipped (export-ignore)."
+  approved_by: owner
+  approved_on: 2026-12-14
+  expires_on: 2027-06-14

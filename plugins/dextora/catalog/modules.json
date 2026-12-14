@@ -1,0 +1,116 @@
+{
+	"schema": 1,
+	"note": "Static catalog of the DEXTORA modules (ARCHITECTURE.md §7, ADR 0010, ADR 0012).",
+	"modules": [
+		{
+			"slug": "dextora-ua-b2b",
+			"id": "ua-b2b",
+			"name": "DEXTORA B2B for Ukraine",
+			"description": "Company buyers: tax code checks, invoices for bank transfer with the NBU payment QR code.",
+			"markets": [ "ua" ],
+			"category": "b2b",
+			"platform": "woocommerce",
+			"requires_woocommerce": true,
+			"service_url": "https://dextora.agency/en/services/integrations/erp-accounting-integration/"
+		},
+		{
+			"slug": "dextora-wayforpay",
+			"id": "wayforpay",
+			"name": "DEXTORA Payments for WayForPay",
+			"description": "WayForPay payment gateway for the classic and the block checkout, with refunds.",
+			"markets": [ "ua" ],
+			"category": "payments",
+			"platform": "woocommerce",
+			"requires_woocommerce": true,
+			"service_url": "https://dextora.agency/en/services/integrations/payment-integration/"
+		},
+		{
+			"slug": "dextora-ua-installments",
+			"id": "ua-installments",
+			"name": "DEXTORA Installments for Ukraine",
+			"description": "Installment payments of Ukrainian banks at the checkout.",
+			"markets": [ "ua" ],
+			"category": "payments",
+			"platform": "woocommerce",
+			"requires_woocommerce": true,
+			"service_url": "https://dextora.agency/en/services/integrations/payment-integration/"
+		},
+		{
+			"slug": "dextora-ua-delivery",
+			"id": "ua-delivery",
+			"name": "DEXTORA Delivery for Ukraine",
+			"description": "Ukrainian carriers: pickup points at the checkout, waybills and tracking.",
+			"markets": [ "ua" ],
+			"category": "delivery",
+			"platform": "woocommerce",
+			"requires_woocommerce": true,
+			"service_url": "https://dextora.agency/en/services/online-stores/"
+		},
+		{
+			"slug": "dextora-assistant",
+			"id": "assistant",
+			"name": "DEXTORA Assistant",
+			"description": "Connector between the site and the DEXTORA Assistant service.",
+			"markets": [ "*" ],
+			"category": "assistant",
+			"platform": "wp",
+			"requires_woocommerce": false,
+			"service_url": "https://dextora.agency/en/plugins/woocommerce/dextora-assistant/"
+		},
+		{
+			"slug": "dextora-ua-iban-payments",
+			"id": "ua-iban-payments",
+			"name": "DEXTORA IBAN Payments for Ukraine",
+			"description": "Payment by bank transfer to an IBAN with the NBU payment QR code.",
+			"markets": [ "ua" ],
+			"category": "payments",
+			"platform": "woocommerce",
+			"requires_woocommerce": true,
+			"service_url": "https://dextora.agency/en/services/integrations/payment-integration/"
+		},
+		{
+			"slug": "dextora-ua-crm-bridge",
+			"id": "ua-crm-bridge",
+			"name": "DEXTORA CRM Bridge for Ukraine",
+			"description": "Sends orders and leads to CRM systems that Ukrainian businesses use.",
+			"markets": [ "ua" ],
+			"category": "crm",
+			"platform": "wp",
+			"requires_woocommerce": false,
+			"service_url": "https://dextora.agency/en/services/integrations/crm-integration/"
+		},
+		{
+			"slug": "dextora-ua-prro",
+			"id": "ua-prro",
+			"name": "DEXTORA PRRO for Ukraine",
+			"description": "Fiscal receipts through a software cash register (PRRO).",
+			"markets": [ "ua" ],
+			"category": "fiscal",
+			"platform": "woocommerce",
+			"requires_woocommerce": true,
+			"service_url": "https://dextora.agency/en/services/integrations/payment-integration/"
+		},
+		{
+			"slug": "dextora-dilovod",
+			"id": "dilovod",
+			"name": "DEXTORA Sync for Dilovod",
+			"description": "Sync of orders, stock and prices with Dilovod.",
+			"markets": [ "ua" ],
+			"category": "accounting",
+			"platform": "woocommerce",
+			"requires_woocommerce": true,
+			"service_url": "https://dextora.agency/en/services/integrations/erp-accounting-integration/"
+		},
+		{
+			"slug": "dextora-ua-nbu-pricing",
+			"id": "ua-nbu-pricing",
+			"name": "DEXTORA NBU Pricing for Ukraine",
+			"description": "Product prices in hryvnia from the official NBU exchange rate.",
+			"markets": [ "ua" ],
+			"category": "pricing",
+			"platform": "woocommerce",
+			"requires_woocommerce": true,
+			"service_url": "https://dextora.agency/en/services/online-stores/"
+		}
+	]
+}

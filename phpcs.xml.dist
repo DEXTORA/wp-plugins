@@ -16,4 +16,17 @@
 	<arg name="parallel" value="8"/>
 
 	<rule ref="./packages/coding-standards/phpcs.xml"/>
+
+	<!-- Unit tests model WordPress functions with plain PHP (parse_url, json_encode, strip_tags). -->
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+
+	<!-- Unit tests set $GLOBALS['wpdb'] and define WordPress constants (AUTH_KEY, WP_PLUGIN_DIR) as fixtures. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.GlobalVariablesOverride">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
 </ruleset>

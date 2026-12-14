@@ -75,7 +75,7 @@ All modules, wave-3 candidates and skipped niches: [docs/MODULES-REGISTRY.md](do
 
 ### Decisions, plan, questions
 
-- [docs/decisions/](docs/decisions/) — ADR 0001–0011 (owner decisions of 2026-12-14; geo slugs: ADR 0010; user docs on the main site: ADR 0011)
+- [docs/decisions/](docs/decisions/) — ADR 0001–0013 (owner decisions of 2026-12-14; geo slugs: ADR 0010; user docs on the main site: ADR 0011; catalog wordpress.org query: ADR 0012; core API 1.0 contract details: ADR 0013)
 - [docs/MODULES-REGISTRY.md](docs/MODULES-REGISTRY.md) — planned modules, candidates, skipped niches
 - [docs/ROADMAP.md](docs/ROADMAP.md) — phases 0–10 and exit criteria (all security gates required)
 - [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) — resolved by ADR 0009; owner actions left

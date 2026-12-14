@@ -1,0 +1,16 @@
+{
+	"schema": 1,
+	"modules": [
+		{ "slug": "dextora-ua-one", "id": "ua-one", "name": "UA one", "description": "UA module.", "markets": [ "ua" ], "category": "payments", "platform": "woocommerce", "requires_woocommerce": true, "service_url": "https://dextora.agency/ua-one/" },
+		{ "slug": "dextora-eu-one", "id": "eu-one", "name": "EU one", "description": "EU module.", "markets": [ "eu" ], "category": "tax", "platform": "woocommerce", "requires_woocommerce": true, "service_url": "https://dextora.agency/eu-one/" },
+		{ "slug": "dextora-pl-one", "id": "pl-one", "name": "PL one", "description": "PL module.", "markets": [ "pl" ], "category": "delivery", "platform": "woocommerce", "requires_woocommerce": true, "service_url": "https://dextora.agency/pl-one/" },
+		{ "slug": "dextora-all-one", "id": "all-one", "name": "All one", "description": "Market-agnostic module.", "markets": [ "*" ], "category": "assistant", "platform": "wp", "requires_woocommerce": false, "service_url": "https://dextora.agency/all-one/" },
+		{ "slug": "hello-dolly", "id": "hello-dolly", "name": "Not ours", "markets": [ "*" ], "service_url": "https://dextora.agency/" },
+		{ "slug": "dextora-bad-id", "id": "other", "name": "Bad id", "markets": [ "ua" ], "service_url": "https://dextora.agency/" },
+		{ "slug": "dextora-bad-market", "id": "bad-market", "name": "Bad market", "markets": [ "UA" ], "service_url": "https://dextora.agency/" },
+		{ "slug": "dextora-mixed", "id": "mixed", "name": "Mixed", "markets": [ "*", "ua" ], "service_url": "https://dextora.agency/" },
+		{ "slug": "dextora-bad-url", "id": "bad-url", "name": "Bad URL", "markets": [ "ua" ], "service_url": "javascript:alert(1)" },
+		{ "slug": "dextora-ua-one", "id": "ua-one", "name": "Duplicate", "markets": [ "ua" ], "service_url": "https://dextora.agency/" },
+		"not an object"
+	]
+}

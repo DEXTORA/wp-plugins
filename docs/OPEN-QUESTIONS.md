@@ -76,6 +76,7 @@ See §14 of each spec:
 - Dilovod: [modules/dilovod.md §14](modules/dilovod.md#14-open-questions-for-the-owner).
 - NBU pricing: [modules/ua-nbu-pricing.md §14](modules/ua-nbu-pricing.md#14-open-questions-for-the-owner).
 - Phase order 6–10: the owner can reorder (ADR 0008).
+- Core debug mode: one switch for all modules with a 24-hour timer is the 1.0 default (ADR 0013 item 7). Later idea: a debug switch per module. Not blocking.
 
 ## F. Competitive note
 

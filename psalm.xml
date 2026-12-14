@@ -35,6 +35,8 @@
 			<!-- WooCommerce hooks that the plugins use; the plugin knows only the WordPress core hooks. -->
 			<hooks>
 				<directory name="packages/coding-standards/psalm/hooks/woocommerce"/>
+				<!-- Hooks of the DEXTORA core that have no do_action() call in the scanned code (cron jobs) or need typed args. -->
+				<directory name="packages/coding-standards/psalm/hooks/dextora"/>
 			</hooks>
 		</pluginClass>
 	</plugins>

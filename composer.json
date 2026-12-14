@@ -15,7 +15,9 @@
         "squizlabs/php_codesniffer": "^3.13",
         "symfony/yaml": "^5.4",
         "szepeviktor/phpstan-wordpress": "^2.0",
-        "wp-coding-standards/wpcs": "^3.4"
+        "wp-cli/i18n-command": "^2.6",
+        "wp-coding-standards/wpcs": "^3.4",
+        "yoast/phpunit-polyfills": "^4.0"
     },
     "autoload": {
         "psr-4": {
@@ -48,6 +50,8 @@
         "test": "phpunit",
         "check:suppressions": "php bin/check-suppressions.php",
         "check:workflows": "php bin/check-workflows.php",
+        "check:pot": "bin/check-pot.sh",
+        "make-pot": "bin/check-pot.sh --write",
         "check:licenses": "node bin/check-licenses.mjs",
         "gate-proof": "bin/gate-proof.sh"
     }

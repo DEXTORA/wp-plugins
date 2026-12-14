@@ -4,23 +4,424 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DEXTORA 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dextora\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T00:00:00+00:00\n"
+"POT-Creation-Date: 2026-12-14T17:53:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dextora\n"
 
 #. Plugin Name of the plugin
+#. Author of the plugin
+#: dextora.php:3
+#: dextora.php:9
+msgid "DEXTORA"
+msgstr ""
+
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: dextora.php
+#: dextora.php:4
+#: dextora.php:10
 msgid "https://dextora.agency/"
 msgstr ""
 
 #. Description of the plugin
-#: dextora.php
+#: dextora.php:5
 msgid "Core of the DEXTORA plugin family: shared admin, module catalog, settings, log and diagnostics."
+msgstr ""
+
+#. translators: %s: comma-separated module names.
+#: src/Admin/Notices.php:88
+#, php-format
+msgid "Update DEXTORA to use these modules: %s."
+msgstr ""
+
+#: src/Catalog/Actions.php:200
+#: src/Catalog/Actions.php:429
+msgid "The package source is not allowed."
+msgstr ""
+
+#: src/Catalog/Actions.php:270
+msgid "This plugin is not a DEXTORA module."
+msgstr ""
+
+#: src/Catalog/Actions.php:278
+#: src/Rest/Permissions.php:75
+msgid "Ask the network administrator."
+msgstr ""
+
+#: src/Catalog/Actions.php:282
+#: src/Catalog/Actions.php:428
+msgid "This module is not available on WordPress.org yet."
+msgstr ""
+
+#: src/Catalog/Actions.php:427
+msgid "Another action on this module is running. Try again in a minute."
+msgstr ""
+
+#: src/Catalog/Actions.php:430
+msgid "This action does not fit the module state. Reload the page."
+msgstr ""
+
+#: src/Catalog/Actions.php:433
+msgid "The action failed. Give the request id to support."
+msgstr ""
+
+#: src/Diagnostics/Check.php:142
+msgid "The check gave no valid result."
+msgstr ""
+
+#: src/Diagnostics/Check.php:146
+msgid "The check could not run. See the log for details."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:55
+msgid "PHP version"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:56
+msgid "PHP extensions"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:57
+msgid "WordPress version"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:58
+msgid "WooCommerce version"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:59
+msgid "Order storage (HPOS)"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:60
+msgid "Checkout type"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:61
+msgid "WP-Cron"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:62
+msgid "Action Scheduler"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:63
+msgid "HTTPS"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:64
+msgid "Event log table"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:65
+msgid "Encryption key"
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:66
+msgid "Stored secrets"
+msgstr ""
+
+#. translators: %s: PHP version, major.minor.
+#: src/Diagnostics/CoreChecks.php:81
+#, php-format
+msgid "PHP %s."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:105
+msgid "All required PHP extensions are present."
+msgstr ""
+
+#. translators: %s: comma-separated list of PHP extension names.
+#: src/Diagnostics/CoreChecks.php:113
+#, php-format
+msgid "Missing PHP extensions: %s."
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: src/Diagnostics/CoreChecks.php:128
+#, php-format
+msgid "WordPress %s."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:143
+msgid "WooCommerce is not active. Shop modules need it."
+msgstr ""
+
+#. translators: %s: WooCommerce version.
+#: src/Diagnostics/CoreChecks.php:150
+#, php-format
+msgid "WooCommerce %s."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:163
+msgid "WooCommerce is not active."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:165
+msgid "High-performance order storage is on."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:167
+msgid "Orders use the posts storage. DEXTORA modules work with both."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:184
+msgid "The checkout page uses the Checkout block."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:187
+msgid "The checkout page uses the classic checkout shortcode."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:190
+msgid "The checkout type was not found."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:208
+msgid "WP-Cron is turned off. Make sure that a server cron job runs wp-cron.php."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:216
+msgid "Scheduled jobs run late. Check that the site gets visits or a server cron job."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:222
+msgid "Scheduled jobs run."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:235
+msgid "Action Scheduler is not used. WP-Cron runs the jobs."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:261
+msgid "Some DEXTORA jobs are late or failed. See WooCommerce > Status > Scheduled Actions."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:267
+msgid "DEXTORA jobs run on time."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:282
+msgid "The site uses HTTPS."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:288
+msgid "The site does not use HTTPS. Payment and delivery services need HTTPS."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:301
+msgid "The event log table exists."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:307
+msgid "The event log table is missing. Deactivate and activate DEXTORA again."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:320
+msgid "Define DEXTORA_ENCRYPTION_KEY in wp-config.php. Secrets now use a key from the WordPress salts."
+msgstr ""
+
+#. translators: %d: minimum number of characters.
+#: src/Diagnostics/CoreChecks.php:328
+#, php-format
+msgid "DEXTORA_ENCRYPTION_KEY is short. Use at least %d random characters."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:334
+msgid "DEXTORA_ENCRYPTION_KEY is defined in wp-config.php."
+msgstr ""
+
+#: src/Diagnostics/CoreChecks.php:361
+msgid "All stored secrets can be read."
+msgstr ""
+
+#. translators: %s: comma-separated list of module ids.
+#: src/Diagnostics/CoreChecks.php:368
+#, php-format
+msgid "Secret cannot be read. Enter it again. Modules: %s."
+msgstr ""
+
+#. translators: %s: module id.
+#: src/Diagnostics/Diagnostics.php:112
+#, php-format
+msgid "Diagnostics of module %s"
+msgstr ""
+
+#: src/Diagnostics/Diagnostics.php:116
+msgid "The module diagnostics could not run."
+msgstr ""
+
+#: src/Diagnostics/SiteHealth.php:94
+msgid "Fix this"
+msgstr ""
+
+#: src/Onboarding/Onboarding.php:110
+#: src/Rest/SettingsController.php:235
+#: src/Settings/SettingsService.php:542
+msgid "Some values are not valid. Nothing was saved."
+msgstr ""
+
+#: src/Rest/CatalogController.php:150
+#: src/Rest/LogController.php:156
+#: src/Rest/ModulesController.php:128
+msgid "The request is not valid."
+msgstr ""
+
+#: src/Rest/DiagnosticsController.php:142
+msgid "DEXTORA never asks for keys or passwords."
+msgstr ""
+
+#: src/Rest/LogController.php:179
+#: src/Support/Errors.php:41
+msgid "Sorry, you are not allowed to do this."
+msgstr ""
+
+#: src/Rest/LogController.php:291
+msgid "The filter is not valid."
+msgstr ""
+
+#: src/Rest/TelemetryController.php:109
+msgid "Choose \"Allow\" or \"No, thanks\"."
+msgstr ""
+
+#: src/Rest/TelemetryController.php:134
+msgid "A random site id, made on this site at opt-in"
+msgstr ""
+
+#: src/Rest/TelemetryController.php:135
+msgid "WordPress, WooCommerce, PHP and DEXTORA versions"
+msgstr ""
+
+#: src/Rest/TelemetryController.php:136
+msgid "DEXTORA modules: id, version, on or off"
+msgstr ""
+
+#: src/Rest/TelemetryController.php:137
+msgid "HPOS on or off, Checkout block used or not"
+msgstr ""
+
+#: src/Rest/TelemetryController.php:138
+msgid "Site language"
+msgstr ""
+
+#: src/Rest/TelemetryController.php:139
+msgid "Error counts by error code for the last 7 days"
+msgstr ""
+
+#: src/Settings/CoreSettings.php:69
+msgid "Event log"
+msgstr ""
+
+#: src/Settings/CoreSettings.php:74
+msgid "Keep log lines for (days)"
+msgstr ""
+
+#: src/Settings/CoreSettings.php:75
+msgid "From 7 to 90 days."
+msgstr ""
+
+#: src/Settings/CoreSettings.php:83
+msgid "Debug mode"
+msgstr ""
+
+#: src/Settings/CoreSettings.php:84
+msgid "Writes debug lines. Switches itself off after 24 hours."
+msgstr ""
+
+#: src/Settings/CoreSettings.php:91
+msgid "Data"
+msgstr ""
+
+#: src/Settings/CoreSettings.php:96
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: src/Settings/CoreSettings.php:97
+msgid "When on, uninstall also deletes the event log table. When off, the log table is kept."
+msgstr ""
+
+#: src/Settings/FieldSanitizer.php:348
+msgid "This value is not valid."
+msgstr ""
+
+#: src/Settings/SettingsService.php:207
+#: src/Settings/SettingsService.php:317
+msgid "Only an administrator can change this section."
+msgstr ""
+
+#: src/Settings/SettingsService.php:252
+msgid "Secrets cannot be stored: the PHP extension sodium is missing."
+msgstr ""
+
+#. translators: 1: module name, 2: settings section title.
+#: src/Settings/SettingsService.php:427
+#, php-format
+msgid "DEXTORA: %1$s — %2$s changed"
+msgstr ""
+
+#. translators: %s: module name.
+#: src/Settings/SettingsService.php:432
+#, php-format
+msgid "Module: %s"
+msgstr ""
+
+#. translators: %s: section title.
+#: src/Settings/SettingsService.php:434
+#, php-format
+msgid "Section: %s"
+msgstr ""
+
+#. translators: %d: user id.
+#: src/Settings/SettingsService.php:436
+#, php-format
+msgid "User id: %d"
+msgstr ""
+
+#. translators: %s: date and time in UTC.
+#: src/Settings/SettingsService.php:438
+#, php-format
+msgid "Time (UTC): %s"
+msgstr ""
+
+#. translators: %s: comma-separated field ids.
+#: src/Settings/SettingsService.php:440
+#, php-format
+msgid "Changed fields: %s"
+msgstr ""
+
+#. translators: 1: field id, 2: last 4 characters of the old value, 3: last 4 characters of the new value.
+#: src/Settings/SettingsService.php:444
+#, php-format
+msgid "%1$s: …%2$s → …%3$s"
+msgstr ""
+
+#. translators: %s: request id.
+#: src/Settings/SettingsService.php:447
+#, php-format
+msgid "Request id: %s"
+msgstr ""
+
+#: src/Settings/SettingsService.php:563
+msgid "This module has no valid settings."
+msgstr ""
+
+#: src/Support/Errors.php:48
+msgid "The link has expired. Reload the page and try again."
+msgstr ""
+
+#: src/Support/Errors.php:55
+msgid "The item was not found."
+msgstr ""
+
+#: src/Support/Errors.php:62
+msgid "Something went wrong. Give the request id to support."
+msgstr ""
+
+#: src/Telemetry/Telemetry.php:181
+msgid "Usage data sharing is not available in this version."
 msgstr ""
