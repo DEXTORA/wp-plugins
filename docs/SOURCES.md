@@ -25,6 +25,10 @@ Test credentials published by providers are referenced by link only. They are no
 | S86 | Plugin Check and 2FA mandatory for new submissions (2024-10-01) | https://make.wordpress.org/plugins/2024/10/01/plugin-check-and-2fa-now-mandatory-for-new-plugin-submissions/ |
 | S91 | SVN access and SVN passwords | https://make.wordpress.org/meta/handbook/tutorials-guides/svn-access/ |
 | S95 | Reporting plugin security issues | https://developer.wordpress.org/plugins/wordpress-org/plugin-security/reporting-plugin-security-issues/ |
+| S145 | wordpress.org plugin directory search code (`class-plugin-search.php`): field boosts, update and Tested-up-to decay, installs, support, rating, locale weights (read 2026-12-14) | https://github.com/WordPress/wordpress.org/blob/trunk/wordpress.org/public_html/wp-content/plugins/plugin-directory/class-plugin-search.php |
+| S146 | Plugin translations on wordpress.org (readme and name are translatable; sub-projects Stable, Stable Readme, Development, Development Readme); Polyglots handbook for plugin authors (PTE requests) | https://make.wordpress.org/plugins/2015/09/01/plugin-translations-on-wordpress-org/ , https://make.wordpress.org/polyglots/handbook/plugin-theme-authors-guide/ |
+| S147 | GitHub: classifying a repository with topics (max. 20 topics, lower case, hyphens) | https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics |
+| S148 | FTC rule on consumer reviews and testimonials (16 CFR Part 465); FTC Endorsement Guides (16 CFR Part 255, review procurement); EU Directive 2019/2161 (fake reviews) | https://www.ftc.gov/legal-library/browse/rules/rule-use-consumer-reviews-testimonials , https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255 , https://eur-lex.europa.eu/eli/dir/2019/2161/oj |
 
 ## WooCommerce
 

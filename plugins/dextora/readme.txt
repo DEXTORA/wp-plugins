@@ -8,13 +8,15 @@ Stable tag: 0.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Core of the DEXTORA plugin family: shared admin, module catalog, settings, event log and diagnostics for WordPress and WooCommerce.
+Free core for DEXTORA WooCommerce modules: module catalog, encrypted settings, event log with data redaction and Site Health diagnostics.
 
 == Description ==
 
-DEXTORA is the core plugin of a family of free plugins for WordPress and WooCommerce.
+DEXTORA is the free core plugin of the DEXTORA plugin family for WordPress and WooCommerce. Each DEXTORA module is a separate plugin that requires this core. The core gives the modules one set of settings, encrypted secrets, an event log and diagnostics.
 
 This version has the core backend. The admin screens come in a later version.
+
+= What the core does =
 
 * Module registration API with version checks (core API 1.0).
 * Settings with typed fields, per-section permissions and an audit e-mail for sensitive sections.
@@ -22,6 +24,13 @@ This version has the core backend. The admin screens come in a later version.
 * Event log with personal data redaction, retention of 7 to 90 days and CSV export.
 * Diagnostics, Site Health tests and a support report that you copy by hand. Nothing is sent automatically.
 * Module catalog sorted by the store country.
+* Compatibility declaration for HPOS and for the cart and checkout blocks.
+
+= What the core does not do =
+
+* The core has no store functions itself. Payments, invoices, delivery and other functions come from the modules.
+* This version makes no request to a DEXTORA server.
+* There is no Pro version and no locked function.
 
 = Encryption key =
 
@@ -37,9 +46,10 @@ If you change the key or the salts later, enter the module secrets again.
 * PHP 7.4 or later.
 * WooCommerce 9.9 or later for the shop modules. The core works without WooCommerce.
 
-= Source code =
+= Documentation and source code =
 
-The full source code and the build tools are in the public repository of the plugin family.
+* User documentation: https://dextora.agency/en/plugins/woocommerce/dextora/
+* Source code and build tools: https://github.com/DEXTORA/wp-plugins
 
 == Installation ==
 
@@ -48,11 +58,43 @@ The full source code and the build tools are in the public repository of the plu
 
 == Frequently Asked Questions ==
 
+= Is the DEXTORA core free? =
+
+Yes. The core and all DEXTORA modules are free and licensed under GPL-2.0-or-later. There is no Pro version and no locked function.
+
+= Do I need WooCommerce for the core? =
+
+No. The core works without WooCommerce. Store modules, for example B2B invoices or payment methods, require WooCommerce 9.9 or later.
+
+= Why do I need the core for a module? =
+
+Each module is a separate plugin that requires the core. The core gives the shared settings, encrypted secrets, the event log and diagnostics. WordPress does not activate a module while the core is not active.
+
 = Does the plugin send data to an external server? =
 
 Only one request: when an administrator opens the module catalog, the plugin asks wordpress.org for the list of DEXTORA plugins. The request sends no data about your site. See "External services".
 
-Usage statistics (telemetry) are disabled in this version. They need your opt-in in a later version.
+Usage statistics (telemetry) are disabled in this version.
+
+= Does the core support HPOS and the checkout blocks? =
+
+Yes. The core declares compatibility with High-Performance Order Storage (HPOS) and with the cart and checkout blocks.
+
+= How does the core keep API keys safe? =
+
+The core encrypts the secrets of the modules and never shows a secret in full. You can also set a secret as a constant in `wp-config.php`.
+
+= Where do updates come from? =
+
+Only from wordpress.org. Update the core and the modules on the Plugins screen, like any other plugin.
+
+= What happens to my data when I delete the core? =
+
+The core removes its options, secrets, temporary data and scheduled tasks. It keeps order meta and order notes, because they are accounting records of the store. It removes the log table only when the setting "Delete data on uninstall" is on. This setting is off by default.
+
+= Where do I get help? =
+
+Use the support forum of the plugin on wordpress.org or the contact form on dextora.agency.
 
 == External services ==
 
