@@ -1,0 +1,647 @@
+# Copyright (C) 2026 DEXTORA
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: DEXTORA B2B Invoices for WooCommerce 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dextora-ua-b2b\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-14T23:47:58+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: dextora-ua-b2b\n"
+
+#. Plugin Name of the plugin
+#: dextora-ua-b2b.php:3
+#: src/Manifest.php:44
+#: src/Privacy/Privacy.php:68
+#: src/Privacy/Privacy.php:85
+#: src/Privacy/Privacy.php:266
+msgid "DEXTORA B2B Invoices for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: dextora-ua-b2b.php:4
+msgid "https://github.com/DEXTORA/wp-plugins"
+msgstr ""
+
+#. Description of the plugin
+#: dextora-ua-b2b.php:5
+msgid "EDRPOU and RNOKPP fields with checksum checks, a +380 phone check, an \"Invoice for bank transfer\" payment method and a Ukrainian invoice PDF with the NBU payment QR code."
+msgstr ""
+
+#. Author of the plugin
+#: dextora-ua-b2b.php:10
+msgid "DEXTORA"
+msgstr ""
+
+#. Author URI of the plugin
+#: dextora-ua-b2b.php:11
+msgid "https://dextora.agency/"
+msgstr ""
+
+#: src/Admin/OrderActions.php:114
+msgid "Unknown action."
+msgstr ""
+
+#: src/Admin/OrderActions.php:118
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Admin/OrderActions.php:122
+msgid "The link has expired. Open the order again."
+msgstr ""
+
+#: src/Admin/OrderActions.php:127
+msgid "The order does not exist."
+msgstr ""
+
+#: src/Admin/OrderActions.php:137
+msgid "The invoice could not be generated. See the order notes."
+msgstr ""
+
+#. translators: 1: masked e-mail address, 2: user id.
+#: src/Admin/OrderActions.php:175
+#, php-format
+msgid "Invoice sent to %1$s by user #%2$d."
+msgstr ""
+
+#: src/Admin/OrderBox.php:58
+msgid "B2B"
+msgstr ""
+
+#: src/Admin/OrderBox.php:77
+msgid "Customer type: business"
+msgstr ""
+
+#: src/Admin/OrderBox.php:77
+msgid "Customer type: private person"
+msgstr ""
+
+#: src/Admin/OrderBox.php:81
+msgid "EDRPOU"
+msgstr ""
+
+#: src/Admin/OrderBox.php:81
+msgid "RNOKPP"
+msgstr ""
+
+#: src/Admin/OrderBox.php:82
+msgid "Check digit: correct"
+msgstr ""
+
+#: src/Admin/OrderBox.php:82
+msgid "Check digit: wrong"
+msgstr ""
+
+#: src/Admin/OrderBox.php:85
+#: src/Checkout/BlockCheckout.php:103
+#: src/Checkout/ClassicCheckout.php:106
+#: src/Privacy/Privacy.php:355
+#: src/SettingsSchema.php:219
+msgid "VAT payer number"
+msgstr ""
+
+#: src/Admin/OrderBox.php:94
+msgid "No invoice yet."
+msgstr ""
+
+#. translators: 1: invoice number, 2: date.
+#: src/Admin/OrderBox.php:97
+#, php-format
+msgid "Invoice №%1$s of %2$s"
+msgstr ""
+
+#: src/Admin/OrderBox.php:100
+msgid "Outdated: the order or the supplier bank details changed after the invoice was made. Regenerate the invoice."
+msgstr ""
+
+#: src/Admin/OrderBox.php:105
+msgid "The invoice has no payment QR code. See the order notes."
+msgstr ""
+
+#: src/Admin/OrderBox.php:115
+msgid "Download invoice"
+msgstr ""
+
+#: src/Admin/OrderBox.php:117
+msgid "Generate invoice"
+msgstr ""
+
+#: src/Admin/OrderBox.php:117
+msgid "Regenerate invoice"
+msgstr ""
+
+#: src/Admin/OrderBox.php:119
+msgid "Send invoice to customer"
+msgstr ""
+
+#: src/Admin/OrdersList.php:56
+msgid "Tax code"
+msgstr ""
+
+#: src/Admin/OrdersList.php:96
+msgid "All customers"
+msgstr ""
+
+#: src/Admin/OrdersList.php:97
+msgid "Business orders"
+msgstr ""
+
+#. translators: %d: user id (0 = automatic).
+#: src/Admin/PaymentNote.php:46
+#, php-format
+msgid "Invoice payment confirmed by user #%d."
+msgstr ""
+
+#: src/Checkout/BlockCheckout.php:76
+#: src/Checkout/ClassicCheckout.php:85
+msgid "I buy as a business"
+msgstr ""
+
+#: src/Checkout/BlockCheckout.php:85
+#: src/Checkout/ClassicCheckout.php:93
+#: src/Front/CustomerLinks.php:79
+#: src/Privacy/Privacy.php:353
+msgid "EDRPOU or RNOKPP"
+msgstr ""
+
+#: src/Checkout/ClassicCheckout.php:76
+msgid "Company name"
+msgstr ""
+
+#: src/Checkout/Messages.php:27
+msgid "Enter the EDRPOU or RNOKPP code of the buyer."
+msgstr ""
+
+#: src/Checkout/Messages.php:29
+msgid "The EDRPOU or RNOKPP code is not valid. EDRPOU has 8 digits, RNOKPP has 10 digits. Check the digits."
+msgstr ""
+
+#: src/Checkout/Messages.php:31
+msgid "The VAT payer number is not valid. It has 12 digits. For a company, the first 7 digits are the same as in the EDRPOU code."
+msgstr ""
+
+#: src/Checkout/Messages.php:33
+msgid "Enter the company name for the invoice."
+msgstr ""
+
+#: src/Checkout/Messages.php:35
+msgid "The company name is too long. Use at most 255 characters."
+msgstr ""
+
+#: src/Checkout/Messages.php:37
+msgid "Enter a Ukrainian phone number: +380 and 9 digits."
+msgstr ""
+
+#: src/Checkout/Messages.php:39
+msgid "Check the business details."
+msgstr ""
+
+#: src/Diagnostics.php:31
+msgid "Supplier bank details are set"
+msgstr ""
+
+#: src/Diagnostics.php:32
+msgid "Store currency is UAH"
+msgstr ""
+
+#: src/Diagnostics.php:33
+msgid "Invoice PDF can be made"
+msgstr ""
+
+#: src/Diagnostics.php:34
+msgid "Images on the invoice (PHP GD)"
+msgstr ""
+
+#: src/Diagnostics.php:35
+msgid "Key of the invoice links"
+msgstr ""
+
+#: src/Diagnostics.php:36
+msgid "Invoice folder"
+msgstr ""
+
+#: src/Diagnostics.php:37
+msgid "Invoice files are not public"
+msgstr ""
+
+#: src/Diagnostics.php:52
+msgid "Enter the supplier name, code and IBAN. Invoices need them."
+msgstr ""
+
+#: src/Diagnostics.php:73
+msgid "The invoice payment method works only for UAH orders. With another currency it is hidden at checkout."
+msgstr ""
+
+#: src/Diagnostics.php:87
+msgid "The PDF engine cannot run: the PHP extensions dom and mbstring and a writable temporary folder are needed."
+msgstr ""
+
+#: src/Diagnostics.php:101
+msgid "PHP GD is missing: the invoice has no logo and no signature image, and the QR code is drawn as SVG."
+msgstr ""
+
+#: src/Diagnostics.php:115
+msgid "The key of the invoice links cannot be stored. Guests cannot download invoices. Check the DEXTORA secrets status (PHP sodium)."
+msgstr ""
+
+#: src/Diagnostics.php:129
+msgid "The invoice folder cannot be created. Check the write permissions of the uploads folder."
+msgstr ""
+
+#: src/Diagnostics.php:136
+msgid "Invoice files are outside the web root (DEXTORA_UA_B2B_INVOICE_DIR)."
+msgstr ""
+
+#: src/Diagnostics.php:137
+msgid "Invoice files are in a folder with a random name in uploads. To move them outside the web root, set DEXTORA_UA_B2B_INVOICE_DIR in wp-config.php."
+msgstr ""
+
+#: src/Diagnostics.php:151
+msgid "The invoice folder is outside the web root."
+msgstr ""
+
+#: src/Diagnostics.php:168
+msgid "The web server serves files from the invoice folder. The folder and file names are random, but add a deny rule for wp-content/uploads/dextora-ua-b2b/ (Nginx: location block) or set DEXTORA_UA_B2B_INVOICE_DIR."
+msgstr ""
+
+#: src/Download/DownloadController.php:153
+msgid "Too many attempts. Try again later."
+msgstr ""
+
+#: src/Download/DownloadController.php:153
+msgid "The invoice is not available. Open the link from your order page again."
+msgstr ""
+
+#: src/Download/DownloadController.php:154
+#: src/Front/CustomerLinks.php:84
+#: src/Front/CustomerLinks.php:115
+#: src/SettingsSchema.php:242
+msgid "Invoice"
+msgstr ""
+
+#: src/Front/CustomerLinks.php:76
+msgid "Payment details"
+msgstr ""
+
+#: src/Front/CustomerLinks.php:78
+msgid "Recipient"
+msgstr ""
+
+#: src/Front/CustomerLinks.php:80
+msgid "IBAN"
+msgstr ""
+
+#: src/Front/CustomerLinks.php:81
+msgid "Bank"
+msgstr ""
+
+#: src/Front/CustomerLinks.php:82
+msgid "Amount"
+msgstr ""
+
+#: src/Front/CustomerLinks.php:85
+#: src/SettingsSchema.php:293
+msgid "Payment purpose"
+msgstr ""
+
+#: src/Front/CustomerLinks.php:89
+msgid "Download invoice (PDF)"
+msgstr ""
+
+#: src/Gateway/BlocksSupport.php:76
+#: src/Gateway/InvoiceGateway.php:75
+msgid "Invoice for bank transfer"
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:44
+msgid "Invoice for bank transfer (DEXTORA)"
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:45
+msgid "The customer gets a Ukrainian invoice PDF with the NBU payment QR code and pays by bank transfer. You confirm the payment by hand."
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:66
+msgid "Enable"
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:68
+msgid "Enable the invoice for bank transfer"
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:72
+msgid "Title"
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:74
+msgid "Name of the payment method at checkout."
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:79
+msgid "Description"
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:81
+msgid "Text under the payment method at checkout."
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:82
+msgid "You get an invoice in PDF with the payment QR code. The order ships after the payment arrives."
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:86
+msgid "Instructions"
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:88
+msgid "Text on the thank-you page and in the order e-mails."
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:89
+msgid "Pay the invoice by bank transfer. Use the payment purpose from the invoice."
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:93
+msgid "Order status after checkout"
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:96
+msgctxt "Order status"
+msgid "On hold"
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:97
+msgctxt "Order status"
+msgid "Pending payment"
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:143
+msgid "The store currency is not UAH. The invoice payment method is hidden at checkout: the NBU payment QR code supports only UAH."
+msgstr ""
+
+#: src/Gateway/InvoiceGateway.php:167
+msgid "Awaiting payment by invoice."
+msgstr ""
+
+#: src/Invoice/InvoiceService.php:232
+msgid "The invoice could not be generated. See the DEXTORA log for details."
+msgstr ""
+
+#. translators: 1: invoice number, 2: user id.
+#: src/Invoice/InvoiceService.php:349
+#, php-format
+msgid "Invoice №%1$s regenerated by user #%2$d."
+msgstr ""
+
+#. translators: %s: invoice number.
+#: src/Invoice/InvoiceService.php:352
+#, php-format
+msgid "Invoice №%s generated."
+msgstr ""
+
+#: src/Invoice/InvoiceService.php:357
+msgid "The invoice has no payment QR code: the NBU QR code supports only UAH."
+msgstr ""
+
+#. translators: %s: error code.
+#: src/Invoice/InvoiceService.php:359
+#, php-format
+msgid "The invoice has no payment QR code (error: %s). Check the supplier details and the payment purpose."
+msgstr ""
+
+#: src/Manifest.php:97
+msgid "When you buy as a business, we store the company name, the EDRPOU or RNOKPP code and, if you enter it, the VAT payer number with your order. We use them to make the invoice for bank transfer. The invoice PDF is stored on this site and is available only to you (through a link that works for 24 hours, or from your account) and to the shop staff. If you have an account, we also save the last values for the next checkout. We do not send these data to other services."
+msgstr ""
+
+#: src/Manifest.php:130
+msgid "DEXTORA B2B Invoices for WooCommerce needs the DEXTORA core plugin. Install and activate \"DEXTORA\"."
+msgstr ""
+
+#: src/Privacy/Privacy.php:122
+msgid "Business buyer details"
+msgstr ""
+
+#: src/Privacy/Privacy.php:149
+msgid "Business details of orders"
+msgstr ""
+
+#: src/Privacy/Privacy.php:196
+msgid "Business details of orders were kept: the store keeps order data for accounting (WooCommerce privacy setting)."
+msgstr ""
+
+#: src/Privacy/Privacy.php:351
+msgid "Buys as a business"
+msgstr ""
+
+#: src/Privacy/Privacy.php:357
+msgid "Invoice number"
+msgstr ""
+
+#: src/SettingsSchema.php:128
+msgid "Checkout fields"
+msgstr ""
+
+#: src/SettingsSchema.php:133
+msgid "Business fields at checkout"
+msgstr ""
+
+#: src/SettingsSchema.php:134
+msgid "Adds the switch \"I buy as a business\", the tax code and the company name check."
+msgstr ""
+
+#: src/SettingsSchema.php:140
+msgid "VAT payer number field"
+msgstr ""
+
+#: src/SettingsSchema.php:141
+msgid "Optional field for the 12-digit VAT payer number. The check is the format only."
+msgstr ""
+
+#: src/SettingsSchema.php:147
+msgid "Ukrainian phone check"
+msgstr ""
+
+#: src/SettingsSchema.php:148
+msgid "Only for the billing country Ukraine. The input mask works in the classic checkout only."
+msgstr ""
+
+#: src/SettingsSchema.php:150
+msgid "Off"
+msgstr ""
+
+#: src/SettingsSchema.php:151
+msgid "Check the number"
+msgstr ""
+
+#: src/SettingsSchema.php:152
+msgid "Check the number and show an input mask"
+msgstr ""
+
+#: src/SettingsSchema.php:160
+msgid "Supplier bank details"
+msgstr ""
+
+#: src/SettingsSchema.php:167
+msgid "Supplier legal name"
+msgstr ""
+
+#: src/SettingsSchema.php:168
+msgid "Printed on the invoice and put into the payment QR code. Maximum 140 characters."
+msgstr ""
+
+#: src/SettingsSchema.php:175
+msgid "Supplier EDRPOU or RNOKPP"
+msgstr ""
+
+#: src/SettingsSchema.php:176
+msgid "8 digits (EDRPOU) or 10 digits (RNOKPP). The check digit is checked."
+msgstr ""
+
+#: src/SettingsSchema.php:183
+msgid "Supplier IBAN"
+msgstr ""
+
+#: src/SettingsSchema.php:184
+msgid "Ukrainian IBAN: UA and 27 characters."
+msgstr ""
+
+#: src/SettingsSchema.php:191
+msgid "Bank name"
+msgstr ""
+
+#: src/SettingsSchema.php:198
+msgid "Supplier address and contacts"
+msgstr ""
+
+#: src/SettingsSchema.php:203
+msgid "Legal address"
+msgstr ""
+
+#: src/SettingsSchema.php:209
+msgid "VAT status"
+msgstr ""
+
+#: src/SettingsSchema.php:211
+msgid "Not a VAT payer"
+msgstr ""
+
+#: src/SettingsSchema.php:212
+msgid "VAT payer"
+msgstr ""
+
+#: src/SettingsSchema.php:230
+msgid "Phone on the invoice"
+msgstr ""
+
+#: src/SettingsSchema.php:236
+msgid "E-mail on the invoice"
+msgstr ""
+
+#: src/SettingsSchema.php:247
+msgid "Logo"
+msgstr ""
+
+#: src/SettingsSchema.php:248
+msgid "PNG or JPEG, up to 1 MB and 2000 × 2000 px. SVG is not accepted."
+msgstr ""
+
+#: src/SettingsSchema.php:254
+msgid "Signature or stamp image"
+msgstr ""
+
+#: src/SettingsSchema.php:255
+msgid "Optional. PNG or JPEG, up to 1 MB and 2000 × 2000 px. This image is public on your site. Anyone with the link can copy it."
+msgstr ""
+
+#: src/SettingsSchema.php:261
+msgid "Responsible person"
+msgstr ""
+
+#: src/SettingsSchema.php:262
+msgid "Position and name, for example \"Director Ivan Petrenko\"."
+msgstr ""
+
+#: src/SettingsSchema.php:268
+msgid "Invoice number prefix"
+msgstr ""
+
+#: src/SettingsSchema.php:269
+msgid "Up to 10 characters: capital Latin letters, digits and \"-\"."
+msgstr ""
+
+#: src/SettingsSchema.php:275
+msgid "Next invoice number"
+msgstr ""
+
+#: src/SettingsSchema.php:276
+msgid "Change it only when you start a new numbering. It must be higher than the last issued number."
+msgstr ""
+
+#: src/SettingsSchema.php:285
+msgid "Invoice valid for (days)"
+msgstr ""
+
+#: src/SettingsSchema.php:294
+msgid "Placeholders: {number}, {date}, {vat}. Maximum 140 characters after the placeholders are filled."
+msgstr ""
+
+#: src/SettingsSchema.php:303
+msgid "Show \"Made with DEXTORA\" at the bottom of the invoice"
+msgstr ""
+
+#: src/SettingsSchema.php:310
+msgid "NBU payment QR code"
+msgstr ""
+
+#: src/SettingsSchema.php:315
+msgid "Print the payment QR code on the invoice"
+msgstr ""
+
+#: src/SettingsSchema.php:321
+msgid "QR code format"
+msgstr ""
+
+#: src/SettingsSchema.php:322
+msgid "Format 002 is supported by more banking apps. Format 003 adds the invoice number and the validity date."
+msgstr ""
+
+#: src/SettingsSchema.php:332
+msgid "Category and purpose code (format 003)"
+msgstr ""
+
+#: src/SettingsSchema.php:333
+msgid "ISO 20022 codes as \"CCCC/PPPP\". Ask your accountant or bank."
+msgstr ""
+
+#: src/SettingsSchema.php:345
+msgid "E-mails"
+msgstr ""
+
+#: src/SettingsSchema.php:350
+msgid "Attach the invoice to the \"Order on-hold\" e-mail"
+msgstr ""
+
+#: src/SettingsSchema.php:356
+msgid "Attach the invoice to the \"Order details\" e-mail"
+msgstr ""
+
+#: src/SettingsSchema.php:363
+msgid "Data"
+msgstr ""
+
+#: src/SettingsSchema.php:368
+msgid "Delete generated invoice files on uninstall"
+msgstr ""
+
+#: src/SettingsSchema.php:369
+msgid "Order data stays: it is part of your accounting records."
+msgstr ""
+
+#: src/SettingsSchema.php:488
+msgid "This value is not valid."
+msgstr ""

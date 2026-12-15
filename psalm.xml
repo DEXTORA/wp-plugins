@@ -32,6 +32,7 @@
 	<!-- Strauss-prefixed third-party code: load its types, do not inspect it. -->
 	<extraFiles>
 		<directory name="plugins/dextora/vendor-prefixed"/>
+		<directory name="plugins/dextora-ua-b2b/vendor-prefixed"/>
 	</extraFiles>
 
 	<plugins>
@@ -50,6 +51,17 @@
 	<issueHandlers>
 		<!-- "defined( 'ABSPATH' ) || exit;" is the WordPress direct-access guard; the stubs define ABSPATH. -->
 		<ParadoxicalCondition errorLevel="suppress"/>
+		<!-- Docblock errors inside the third-party WooCommerce stubs, not in our code. -->
+		<MissingDocblockType>
+			<errorLevel type="suppress">
+				<directory name="vendor"/>
+			</errorLevel>
+		</MissingDocblockType>
+		<PossiblyInvalidDocblockTag>
+			<errorLevel type="suppress">
+				<directory name="vendor"/>
+			</errorLevel>
+		</PossiblyInvalidDocblockTag>
 		<!-- Docblock errors inside third-party WordPress stubs, not in our code. -->
 		<InvalidDocblock>
 			<errorLevel type="suppress">
@@ -73,6 +85,8 @@
 		<file name="packages/coding-standards/psalm/vendor/php-stubs/wp-cli-stubs/wp-cli-i18n-stubs.php"/>
 		<file name="packages/coding-standards/psalm/vendor/humanmade/psalm-plugin-wordpress/stubs/globals.php"/>
 		<file name="packages/coding-standards/psalm/vendor/humanmade/psalm-plugin-wordpress/stubs/overrides.php"/>
+		<!-- WooCommerce classes and functions for shop modules (root dev dependency php-stubs/woocommerce-stubs). -->
+		<file name="vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php"/>
 		<!-- DEXTORA taint escapes and SQL sinks (SECURITY.md G1). -->
 		<file name="packages/coding-standards/psalm/stubs/wordpress-taint.phpstub"/>
 	</stubs>

@@ -153,6 +153,8 @@ Test credentials published by providers are referenced by link only. They are no
 | S142 | LP-CRM API v2 | https://lp-crm.biz/api/ , https://lp-crm.biz/api/openapi.json |
 | S143 | Ringostat API: callback, forms integration, webhooks | https://help.ringostat.com/en/articles/6312685-api-ringostat-api-request-to-connect-2-numbers , https://help.ringostat.com/en/articles/6249426-advanced-integration-with-forms , https://help.ringostat.com/en/articles/6417559-webhooks-other-events |
 | S144 | Binotel API 4.0 sample code (vendor files mirrored in a third-party repo; official docs did not answer) — 3P | https://github.com/GregoryBiter/binotel-sdk-php |
+| S173 | WPML language configuration files: `wpml-config.xml` in the root folder of the plugin | https://wpml.org/documentation/support/language-configuration-files/ |
+| S174 | LiteSpeed Cache developer guide: response header `X-LiteSpeed-Cache-Control` (values include `no-cache`; takes precedence over `Cache-Control`) | https://docs.litespeedtech.com/lscache/devguide/controls/ |
 
 ## Market study 2026-12-15 (UA competitors and search demand)
 
