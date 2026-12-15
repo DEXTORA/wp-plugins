@@ -2,7 +2,7 @@
 
 > **Resolved 2026-12-14:** the owner approved the docs and chose the recommended option for every item. See [decisions/0009](decisions/0009-owner-defaults-for-open-questions.md). Open now: owner actions only (security mailbox, message to the review team, provider test accounts).
 
-Each item needs an owner decision. "Blocks" says which phase cannot finish without it. Module-specific questions are also in each module spec §14.
+Each item needs an owner decision. "Blocks" says which phase cannot finish without it (phase numbers of ADR 0015). Module-specific questions are also in each module spec §14.
 
 ## A. Names, accounts, channels
 
@@ -26,7 +26,7 @@ Each item needs an owner decision. "Blocks" says which phase cannot finish witho
 | B2 | WooCommerce support window | Proposal: latest + previous two majors. | 0 |
 | B3 | Static analysis levels and coverage threshold | Proposal: PHPStan level 8 (10 for security-critical code), coverage ≥ 90 % for security-critical classes. | 0 |
 | B4 | Fix targets by severity | Proposal in SECURITY.md G5 without day numbers; set numbers? | 1 |
-| B5 | External security review vendor (G4) | Owner chooses before phase 2 1.0. | 2 |
+| B5 | External security review vendor (G4) | Owner chooses before phase 3 1.0. | 3 |
 
 ## C. Telemetry and business fit
 
@@ -45,20 +45,20 @@ Each item needs an owner decision. "Blocks" says which phase cannot finish witho
 
 | # | Question | Blocks |
 |---|---|---|
-| D1 | WayForPay: private test merchant (the docs test merchant is shared) and one production merchant for the live test | 2 |
-| D2 | PrivatBank "Оплата частинами": merchant agreement, store id, test store, confirmed programmes (II, PP, others) and limits | 3 |
-| D3 | monobank "Покупка частинами": store agreement, sandbox and production store ids | 3 |
-| D4 | A-Bank: API docs (none public), test access, permission for a public plugin; ship without A-Bank if no answer? | 3 |
-| D5 | Nova Poshta: business account and API key for tests; may CI create and delete real test waybills? | 4 |
-| D6 | Rozetka Delivery: logistics contract (and COD payment partner contract), static partner token, tariff table (no price API) | 4 |
-| D7 | Meest: current v3.0 docs access, test account, `contractID`, current status list and rate limit | 4 |
-| D8 | Bank and carrier logos and wording: permission to use them in a public plugin | 3, 4 |
-| D9 | Terms and privacy URLs of each provider for readme "External services" | 2–10 |
+| D1 | WayForPay: private test merchant (the docs test merchant is shared) and one production merchant for the live test | 3 |
+| D2 | PrivatBank "Оплата частинами": merchant agreement, store id, test store, confirmed programmes (II, PP, others) and limits | 4 |
+| D3 | monobank "Покупка частинами": store agreement, sandbox and production store ids | 4 |
+| D4 | A-Bank: API docs (none public), test access, permission for a public plugin; ship without A-Bank if no answer? | 4 |
+| D5 | Nova Poshta: business account and API key for tests; may CI create and delete real test waybills? | 7 |
+| D6 | Rozetka Delivery: logistics contract (and COD payment partner contract), static partner token, tariff table (no price API) | 7 |
+| D7 | Meest: current v3.0 docs access, test account, `contractID`, current status list and rate limit | 7 |
+| D8 | Bank and carrier logos and wording: permission to use them in a public plugin | 4, 7 |
+| D9 | Terms and privacy URLs of each provider for readme "External services" | 3–12 |
 | D10 | IBAN payments: a monobank account (personal or ФОП) and a PrivatBank business account with Autoclient for tests; who holds the test tokens? | 6 |
-| D11 | CRM bridge: test accounts for KeyCRM, SalesDrive and LP-CRM | 7 |
-| D12 | CRM bridge: Ringostat project and Binotel account for tests (Binotel API key and secret come from Binotel support) | 7 |
-| D13 | PRRO: Checkbox test cashier (test license key) and Vchasno.Kasa test cashier | 8 |
-| D14 | Dilovod: test account on a tariff that includes the API | 9 |
+| D11 | CRM bridge: test accounts for KeyCRM, SalesDrive and LP-CRM | 10 |
+| D12 | CRM bridge: Ringostat project and Binotel account for tests (Binotel API key and secret come from Binotel support) | 10 |
+| D13 | PRRO: Checkbox test cashier (test license key) and Vchasno.Kasa test cashier | 5 |
+| D14 | Dilovod: test account on a tariff that includes the API | 11 |
 | D15 | B2B v1.x EDRPOU autofill: default provider for the "bring your own key" adapter (Opendatabot, YouScore, or none by default); do we also offer the free official open data with its limits? | B2B v1.x |
 
 ## E. Module decisions
@@ -75,7 +75,7 @@ See §14 of each spec:
 - PRRO: [modules/ua-prro.md §14](modules/ua-prro.md#14-open-questions-for-the-owner).
 - Dilovod: [modules/dilovod.md §14](modules/dilovod.md#14-open-questions-for-the-owner).
 - NBU pricing: [modules/ua-nbu-pricing.md §14](modules/ua-nbu-pricing.md#14-open-questions-for-the-owner).
-- Phase order 6–10: the owner can reorder (ADR 0008).
+- Module order (phases 1–12): set by the owner in ADR 0015 (demand and competition). The owner can change it with a new ADR.
 - Core debug mode: one switch for all modules with a 24-hour timer is the 1.0 default (ADR 0013 item 7). Later idea: a debug switch per module. Not blocking.
 
 ## F. Competitive note

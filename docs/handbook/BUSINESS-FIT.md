@@ -20,7 +20,7 @@ The module spec template has the field "Supports DEXTORA service: <page URL>" ([
 | B2B | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ |
 | WayForPay, Installments, IBAN payments | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ |
 | PRRO | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/; ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ |
-| Delivery, NBU pricing | Online stores: https://dextora.agency/en/services/online-stores/ |
+| Delivery, Rozetka feed, NBU pricing | Online stores: https://dextora.agency/en/services/online-stores/ |
 | CRM bridge | CRM integration: https://dextora.agency/en/services/integrations/crm-integration/; lead routing: https://dextora.agency/en/services/performance-marketing/lead-routing/ |
 | Dilovod | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ |
 | Assistant | Assistant page: owner confirms (none in the sitemap) |

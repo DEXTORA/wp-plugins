@@ -7,7 +7,7 @@
 | Requires Plugins | `dextora`, `woocommerce` (the NBU QR builder is in the core library, ADR 0009) |
 | Markets | `ua` |
 | Core API | `1.x` minimum |
-| Roadmap phase | 6 (ADR 0008) |
+| Roadmap phase | 6 (ADR 0015) |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ |
 | Threat model (G0) | `docs/threat-models/ua-iban-payments.md` (to write before code) |
 | Status | Draft |

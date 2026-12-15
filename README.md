@@ -7,21 +7,22 @@ DEXTORA plugins are free, GPL-licensed WooCommerce plugins for the tasks of Ukra
 
 ## Plugins
 
-Status values: **In development** = code in this repo, not released; **Spec** = specification approved, no code yet.
+Status values: **In development** = code in this repo, not released; **Spec** = specification approved, no code yet; **Planned** = module decided, no spec yet. Phase = build and submission order ([ADR 0015](docs/decisions/0015-module-order-by-demand-and-competition.md)).
 
 | Plugin | Slug | What it does | Phase | Status |
 |---|---|---|---|---|
 | DEXTORA for WooCommerce | `dextora` | Core: module catalog, settings framework, encrypted secrets, event log, diagnostics, onboarding, opt-in telemetry, shared PHP library | 1 | 0.1.0 release candidate (admin UI, core API 1.0) |
-| DEXTORA B2B Invoices for WooCommerce | `dextora-ua-b2b` | EDRPOU / RNOKPP fields with checksums, company name, +380 phone check, invoice PDF with the NBU payment QR code | 1 | Spec (threat model approved, user docs draft) |
-| DEXTORA Payments for WayForPay | `dextora-wayforpay` | WayForPay gateway: hosted page, callbacks, refunds, HPOS, block checkout | 2 | Spec |
-| DEXTORA Installments for Ukraine | `dextora-ua-installments` | PrivatBank "Оплата частинами", monobank "Покупка частинами", A-Bank (when the API is available) | 3 | Spec |
-| DEXTORA Delivery for Ukraine | `dextora-ua-delivery` | Nova Poshta, Rozetka Delivery, Meest: points, waybills, bulk, labels, prices, tracking, statuses | 4 | Spec |
-| DEXTORA Assistant | `dextora-assistant` | Connector to the DEXTORA Assistant SaaS: chat widget, secure connect, catalog sync for CRM | 5 | Spec |
+| DEXTORA B2B Invoices for WooCommerce | `dextora-ua-b2b` | EDRPOU / RNOKPP fields with checksums, company name, +380 phone check, invoice PDF with the NBU payment QR code | 2 | Spec (threat model approved, user docs draft) |
+| DEXTORA Payments for WayForPay | `dextora-wayforpay` | WayForPay gateway: hosted page, callbacks, refunds, HPOS, block checkout | 3 | Spec |
+| DEXTORA Installments for Ukraine | `dextora-ua-installments` | PrivatBank "Оплата частинами", monobank "Покупка частинами", A-Bank (when the API is available) | 4 | Spec |
+| DEXTORA PRRO for Ukraine | `dextora-ua-prro` | Fiscal receipts through Checkbox and Vchasno.Kasa; UKTZED and tax codes free | 5 | Spec |
 | DEXTORA IBAN Payments for Ukraine | `dextora-ua-iban-payments` | Bank transfer by invoice and NBU QR; automatic order confirmation from the monobank or PrivatBank statement | 6 | Spec |
-| DEXTORA CRM Bridge for Ukraine | `dextora-ua-crm-bridge` | Orders and leads to KeyCRM, SalesDrive, LP-CRM; website forms to Binotel and Ringostat | 7 | Spec |
-| DEXTORA PRRO for Ukraine | `dextora-ua-prro` | Fiscal receipts through Checkbox and Vchasno.Kasa; UKTZED and tax codes free | 8 | Spec |
-| DEXTORA Sync for Dilovod | `dextora-dilovod` | Products, stock, prices and orders with Dilovod | 9 | Spec |
-| DEXTORA NBU Pricing for Ukraine | `dextora-ua-nbu-pricing` | Prices in USD/EUR, sale in UAH at the NBU rate + margin | 10 | Spec |
+| DEXTORA Delivery for Ukraine | `dextora-ua-delivery` | Nova Poshta (all functions free), Nova Global, Rozetka Delivery, Meest: points, waybills, bulk, labels, prices, tracking, statuses | 7 | Spec |
+| DEXTORA Rozetka Feed for Ukraine (name to confirm) | `dextora-ua-rozetka-feed` | Product feed for Rozetka Marketplace (other marketplaces later) | 8 | Planned (spec to write) |
+| DEXTORA Assistant | `dextora-assistant` | Connector to the DEXTORA Assistant SaaS: chat widget, secure connect, catalog sync for CRM | 9 | Spec |
+| DEXTORA CRM Bridge for Ukraine | `dextora-ua-crm-bridge` | Orders and leads to KeyCRM, SalesDrive, LP-CRM; website forms to Binotel and Ringostat | 10 | Spec |
+| DEXTORA Sync for Dilovod | `dextora-dilovod` | Products, stock, prices and orders with Dilovod | 11 | Spec |
+| DEXTORA NBU Pricing for Ukraine | `dextora-ua-nbu-pricing` | Prices in USD/EUR, sale in UAH at the NBU rate + margin | 12 | Spec |
 
 Slugs and names follow [ADR 0010](docs/decisions/0010-geo-markets-in-slugs-and-catalog.md): `dextora-<cc>-<function>` and "DEXTORA <Function> for <Country>" for country-specific modules; provider-named and market-agnostic plugins have no market code. The core catalog shows the modules of the store country first.
 
@@ -76,12 +77,12 @@ All modules, wave-3 candidates and skipped niches: [docs/MODULES-REGISTRY.md](do
 
 ### Decisions, plan, questions
 
-- [docs/decisions/](docs/decisions/) — ADR 0001–0013 (owner decisions of 2026-12-14; geo slugs: ADR 0010; user docs on the main site: ADR 0011; catalog wordpress.org query: ADR 0012; core API 1.0 contract details: ADR 0013)
+- [docs/decisions/](docs/decisions/) — ADR 0001–0015 (owner decisions of 2026-12-14; geo slugs: ADR 0010; user docs on the main site: ADR 0011; catalog wordpress.org query: ADR 0012; core API 1.0 contract details: ADR 0013; Assistant paid service: ADR 0014; module order by demand and competition: ADR 0015)
 - [docs/MODULES-REGISTRY.md](docs/MODULES-REGISTRY.md) — planned modules, candidates, skipped niches
-- [docs/ROADMAP.md](docs/ROADMAP.md) — phases 0–10 and exit criteria (all security gates required)
+- [docs/ROADMAP.md](docs/ROADMAP.md) — phases 0–12 (module order of ADR 0015) and exit criteria (all security gates required)
 - [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) — resolved by ADR 0009; owner actions left
 - [docs/SOURCES.md](docs/SOURCES.md) — primary sources for all facts
-- [docs/research/](docs/research/) — market and discovery research (wordpress.org search, AI assistants: [ai-and-directory-discovery-2026-12-14.md](docs/research/ai-and-directory-discovery-2026-12-14.md))
+- [docs/research/](docs/research/) — market and discovery research (wordpress.org search, AI assistants: [ai-and-directory-discovery-2026-12-14.md](docs/research/ai-and-directory-discovery-2026-12-14.md); UA competitors: [ua-competitors-2026-12-15.md](docs/research/ua-competitors-2026-12-15.md); UA search demand: [ua-keyword-demand-2026-12-15.md](docs/research/ua-keyword-demand-2026-12-15.md))
 - [docs/modules/readme-drafts/](docs/modules/readme-drafts/) and [docs/i18n/readme-uk/](docs/i18n/readme-uk/) — readme drafts of planned modules and Ukrainian readme texts for translate.wordpress.org
 
 ## Security

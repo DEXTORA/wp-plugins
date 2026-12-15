@@ -363,7 +363,7 @@ Template cases AC-1 … AC-3 cover provider callbacks. The module has no callbac
 | Spec changes made for this model | Spec §3 (payee section `manage_options` + audit), §4.3 (signed link with expiry), §7.6 (dedicated temporary `chroot`), §9 (invoice folder), §11 |
 | Next review | Before v1.x autofill code (§10); when a flow or an endpoint changes |
 
-## 9. Security requirements for phase 1 code
+## 9. Security requirements for phase 2 code
 
 | Id | Requirement | Test | Layer | Gate |
 |---|---|---|---|---|

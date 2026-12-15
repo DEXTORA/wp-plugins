@@ -7,7 +7,7 @@
 | Requires Plugins | `dextora`, `woocommerce` |
 | Markets | `ua` (provider-named slug, ADR 0010) |
 | Core API | `1.0` minimum |
-| Roadmap phase | 2 |
+| Roadmap phase | 3 (ADR 0015) |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
 | Threat model (G0) | `docs/threat-models/wayforpay.md` (to write before code) |
 | Status | Draft |
@@ -254,7 +254,7 @@ WayForPay (WAYFORPAY LLC, Ukraine): the plugin sends order number, amount, curre
 - Integration: callback handler with fixtures: valid, bad signature, unknown order, wrong amount, wrong currency, replay, out-of-order (`Declined` after `Approved`), duplicate.
 - E2E (Playwright, wp-env, WayForPay test merchant): classic and block checkout → hosted page → callback reaches the site through a tunnel in CI (open question 7) or a simulated callback; refund full and partial; check status button.
 - Security: negative tests for the callback endpoint and admin actions (SECURITY.md G1/G2); log redaction test (no secret, no full PAN, no e-mail in clear text).
-- Manual: one live payment and refund (ROADMAP phase 2).
+- Manual: one live payment and refund (ROADMAP phase 3).
 
 ## 14. Open questions for the owner
 
