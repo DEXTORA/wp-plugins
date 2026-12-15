@@ -33,6 +33,15 @@
 		"ws@^8": "^8.23.0",
 		"js-yaml@^5": "^5.4.1",
 		"qs@^6": "^6.16.1",
-		"smol-toml@^1": "^1.9.0"
+		"smol-toml@^1": "^1.9.0",
+		"@wordpress/scripts": {
+			"markdownlint-cli": "^0.50.1"
+		},
+		"@wordpress/env": {
+			"rimraf": "^6.1.5"
+		},
+		"micromark-extension-math": {
+			"katex": "^0.18.2"
+		}
 	}
 }

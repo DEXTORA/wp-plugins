@@ -8,39 +8,19 @@
 [[IgnoredVulns]]
 id = "GHSA-2xp8-p559-r942"
 ignoreUntil = 2027-03-14T00:00:00Z
-reason = "Moderate or low, dev-only (css-what via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+reason = "Moderate or low, dev-only (css-what 6 via svgo 3 in @wordpress/scripts), not shipped; fix needs a major update of the parent package."
 
 [[IgnoredVulns]]
 id = "GHSA-4x64-245j-54h4"
 ignoreUntil = 2027-03-14T00:00:00Z
-reason = "Moderate or low, dev-only (css-what via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+reason = "Moderate or low, dev-only (css-what 6 via svgo 3 in @wordpress/scripts), not shipped; fix needs a major update of the parent package."
 
 [[IgnoredVulns]]
 id = "GHSA-9j36-46c5-8qff"
 ignoreUntil = 2027-03-14T00:00:00Z
-reason = "Moderate or low, dev-only (css-what via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
-
-[[IgnoredVulns]]
-id = "GHSA-3g3m-2fjr-6pw4"
-ignoreUntil = 2027-03-14T00:00:00Z
-reason = "Moderate or low, dev-only (glob via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+reason = "Moderate or low, dev-only (css-what 6 via svgo 3 in @wordpress/scripts), not shipped; fix needs a major update of the parent package."
 
 [[IgnoredVulns]]
 id = "GHSA-c6wh-w8c3-cv3g"
 ignoreUntil = 2027-03-14T00:00:00Z
-reason = "Moderate or low, dev-only (glob via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
-
-[[IgnoredVulns]]
-id = "GHSA-238p-pmpm-9mq7"
-ignoreUntil = 2027-03-14T00:00:00Z
-reason = "Moderate or low, dev-only (katex via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
-
-[[IgnoredVulns]]
-id = "GHSA-c859-jr93-m5j4"
-ignoreUntil = 2027-03-14T00:00:00Z
-reason = "Moderate or low, dev-only (minimatch via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
-
-[[IgnoredVulns]]
-id = "GHSA-g3hv-75wg-m249"
-ignoreUntil = 2027-03-14T00:00:00Z
-reason = "Moderate or low, dev-only (minimatch via @wordpress/scripts), not shipped; fix needs a major update of the parent package."
+reason = "Moderate or low, dev-only (glob 7 via npm-packlist 3 in @wordpress/scripts), not shipped; fix needs a major update of the parent package."
