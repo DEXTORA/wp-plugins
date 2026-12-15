@@ -7,7 +7,7 @@
 | Requires Plugins | `dextora`, `woocommerce` |
 | Markets | `ua` |
 | Core API | `1.x` minimum |
-| Roadmap phase | 8 (ADR 0008) |
+| Roadmap phase | 5 (ADR 0015) |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ ; ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ |
 | Threat model (G0) | `docs/threat-models/ua-prro.md` (to write before code) |
 | Status | Draft |

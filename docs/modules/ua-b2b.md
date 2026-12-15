@@ -8,7 +8,7 @@
 | Markets | `ua` |
 | Core API | `1.0` minimum |
 | WooCommerce minimum | 9.9 (conditional fields in the block checkout, see §4.2) |
-| Roadmap phase | 1 |
+| Roadmap phase | 2 (ADR 0015) |
 | Supports DEXTORA service | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
 | Threat model (G0) | [../threat-models/ua-b2b.md](../threat-models/ua-b2b.md) (G0 status: approved by the owner on 2026-12-14) |
 | Status | Draft (v1.0 scope §2–§15; v1.x addition §16) |
@@ -233,7 +233,7 @@ The law sets no mandatory form for an invoice for payment; the Supreme Court tre
 - Validity date, payment purpose text, QR code with the caption "Скануйте для оплати".
 - Responsible person, optional signature image.
 
-Final content needs an accountant check (ROADMAP phase 1 exit criterion 3).
+Final content needs an accountant check (ROADMAP phase 2 exit criterion 3).
 
 ### 7.6 PDF engine
 

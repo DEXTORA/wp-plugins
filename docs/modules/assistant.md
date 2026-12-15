@@ -7,13 +7,13 @@
 | Requires Plugins | `dextora` (WooCommerce optional, needed for catalog features) |
 | Markets | `*` |
 | Core API | `1.x` minimum |
-| Roadmap phase | 5 |
+| Roadmap phase | 9 (ADR 0015) |
 | Supports DEXTORA service | DEXTORA Assistant (AI chat and CRM). Page URL: owner confirms (no Assistant page in the sitemap on 2026-12-14; fallback https://dextora.agency/en/services/online-stores/) ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
 | Threat model (G0) | `docs/threat-models/assistant.md` (to write before code) |
 | Status | Draft (scope only) |
 | Pricing (ADR 0014) | The plugin is free (GPL-2.0-or-later). The DEXTORA Assistant service is paid separately. No function in the plugin code is locked. |
 
-This file gives the scope and the rules. The detailed contract comes from the DEXTORA Assistant service team before phase 5 starts.
+This file gives the scope and the rules. The detailed contract comes from the DEXTORA Assistant service team before phase 9 starts.
 
 The module is a **full rewrite** (ADR 0005). No code from the current private connector is copied. The current connector was read only to list what the module must do.
 
