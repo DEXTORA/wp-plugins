@@ -49,7 +49,7 @@
 			}
 		},
 		"category": {
-			"enum": [ "platform", "b2b", "payments", "delivery", "fiscal", "crm", "accounting", "pricing", "assistant" ]
+			"enum": [ "platform", "b2b", "payments", "delivery", "fiscal", "crm", "accounting", "pricing", "assistant", "marketplaces" ]
 		},
 		"markets": {
 			"type": "array",
