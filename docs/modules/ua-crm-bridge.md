@@ -7,7 +7,7 @@
 | Requires Plugins | `dextora` (WooCommerce optional: order sync needs it; form leads do not) |
 | Markets | `ua` |
 | Core API | `1.x` minimum |
-| Roadmap phase | 7 (ADR 0008) |
+| Roadmap phase | 10 (ADR 0015) |
 | Supports DEXTORA service | CRM integration: https://dextora.agency/en/services/integrations/crm-integration/ ; Lead routing: https://dextora.agency/en/services/performance-marketing/lead-routing/ |
 | Threat model (G0) | `docs/threat-models/ua-crm-bridge.md` (to write before code) |
 | Status | Draft |

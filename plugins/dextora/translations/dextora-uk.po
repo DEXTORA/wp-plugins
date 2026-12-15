@@ -20,11 +20,9 @@ msgid "DEXTORA for WooCommerce"
 msgstr "DEXTORA for WooCommerce"
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: dextora.php:4
-#: dextora.php:10
-msgid "https://dextora.agency/"
-msgstr "https://dextora.agency/"
+msgid "https://github.com/DEXTORA/wp-plugins"
+msgstr "https://github.com/DEXTORA/wp-plugins"
 
 #. Description of the plugin
 #: dextora.php:5
@@ -40,6 +38,11 @@ msgstr "Безкоштовне ядро модулів DEXTORA для WooCommerc
 #: admin/src/pages/Onboarding.js:472
 msgid "DEXTORA"
 msgstr "DEXTORA"
+
+#. Author URI of the plugin
+#: dextora.php:10
+msgid "https://dextora.agency/"
+msgstr "https://dextora.agency/"
 
 #: src/Admin/Menu.php:106
 msgid "Dashboard"

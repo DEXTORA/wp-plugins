@@ -58,6 +58,7 @@
 		<properties>
 			<property name="text_domain" type="array">
 				<element value="dextora"/>
+				<element value="dextora-ua-b2b"/>
 				<element value="dextora-wayforpay"/>
 			</property>
 		</properties>

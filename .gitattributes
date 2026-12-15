@@ -6,3 +6,8 @@
 /tests/gate-fixtures export-ignore
 # Strauss output (bin/strauss.php): generated third-party code, collapsed in diffs.
 /plugins/*/vendor-prefixed/** linguist-generated=true
+# Font metrics and character maps of dompdf: keep the upstream bytes (some use CRLF).
+*.afm -text
+*.ufm -text
+*.ttf binary
+/plugins/*/vendor-prefixed/dompdf/php-font-lib/maps/*.map -text

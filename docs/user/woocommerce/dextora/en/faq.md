@@ -7,7 +7,7 @@ applies_to: "unreleased"
 draft: true
 faq:
   - q: "Is the DEXTORA core free?"
-    a: "Yes. The core and all DEXTORA modules are free and licensed under GPL-2.0-or-later. There is no Pro version and no locked function."
+    a: "Yes. The core and all DEXTORA modules are free and licensed under GPL-2.0-or-later. There is no Pro version and no locked function. One exception: the DEXTORA Assistant module is a free connector to the DEXTORA Assistant service, and that service is paid."
   - q: "Do I need WooCommerce for the core?"
     a: "No. The core works without WooCommerce. Store modules, for example B2B invoices or payment methods, require WooCommerce 9.9 or later."
   - q: "Why do I need the core for a module?"

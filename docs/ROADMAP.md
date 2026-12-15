@@ -1,6 +1,6 @@
 # Roadmap
 
-Eleven phases: 0–5 (ADR 0006) and 6–10 (ADR 0008, wave-2 modules). The owner can change the order of phases 6–10. No dates and no effort estimates (owner rule).
+Thirteen phases: phase 0 (design approval) and phases 1–12, one module each, in the order of [ADR 0015](decisions/0015-module-order-by-demand-and-competition.md) (demand and competition, owner 2026-12-15). It supersedes the order of ADR 0006 and ADR 0008. The owner can change the order with a new ADR. No dates and no effort estimates (owner rule).
 The list of all modules, candidates and skipped niches is in [MODULES-REGISTRY.md](MODULES-REGISTRY.md).
 A phase starts only when the exit criteria of the phase before it are met.
 
@@ -25,23 +25,33 @@ Exit criteria:
 4. The CI skeleton blocks a test pull request that breaks a rule of each G1 check.
 5. The wordpress.org review team has answered the question on the core + module model, or the owner accepts the risk (handbook/ARCHITECTURE.md §2.3).
 
-## Phase 1 — Core and B2B
+## Phase 1 — Core
 
 Deliverables:
 
 - `dextora` 1.0: admin shell, catalog, settings framework, secrets store, log and viewer, diagnostics and Site Health, onboarding wizard (with telemetry consent step), opt-in telemetry, PHP library, core API 1.0.
-- `dextora-ua-b2b` 1.0 ([modules/ua-b2b.md](modules/ua-b2b.md)).
-- readme.txt, assets, `.pot` files; user docs drafted (not published).
+- readme.txt, assets, `.pot` file.
+
+Exit criteria (numbers 2 and 3 moved to phase 2; the other numbers do not change, because other docs refer to them):
+
+1. G1, G2, G3, G5 pass (G4 does not apply).
+2. Moved to phase 2.
+3. Moved to phase 2.
+4. Telemetry tests pass (no request before consent or after opt-out). The privacy policy and the receiving endpoint exist before the telemetry feature ships; else the core ships with telemetry code disabled.
+5. The core is approved and live on wordpress.org. The B2B module is submitted only after this.
+
+## Phase 2 — B2B
+
+Deliverables: `dextora-ua-b2b` 1.0 ([modules/ua-b2b.md](modules/ua-b2b.md)); readme.txt, assets, `.pot` file; user docs drafted (not published).
 
 Exit criteria:
 
-1. G1, G2, G3, G5 pass for both plugins (G4 does not apply).
+1. G1, G2, G3, G5 pass (G4 does not apply).
 2. The B2B test plan passes on the CI matrix, classic and block checkout.
 3. An accountant checks a sample invoice. Banking apps scan the QR code and fill the transfer correctly.
-4. Telemetry tests pass (no request before consent or after opt-out). The privacy policy and the receiving endpoint exist before the telemetry feature ships; else the core ships with telemetry code disabled.
-5. The core is approved and live on wordpress.org before the B2B module is submitted.
+4. Plugin approved on wordpress.org.
 
-## Phase 2 — WayForPay
+## Phase 3 — WayForPay
 
 Deliverables: `dextora-wayforpay` 1.0 ([modules/wayforpay.md](modules/wayforpay.md)); core API minor additions if needed.
 
@@ -52,7 +62,7 @@ Exit criteria:
 3. One real payment and one real refund on a production merchant account succeed.
 4. Plugin approved on wordpress.org.
 
-## Phase 3 — Installments
+## Phase 4 — Installments
 
 Deliverables: `dextora-ua-installments` 1.0 with the providers that have confirmed API access ([modules/ua-installments.md](modules/ua-installments.md)).
 
@@ -63,47 +73,40 @@ Exit criteria:
 3. Test plan passes per provider in its test environment.
 4. Plugin approved on wordpress.org.
 
-## Phase 4 — Delivery
-
-Deliverables: `dextora-ua-delivery` 1.0 with Nova Poshta, Rozetka Delivery and Meest where access is confirmed ([modules/ua-delivery.md](modules/ua-delivery.md)).
-
-Exit criteria:
-
-1. G0 before code; G1, G2, G3, G5 pass; G4 passes before 1.0 (carrier keys, personal data).
-2. Test plan passes per carrier (real-key test waybills deleted after tests, with owner approval).
-3. Plugin approved on wordpress.org.
-
-## Phase 5 — DEXTORA Assistant connector
-
-Deliverables: `dextora-assistant` 1.0, a full rewrite ([modules/assistant.md](modules/assistant.md), ADR 0005); versioned contract with the service.
-
-Exit criteria:
-
-1. G0 before code (SaaS and CRM partner boundaries); G1, G2, G3, G5 pass; G4 passes before 1.0.
-2. readme.txt "External services" section and connect-screen disclosure approved by the owner.
-3. Contract tests pass against the service staging.
-4. Plugin approved on wordpress.org.
-
-## Phases 6–10 — Wave-2 modules (ADR 0008)
+## Phases 5–12
 
 | Phase | Module | Spec | G4 applies |
 |---|---|---|---|
+| 5 | `dextora-ua-prro` | [modules/ua-prro.md](modules/ua-prro.md) | yes (fiscal receipts, cashier credentials) |
 | 6 | `dextora-ua-iban-payments` | [modules/ua-iban-payments.md](modules/ua-iban-payments.md) | yes (order payment state, bank tokens) |
-| 7 | `dextora-ua-crm-bridge` | [modules/ua-crm-bridge.md](modules/ua-crm-bridge.md) | yes (personal data to third parties, API keys) |
-| 8 | `dextora-ua-prro` | [modules/ua-prro.md](modules/ua-prro.md) | yes (fiscal receipts, cashier credentials) |
-| 9 | `dextora-dilovod` | [modules/dilovod.md](modules/dilovod.md) | yes (writes stock and prices) |
-| 10 | `dextora-ua-nbu-pricing` | [modules/ua-nbu-pricing.md](modules/ua-nbu-pricing.md) | no (public rate data, no secrets) |
+| 7 | `dextora-ua-delivery` | [modules/ua-delivery.md](modules/ua-delivery.md) | yes (carrier keys, personal data) |
+| 8 | `dextora-ua-rozetka-feed` | Spec: to write | to decide in the spec (G0) |
+| 9 | `dextora-assistant` | [modules/assistant.md](modules/assistant.md) | yes (SaaS connection, personal data) |
+| 10 | `dextora-ua-crm-bridge` | [modules/ua-crm-bridge.md](modules/ua-crm-bridge.md) | yes (personal data to third parties, API keys) |
+| 11 | `dextora-dilovod` | [modules/dilovod.md](modules/dilovod.md) | yes (writes stock and prices) |
+| 12 | `dextora-ua-nbu-pricing` | [modules/ua-nbu-pricing.md](modules/ua-nbu-pricing.md) | no (public rate data, no secrets) |
 
 Deliverables per phase: the module 1.0 as in its spec; core API minor additions if needed.
 
-Exit criteria for each of the phases 6–10:
+Exit criteria for each of the phases 5–12:
 
 1. G0 before code; G1, G2, G3, G5 pass; G4 passes before 1.0 where the table says "yes".
-2. Each external service in the module has a test account or a documented test method (OPEN-QUESTIONS.md D10–D15). A provider without access stays out of 1.0.
+2. Each external service in the module has a test account or a documented test method (OPEN-QUESTIONS.md D5–D15). A provider without access stays out of 1.0.
 3. The test plan of the spec passes, classic and block checkout where the module touches checkout.
 4. Plugin approved on wordpress.org.
 
-The B2B v1.x feature "EDRPOU autofill" ([modules/ua-b2b.md §16](modules/ua-b2b.md#16-v1x-edrpou-autofill-bring-your-own-key)) can ship in any phase after phase 1. It passes G1–G3 and G5 like any release.
+Extra exit criteria for phase 7 (delivery):
+
+- Scope: Nova Poshta in full with all functions free, Nova Global, Rozetka Delivery and Meest where access is confirmed (ADR 0015). The spec is updated for Nova Global before G0.
+- The test plan passes per carrier (real-key test waybills deleted after tests, with owner approval).
+
+Extra exit criteria for phase 9 (Assistant, a full rewrite, ADR 0005):
+
+- G0 covers the SaaS and CRM partner boundaries.
+- A versioned contract with the service exists. Contract tests pass against the service staging.
+- The readme.txt "External services" section and the connect-screen disclosure are approved by the owner.
+
+The B2B v1.x feature "EDRPOU autofill" ([modules/ua-b2b.md §16](modules/ua-b2b.md#16-v1x-edrpou-autofill-bring-your-own-key)) can ship in any phase after phase 2. It passes G1–G3 and G5 like any release.
 
 ## After each release
 

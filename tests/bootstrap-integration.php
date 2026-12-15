@@ -37,6 +37,9 @@ tests_add_filter(
 			require_once $woocommerce[0];
 		}
 		// Modules load before the core, as in WordPress (MODULE-API.md §3).
+		if ( is_readable( $plugins . '/dextora-ua-b2b/dextora-ua-b2b.php' ) ) {
+			require_once $plugins . '/dextora-ua-b2b/dextora-ua-b2b.php';
+		}
 		if ( is_readable( $plugins . '/dextora-wayforpay/dextora-wayforpay.php' ) ) {
 			require_once $plugins . '/dextora-wayforpay/dextora-wayforpay.php';
 		}

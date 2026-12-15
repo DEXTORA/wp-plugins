@@ -32,6 +32,7 @@
 	<!-- Strauss-prefixed third-party code: load its types, do not inspect it. -->
 	<extraFiles>
 		<directory name="plugins/dextora/vendor-prefixed"/>
+		<directory name="plugins/dextora-ua-b2b/vendor-prefixed"/>
 	</extraFiles>
 
 	<plugins>

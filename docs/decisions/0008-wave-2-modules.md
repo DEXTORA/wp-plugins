@@ -1,6 +1,6 @@
 # 0008. Wave-2 modules
 
-- Status: Accepted (slugs and names amended by [ADR 0010](0010-geo-markets-in-slugs-and-catalog.md))
+- Status: Accepted (slugs and names amended by [ADR 0010](0010-geo-markets-in-slugs-and-catalog.md); phase order superseded by [ADR 0015](0015-module-order-by-demand-and-competition.md))
 - Date: 2026-12-14
 - Decided by: owner
 
