@@ -12,7 +12,7 @@
 	},
 	"category": "payments",
 	"markets": [ "ua" ],
-	"status": "beta",
+	"status": "planned",
 	"languages": [ "uk", "en" ],
 	"distribution": {
 		"wordpress_org_url": ""
