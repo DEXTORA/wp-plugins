@@ -8,7 +8,7 @@
 | Markets | `ua` |
 | Core API | `1.0` minimum |
 | WooCommerce minimum | 9.9 (conditional fields in the block checkout, see §4.2) |
-| Roadmap phase | 1 |
+| Roadmap phase | 2 (ADR 0015) |
 | Supports DEXTORA service | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
 | Threat model (G0) | [../threat-models/ua-b2b.md](../threat-models/ua-b2b.md) (G0 status: approved by the owner on 2026-12-14) |
 | Status | Implemented as 0.1.0 (test release, branch `feat/ua-b2b`); decisions of the build in §17 (approved by the owner on 2026-12-15), compatibility in §18. v1.x addition §16 not implemented |
@@ -236,7 +236,7 @@ The law sets no mandatory form for an invoice for payment; the Supreme Court tre
 - Validity date, payment purpose text, QR code with the caption "Скануйте для оплати".
 - Responsible person, optional signature image.
 
-Final content needs an accountant check (ROADMAP phase 1 exit criterion 3).
+Final content needs an accountant check (ROADMAP phase 2 exit criterion 3).
 
 ### 7.6 PDF engine
 
@@ -327,7 +327,7 @@ None. The QR code is generated locally. The URL inside the QR code (`bank.gov.ua
 
 ## 15. Sources
 
-S1, S7, S20–S30, S124, S150, S151 in [../SOURCES.md](../SOURCES.md).
+S1, S7, S20–S30, S124, S173, S174 in [../SOURCES.md](../SOURCES.md).
 
 ## 16. v1.x: EDRPOU autofill ("bring your own key")
 
@@ -409,10 +409,10 @@ Checked on the Local test site (WordPress 7.2, PHP 8.2, WooCommerce 11.3.2, Ngin
 |---|---|---|
 | PDF Invoices & Packing Slips for WooCommerce | 6.0.1 | Pass. It bundles its own prefixed dompdf (`WPO\IPS\Vendor\Dompdf`); the module's Strauss-prefixed copy loads next to it. Separate documents and files; no shared hooks. |
 | Checkout Field Editor (Checkout Manager) for WooCommerce | 2.2.2 | Pass. Field keys are unique (`dextora_ua_b2b_*`, `dextora-ua-b2b/*`). |
-| LiteSpeed Cache | 7.9.5 | Pass. The download answers with `Cache-Control: private, no-store, max-age=0` and `X-LiteSpeed-Cache-Control: no-cache` [S151] (the effect of `no-cache` in that header is UNVERIFIED in the LiteSpeed docs). Not tested on a LiteSpeed web server (the test site runs Nginx). |
+| LiteSpeed Cache | 7.9.5 | Pass. The download answers with `Cache-Control: private, no-store, max-age=0` and `X-LiteSpeed-Cache-Control: no-cache` [S174] (the effect of `no-cache` in that header is UNVERIFIED in the LiteSpeed docs). Not tested on a LiteSpeed web server (the test site runs Nginx). |
 | TranslatePress | 3.4.2 | Pass. |
 | Polylang | 3.9.3 | Pass. Polylang finds `plugins/dextora-ua-b2b/wpml-config.xml` and reads the 3 admin-text keys (gateway title, description, instructions). |
-| WPML | — | Not tested (paid). WPML reads `wpml-config.xml` from the root folder of the plugin [S150]. The nested `admin-texts` syntax for an option array is UNVERIFIED against WPML docs; Polylang reads it (row above). |
+| WPML | — | Not tested (paid). WPML reads `wpml-config.xml` from the root folder of the plugin [S173]. The nested `admin-texts` syntax for an option array is UNVERIFIED against WPML docs; Polylang reads it (row above). |
 
 Multi-currency: the payment method is shown only when the store currency is UAH; the invoice and the QR code use the stored order total and currency; a non-UAH order gets an invoice without the QR code and an order note.
 

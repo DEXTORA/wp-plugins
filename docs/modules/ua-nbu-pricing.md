@@ -7,7 +7,7 @@
 | Requires Plugins | `dextora`, `woocommerce` |
 | Markets | `ua` |
 | Core API | `1.x` minimum |
-| Roadmap phase | 10 (ADR 0008) |
+| Roadmap phase | 12 (ADR 0015) |
 | Supports DEXTORA service | Online stores: https://dextora.agency/en/services/online-stores/ |
 | Threat model (G0) | `docs/threat-models/ua-nbu-pricing.md` (to write before code) |
 | Status | Draft |

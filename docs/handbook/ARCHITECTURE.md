@@ -30,6 +30,7 @@ Related handbook files: [MODULE-API.md](MODULE-API.md) (module contract), [SECUR
 | `plugins/dextora-ua-prro` | `dextora-ua-prro` | DEXTORA PRRO for Ukraine | `ua` | `dextora, woocommerce` |
 | `plugins/dextora-dilovod` | `dextora-dilovod` | DEXTORA Sync for Dilovod | `ua` | `dextora, woocommerce` |
 | `plugins/dextora-ua-nbu-pricing` | `dextora-ua-nbu-pricing` | DEXTORA NBU Pricing for Ukraine | `ua` | `dextora, woocommerce` |
+| `plugins/dextora-ua-rozetka-feed` | `dextora-ua-rozetka-feed` (free on 2026-12-15 [S2]) | DEXTORA Rozetka Feed for Ukraine (name to confirm, ADR 0015) | `ua` | `dextora, woocommerce` |
 
 All modules, candidates and skipped niches: [../MODULES-REGISTRY.md](../MODULES-REGISTRY.md).
 
@@ -84,7 +85,7 @@ Behaviour of the `Requires Plugins` header [S3]:
 
 Consequences:
 
-1. The core must be live on wordpress.org before the first module is submitted. wordpress.org also allows one submission in review at a time per account [S5]. Thus the order is: core → B2B → WayForPay → installments → delivery → Assistant (ADR 0006), then the wave-2 modules (ADR 0008).
+1. The core must be live on wordpress.org before the first module is submitted. wordpress.org also allows one submission in review at a time per account [S5]. Thus the order is: core → B2B → WayForPay → installments → PRRO → IBAN payments → delivery → Rozetka feed → Assistant → CRM bridge → Dilovod → NBU pricing (ADR 0015).
 2. A module still checks at run time that the core booted (`did_action( 'dextora_loaded' )`).
 3. Version requirements ("core API 1.2") are not in the header. The core checks them (MODULE-API.md §5).
 

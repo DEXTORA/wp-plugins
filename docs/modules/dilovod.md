@@ -7,7 +7,7 @@
 | Requires Plugins | `dextora`, `woocommerce` |
 | Markets | `ua` (provider-named slug, ADR 0010) |
 | Core API | `1.x` minimum |
-| Roadmap phase | 9 (ADR 0008) |
+| Roadmap phase | 11 (ADR 0015) |
 | Supports DEXTORA service | ERP and accounting integration: https://dextora.agency/en/services/integrations/erp-accounting-integration/ |
 | Threat model (G0) | `docs/threat-models/dilovod.md` (to write before code) |
 | Status | Draft |
