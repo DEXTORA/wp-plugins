@@ -50,7 +50,7 @@
 			"slug": "dextora-assistant",
 			"id": "assistant",
 			"name": "DEXTORA Assistant",
-			"description": "Connector between the site and the DEXTORA Assistant service.",
+			"description": "Free connector between the site and the paid DEXTORA Assistant service.",
 			"markets": [ "*" ],
 			"category": "assistant",
 			"platform": "wp",
