@@ -10,7 +10,7 @@
 		"uk": "Фід товарів WooCommerce для маркетплейсу Rozetka. Модуль запланований: склад функцій визначить специфікація модуля.",
 		"en": "WooCommerce product feed for the Rozetka Marketplace. The module is planned: the module spec will set the function list."
 	},
-	"category": "crm",
+	"category": "marketplaces",
 	"markets": [ "ua" ],
 	"status": "planned",
 	"languages": [ "uk", "en" ],

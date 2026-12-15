@@ -200,6 +200,6 @@ Rules from [BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md):
 | Build | Shows |
 |---|---|
 | dev (dev.dextora.agency) | All modules and pages; drafts with a "Draft" badge; `noindex` on all plugin pages |
-| prod | Modules with status `beta` or `stable`; pages without `draft: true`; platforms that have at least one published module |
+| prod | All modules (status `planned` shows as "Coming soon"; owner 2026-12-14/15); pages without `draft: true`; every Markdown block (line, list item, table row) that contains `TODO(` is removed, and the build fails if a `TODO(` reaches the HTML; `noindex` for docs pages of `planned` modules |
 
 The site build reads `docs/user/` from the `main` branch of this repo. Every user-visible change of a module updates these docs in the same pull request ([NEW-MODULE.md](../handbook/NEW-MODULE.md)).
