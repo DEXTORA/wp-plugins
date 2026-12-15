@@ -9,7 +9,7 @@
 | Core API | `1.0` minimum |
 | Roadmap phase | 3 (ADR 0015) |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
-| Threat model (G0) | `docs/threat-models/wayforpay.md` (to write before code) |
+| Threat model (G0) | [../threat-models/wayforpay.md](../threat-models/wayforpay.md) (draft, awaiting owner approval) |
 | Status | Draft |
 
 Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md). All API facts come from the WayForPay wiki [S40]–[S44].
@@ -160,7 +160,7 @@ Fields sent by the module [S40]:
 | `orderLifetime` | setting, when set |
 | `apiVersion` | `1` (open question 4 for v2) |
 
-Signature order for Purchase [S40]: `merchantAccount;merchantDomainName;orderReference;orderDate;amount;currency;productName[0..n];productCount[0..n];productPrice[0..n]`. The arrays are not interleaved: all names, then all counts, then all prices. Docs test vector: `test_merchant;www.market.ua;DH783023;1415379863;1547.36;UAH;Name1;Name2;1;1;1000;547.36` → `b95932786cbe243a76b014846b63fe92` (with the sample key on that page). This vector goes into the unit tests.
+Signature order for Purchase [S40]: `merchantAccount;merchantDomainName;orderReference;orderDate;amount;currency;productName[0..n];productCount[0..n];productPrice[0..n]`. The arrays are not interleaved: all names, then all counts, then all prices. Docs example: the string `test_merchant;www.market.ua;DH783023;1415379863;1547.36;UAH;<name 1>;<name 2>;1;1;1000;547.36` with the sample key on that page is shown with the result `b95932786cbe243a76b014846b63fe92` [S40]. A local check on 2026-12-14 (`hash_hmac( 'md5', … )` with the exact string and key of the page) does not give this value. Do not use this example as a known-answer test. TODO(spec) W-1 (§16).
 
 #### 7.1.1 Product lines
 
@@ -269,4 +269,19 @@ WayForPay (WAYFORPAY LLC, Ukraine): the plugin sends order number, amount, curre
 
 ## 15. Sources
 
-S1, S7, S40–S45, S60 in [../SOURCES.md](../SOURCES.md).
+S1, S7, S40–S45, S60–S62, S88 in [../SOURCES.md](../SOURCES.md).
+
+## 16. Open TODO(spec) items that block code
+
+Source: threat model [../threat-models/wayforpay.md §10](../threat-models/wayforpay.md#10-open-todospec-items-that-block-code). Code that depends on an item waits until the item is closed with a source in [../SOURCES.md](../SOURCES.md).
+
+| Id | TODO(spec) | Blocks | How to close |
+|---|---|---|---|
+| W-1 | Known-answer signature vector. The docs example does not reproduce its published value (§7.1). | Signature unit tests (SR-WFP-03) | Ask WayForPay support for a confirmed vector, or confirm our builder with a sandbox Purchase and CHECK_STATUS call with the test merchant [S44] |
+| W-2 | Hosts that the Purchase `url` (behavior=offline) can point to. | Redirect allowlist (SR-WFP-06) | WayForPay support or sandbox answers |
+| W-3 | Callback content type and source IP list (not stated in [S40]). | Body parser fallback (SR-WFP-09) | WayForPay support; sandbox callback capture |
+| W-4 | Format of `amount` in callbacks and status answers; meaning of `time` in the answer (§8). | Amount compare (SR-WFP-13), answer (SR-WFP-18) | WayForPay support; sandbox capture |
+| W-5 | Max length of `productName` and refund `comment`. | SR-WFP-04 | WayForPay support |
+| W-6 | Refund rules: partial and repeated refunds, idempotency, signed response (not stated in [S42]). | SR-WFP-24 … SR-WFP-26 | WayForPay support; sandbox refund |
+| W-7 | Owner decisions: §14 questions 2, 5, 6, 8 and the test-mode visibility default (threat model SR-WFP-12). | Status map, test mode | Owner quiz |
+
