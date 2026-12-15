@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora-wayforpay",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA WayForPay for WooCommerce",
+		"en": "DEXTORA WayForPay for WooCommerce"
+	},
+	"short_description": {
+		"uk": "Оплата через WayForPay для WooCommerce: сторінка оплати WayForPay, підписані зворотні виклики, повернення коштів і перевірка статусу.",
+		"en": "WayForPay payment gateway for WooCommerce: WayForPay payment page, signed callbacks, refunds and status checks."
+	},
+	"category": "payments",
+	"markets": [ "ua" ],
+	"status": "beta",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora-wayforpay",
+	"service_url": {
+		"uk": "/uk/services/integrations/payment-integration/",
+		"en": "/en/services/integrations/payment-integration/"
+	},
+	"version": "0.1.0",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": "9.9",
+		"plugins": [ "dextora", "woocommerce" ]
+	}
+}

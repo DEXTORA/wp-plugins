@@ -16,8 +16,8 @@
 		{
 			"slug": "dextora-wayforpay",
 			"id": "wayforpay",
-			"name": "DEXTORA Payments for WayForPay",
-			"description": "WayForPay payment gateway for the classic and the block checkout, with refunds.",
+			"name": "DEXTORA WayForPay for WooCommerce",
+			"description": "WayForPay payment gateway for the classic and the block checkout, with signed callbacks, refunds and status checks.",
 			"markets": [ "ua" ],
 			"category": "payments",
 			"platform": "woocommerce",

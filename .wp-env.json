@@ -4,7 +4,8 @@
 	"phpVersion": "8.3",
 	"plugins": [
 		"https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip",
-		"./plugins/dextora"
+		"./plugins/dextora",
+		"./plugins/dextora-wayforpay"
 	],
 	"config": {
 		"WP_DEBUG": true,

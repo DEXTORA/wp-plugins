@@ -21,7 +21,7 @@ Related handbook files: [MODULE-API.md](MODULE-API.md) (module contract), [SECUR
 |---|---|---|---|---|
 | `plugins/dextora` | `dextora` (fallback `dextora-core`) | DEXTORA | `*` | — |
 | `plugins/dextora-ua-b2b` | `dextora-ua-b2b` | DEXTORA B2B for Ukraine | `ua` | `dextora, woocommerce` |
-| `plugins/dextora-wayforpay` | `dextora-wayforpay` | DEXTORA Payments for WayForPay | `ua` | `dextora, woocommerce` |
+| `plugins/dextora-wayforpay` | `dextora-wayforpay` | DEXTORA WayForPay for WooCommerce | `ua` | `dextora, woocommerce` |
 | `plugins/dextora-ua-installments` | `dextora-ua-installments` | DEXTORA Installments for Ukraine | `ua` | `dextora, woocommerce` |
 | `plugins/dextora-ua-delivery` | `dextora-ua-delivery` | DEXTORA Delivery for Ukraine | `ua` | `dextora, woocommerce` |
 | `plugins/dextora-assistant` | `dextora-assistant` | DEXTORA Assistant | `*` | `dextora` |
@@ -47,7 +47,7 @@ Guideline 17 [S1] prohibits "the use of trademarks or other projects as the sole
 Result:
 
 - Not allowed: "WayForPay for WooCommerce by DEXTORA". The name starts with the WayForPay trademark.
-- Allowed: "DEXTORA Payments for WayForPay". The slug starts with `dextora-`.
+- Allowed: "DEXTORA WayForPay for WooCommerce". The name starts with DEXTORA; the slug starts with `dextora-`.
 - The WooCommerce trademark guidelines [S9] say: "Use your distinctive product name immediately preceding the use of 'compatible with WooCommerce' or 'for WooCommerce.'" Our names start with DEXTORA, so "… for WooCommerce" at the end is acceptable when the owner wants it.
 - Owner decision 2026-12-14: the core plugin shows the name "DEXTORA for WooCommerce". The slug stays `dextora`.
 

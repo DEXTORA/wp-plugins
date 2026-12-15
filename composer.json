@@ -21,12 +21,15 @@
     },
     "autoload": {
         "psr-4": {
-            "Dextora\\Core\\": "plugins/dextora/src/"
+            "Dextora\\Core\\": "plugins/dextora/src/",
+            "Dextora\\WayForPay\\": "plugins/dextora-wayforpay/src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Dextora\\Core\\Tests\\Unit\\": "plugins/dextora/tests/unit/"
+            "Dextora\\Core\\Tests\\Unit\\": "plugins/dextora/tests/unit/",
+            "Dextora\\WayForPay\\Tests\\Unit\\": "plugins/dextora-wayforpay/tests/unit/",
+            "Dextora\\WayForPay\\Tests\\Integration\\": "plugins/dextora-wayforpay/tests/integration/"
         }
     },
     "config": {

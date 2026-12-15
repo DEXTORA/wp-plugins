@@ -35,6 +35,78 @@
 				"long_description_html": ""
 			},
 			"args": 4
+		},
+		{
+			"name": "dextora_loaded",
+			"file": "plugins/dextora/src/Plugin.php",
+			"type": "action",
+			"doc": {
+				"description": "Fires on plugins_loaded (priority 5) when the core services are ready.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "dextora_register_modules",
+			"file": "plugins/dextora/src/Plugin.php",
+			"type": "action",
+			"doc": {
+				"description": "Modules register their manifests here.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "dextora_ua_b2b_build_invoice",
+			"file": "plugins/dextora-ua-b2b/src/Invoice/InvoiceService.php",
+			"type": "action",
+			"doc": {
+				"description": "Background invoice build of DEXTORA B2B for Ukraine (Action Scheduler or WP-Cron): order id.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "dextora_ua_b2b_invoice_generated",
+			"file": "plugins/dextora-ua-b2b/src/Invoice/InvoiceService.php",
+			"type": "action",
+			"doc": {
+				"description": "Fires after an invoice PDF is generated: order, path.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "dextora_wayforpay_check_status",
+			"file": "plugins/dextora-wayforpay/src/Payments/StatusChecker.php",
+			"type": "action",
+			"doc": {
+				"description": "Scheduled WayForPay CHECK_STATUS (Action Scheduler): order id.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "dextora_wayforpay_payment_approved",
+			"file": "plugins/dextora-wayforpay/src/Payments/StatusApplier.php",
+			"type": "action",
+			"doc": {
+				"description": "Fires after a WayForPay payment completes an order: order, redacted event data.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
 		}
 	]
 }

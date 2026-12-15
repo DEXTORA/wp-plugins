@@ -11,6 +11,342 @@
 				"long_description_html": ""
 			},
 			"args": 0
+		},
+		{
+			"name": "woocommerce_init",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Fires when WooCommerce is initialised (register additional checkout fields here).",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 0
+		},
+		{
+			"name": "woocommerce_checkout_fields",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters the classic checkout fields.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "woocommerce_checkout_get_value",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters a classic checkout field value before the default lookup.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_after_checkout_validation",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Fires after the classic checkout validation: posted data, WP_Error.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_checkout_create_order",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Fires before the classic checkout saves the new order: order, posted data.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_blocks_validate_location_order_fields",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Validates the additional checkout fields of the order location: WP_Error, fields, group.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 3
+		},
+		{
+			"name": "woocommerce_blocks_validate_location_address_fields",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Validates the address fields: WP_Error, fields, group.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 3
+		},
+		{
+			"name": "woocommerce_set_additional_field_value",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Fires when an additional checkout field value is saved: key, value, group, object.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 4
+		},
+		{
+			"name": "woocommerce_store_api_checkout_update_order_from_request",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Fires when the Store API updates an order from the checkout request: order, request.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_payment_gateways",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters the payment gateway classes.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "woocommerce_blocks_payment_method_type_registration",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Registers block checkout payment method integrations: registry.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "woocommerce_email_attachments",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters e-mail attachments: attachments, e-mail id, object, e-mail.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 4
+		},
+		{
+			"name": "woocommerce_thankyou_dextora_ua_b2b_invoice",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Thank-you page of the payment method \"dextora_ua_b2b_invoice\": order id (woocommerce_thankyou_{gateway id}).",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "woocommerce_my_account_my_orders_actions",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters the actions of an order in My Account: actions, order.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_order_status_on-hold_to_processing",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Order status change from on hold to processing: order id, order.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_order_status_pending_to_processing",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Order status change from pending to processing: order id, order.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_privacy_remove_order_personal_data",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Fires when WooCommerce removes the personal data of an order: order.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "woocommerce_update_options_payment_gateways_dextora_ua_b2b_invoice",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Gateway settings save of \"dextora_ua_b2b_invoice\" (woocommerce_update_options_payment_gateways_{id}).",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 0
+		},
+		{
+			"name": "woocommerce_order_list_table_restrict_manage_orders",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Filters above the HPOS orders list table.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_order_list_table_prepare_items_query_args",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters the query arguments of the HPOS orders list table.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "manage_woocommerce_page_wc-orders_columns",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Columns of the HPOS orders list table.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "manage_woocommerce_page_wc-orders_custom_column",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Column cell of the HPOS orders list table: column id, order.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_payment_complete_order_status",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters the order status after payment_complete(): status, order id, order.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 3
+		},
+		{
+			"name": "woocommerce_api_dextora_wayforpay",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "WooCommerce API request \"?wc-api=dextora_wayforpay\" (WayForPay serviceUrl callback).",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 0
+		},
+		{
+			"name": "woocommerce_thankyou_dextora_wayforpay",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Thank-you page of the WayForPay payment method: order id.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "woocommerce_update_options_payment_gateways_dextora_wayforpay",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Saves the WayForPay gateway settings.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 0
+		},
+		{
+			"name": "woocommerce_privacy_export_order_personal_data_props",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters the order props of the personal data export.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_privacy_export_order_personal_data_prop",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters one order prop value of the personal data export: value, prop, order.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 3
 		}
 	]
 }

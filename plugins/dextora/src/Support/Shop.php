@@ -37,6 +37,11 @@ final class Shop {
 			return null;
 		}
 
+		/**
+		 * Any version string on a site; static analysis stubs give a fixed literal.
+		 *
+		 * @var mixed $version
+		 */
 		$version = constant( 'WC_VERSION' );
 
 		return is_string( $version ) && '' !== $version ? $version : null;

@@ -31,8 +31,14 @@ tests_add_filter(
 	'muplugins_loaded',
 	static function (): void {
 		$plugins = WP_CONTENT_DIR . '/plugins';
-		if ( is_readable( $plugins . '/woocommerce/woocommerce.php' ) ) {
-			require_once $plugins . '/woocommerce/woocommerce.php';
+		// wp-env names a zip plugin folder after the zip file ("woocommerce.latest-stable"), so look for any WooCommerce folder.
+		$woocommerce = glob( $plugins . '/woocommerce*/woocommerce.php' );
+		if ( is_array( $woocommerce ) && array() !== $woocommerce && is_readable( $woocommerce[0] ) ) {
+			require_once $woocommerce[0];
+		}
+		// Modules load before the core, as in WordPress (MODULE-API.md §3).
+		if ( is_readable( $plugins . '/dextora-wayforpay/dextora-wayforpay.php' ) ) {
+			require_once $plugins . '/dextora-wayforpay/dextora-wayforpay.php';
 		}
 		require_once $plugins . '/dextora/dextora.php';
 	}
