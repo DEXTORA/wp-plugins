@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora-ua-installments",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA Installments for WooCommerce",
+		"en": "DEXTORA Installments for WooCommerce"
+	},
+	"short_description": {
+		"uk": "Оплата частинами від ПриватБанку і monobank у WooCommerce: окремий спосіб оплати для кожного банку і віджет щомісячного платежу на сторінці товару.",
+		"en": "PrivatBank and monobank installments in WooCommerce: one payment method per bank and a monthly payment widget on the product page."
+	},
+	"category": "payments",
+	"markets": [ "ua" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora-ua-installments",
+	"service_url": {
+		"uk": "/uk/services/integrations/payment-integration/",
+		"en": "/en/services/integrations/payment-integration/"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": "9.9",
+		"plugins": [ "dextora", "woocommerce" ]
+	}
+}
