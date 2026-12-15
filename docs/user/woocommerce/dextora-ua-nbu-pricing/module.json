@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora-ua-nbu-pricing",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA NBU Pricing for WooCommerce",
+		"en": "DEXTORA NBU Pricing for WooCommerce"
+	},
+	"short_description": {
+		"uk": "Базова ціна товару в USD або EUR, офіційний курс НБУ, націнка й округлення. Модуль оновлює ціну в гривнях у WooCommerce за розкладом.",
+		"en": "Base product price in USD or EUR, the official NBU rate, a margin and rounding. The module updates the UAH price in WooCommerce on a schedule."
+	},
+	"category": "pricing",
+	"markets": [ "ua" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora-ua-nbu-pricing",
+	"service_url": {
+		"uk": "/uk/services/online-stores/",
+		"en": "/en/services/online-stores/"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": "9.9",
+		"plugins": [ "dextora", "woocommerce" ]
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora-dilovod",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA Dilovod for WooCommerce",
+		"en": "DEXTORA Dilovod for WooCommerce"
+	},
+	"short_description": {
+		"uk": "Синхронізація WooCommerce з Діловодом: товари, залишки і ціни з Діловода на сайт, замовлення сайту в Діловод.",
+		"en": "WooCommerce sync with Dilovod: products, stock and prices from Dilovod to the site, and site orders to Dilovod."
+	},
+	"category": "accounting",
+	"markets": [ "ua" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora-dilovod",
+	"service_url": {
+		"uk": "/uk/services/integrations/erp-accounting-integration/",
+		"en": "/en/services/integrations/erp-accounting-integration/"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": "9.9",
+		"plugins": [ "dextora", "woocommerce" ]
+	}
+}

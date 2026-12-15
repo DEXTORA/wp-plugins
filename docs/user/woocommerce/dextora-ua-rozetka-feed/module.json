@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora-ua-rozetka-feed",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA Rozetka Feed for Ukraine",
+		"en": "DEXTORA Rozetka Feed for Ukraine"
+	},
+	"short_description": {
+		"uk": "Фід товарів WooCommerce для маркетплейсу Rozetka. Модуль запланований: склад функцій визначить специфікація модуля.",
+		"en": "WooCommerce product feed for the Rozetka Marketplace. The module is planned: the module spec will set the function list."
+	},
+	"category": "crm",
+	"markets": [ "ua" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora-ua-rozetka-feed",
+	"service_url": {
+		"uk": "/uk/services/online-stores/",
+		"en": "/en/services/online-stores/"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": "9.9",
+		"plugins": [ "dextora", "woocommerce" ]
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora-assistant",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA Assistant for WooCommerce",
+		"en": "DEXTORA Assistant for WooCommerce"
+	},
+	"short_description": {
+		"uk": "Безкоштовний плагін-конектор до сервісу DEXTORA Assistant: віджет чату на сайті, безпечне підключення і доступ сервісу до каталогу WooCommerce.",
+		"en": "Free connector plugin for the DEXTORA Assistant service: chat widget on the site, secure connection and service access to the WooCommerce catalog."
+	},
+	"category": "assistant",
+	"markets": [ "*" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora-assistant",
+	"service_url": {
+		"uk": "TODO(owner): DEXTORA Assistant service page",
+		"en": "TODO(owner): DEXTORA Assistant service page"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": null,
+		"plugins": [ "dextora" ]
+	}
+}

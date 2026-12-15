@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora-ua-prro",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA PRRO for WooCommerce",
+		"en": "DEXTORA PRRO for WooCommerce"
+	},
+	"short_description": {
+		"uk": "Фіскальні чеки для замовлень WooCommerce через Checkbox або Vchasno.Kasa. Коди УКТЗЕД і податкові групи безкоштовні.",
+		"en": "Fiscal receipts for WooCommerce orders through Checkbox or Vchasno.Kasa. UKTZED codes and tax groups are free."
+	},
+	"category": "fiscal",
+	"markets": [ "ua" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora-ua-prro",
+	"service_url": {
+		"uk": "/uk/services/integrations/payment-integration/",
+		"en": "/en/services/integrations/payment-integration/"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": "9.9",
+		"plugins": [ "dextora", "woocommerce" ]
+	}
+}

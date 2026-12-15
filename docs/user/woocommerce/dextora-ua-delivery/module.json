@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora-ua-delivery",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA Delivery for WooCommerce",
+		"en": "DEXTORA Delivery for WooCommerce"
+	},
+	"short_description": {
+		"uk": "Нова пошта, Nova Global, Rozetka Delivery і Meest у WooCommerce: відділення, поштомати, ТТН, етикетки, вартість доставки, відстеження і статуси.",
+		"en": "Nova Poshta, Nova Global, Rozetka Delivery and Meest in WooCommerce: branches, parcel lockers, waybills, labels, prices, tracking and statuses."
+	},
+	"category": "delivery",
+	"markets": [ "ua" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora-ua-delivery",
+	"service_url": {
+		"uk": "/uk/services/online-stores/",
+		"en": "/en/services/online-stores/"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": "9.9",
+		"plugins": [ "dextora", "woocommerce" ]
+	}
+}

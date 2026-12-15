@@ -60,6 +60,14 @@ Source of the plugin section on dextora.agency: `/<lang>/plugins/<platform>/<slu
 | [docs/user/woocommerce/dextora/](docs/user/woocommerce/dextora/) | Core: starter pages (draft) |
 | [docs/user/woocommerce/dextora-ua-b2b/](docs/user/woocommerce/dextora-ua-b2b/) | B2B Invoices for WooCommerce: starter pages (draft) |
 | [docs/user/woocommerce/dextora-wayforpay/](docs/user/woocommerce/dextora-wayforpay/) | WayForPay for WooCommerce: pages for the 0.1.0 test release |
+| [docs/user/woocommerce/dextora-ua-installments/](docs/user/woocommerce/dextora-ua-installments/) | Installments for WooCommerce: planned module card, pages draft |
+| [docs/user/woocommerce/dextora-ua-iban-payments/](docs/user/woocommerce/dextora-ua-iban-payments/) | IBAN Payments for WooCommerce: planned module card, pages draft |
+| [docs/user/woocommerce/dextora-ua-prro/](docs/user/woocommerce/dextora-ua-prro/) | PRRO for WooCommerce: planned module card, pages draft |
+| [docs/user/woocommerce/dextora-ua-delivery/](docs/user/woocommerce/dextora-ua-delivery/) | Delivery for WooCommerce: planned module card, pages draft |
+| [docs/user/woocommerce/dextora-ua-rozetka-feed/](docs/user/woocommerce/dextora-ua-rozetka-feed/) | Rozetka Feed for Ukraine (working name): planned module card, pages draft |
+| [docs/user/woocommerce/dextora-assistant/](docs/user/woocommerce/dextora-assistant/) | Assistant for WooCommerce: planned module card, pages draft |
+| [docs/user/woocommerce/dextora-dilovod/](docs/user/woocommerce/dextora-dilovod/) | Dilovod for WooCommerce: planned module card, pages draft |
+| [docs/user/woocommerce/dextora-ua-nbu-pricing/](docs/user/woocommerce/dextora-ua-nbu-pricing/) | NBU Pricing for WooCommerce: planned module card, pages draft |
 
 Check: `node bin/check-user-docs.mjs` (CI job "Docs check"). This repo holds code for WooCommerce only. The code location for other platforms is open ([docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) C7).
 

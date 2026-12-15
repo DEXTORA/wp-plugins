@@ -1,0 +1,32 @@
+{
+	"$schema": "../../module.schema.json",
+	"slug": "dextora-ua-iban-payments",
+	"platform": "woocommerce",
+	"name": {
+		"uk": "DEXTORA IBAN Payments for WooCommerce",
+		"en": "DEXTORA IBAN Payments for WooCommerce"
+	},
+	"short_description": {
+		"uk": "Оплата переказом на IBAN магазину з QR-кодом НБУ. Модуль автоматично підтверджує замовлення за випискою monobank або ПриватБанку.",
+		"en": "Bank transfer to the shop IBAN with the NBU QR code. The module confirms orders automatically from the monobank or PrivatBank statement."
+	},
+	"category": "payments",
+	"markets": [ "ua" ],
+	"status": "planned",
+	"languages": [ "uk", "en" ],
+	"distribution": {
+		"wordpress_org_url": ""
+	},
+	"github_path": "plugins/dextora-ua-iban-payments",
+	"service_url": {
+		"uk": "/uk/services/integrations/payment-integration/",
+		"en": "/en/services/integrations/payment-integration/"
+	},
+	"version": "",
+	"requires": {
+		"wordpress": "6.5",
+		"php": "7.4",
+		"woocommerce": "9.9",
+		"plugins": [ "dextora", "woocommerce" ]
+	}
+}
