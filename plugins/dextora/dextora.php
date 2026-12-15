@@ -1,10 +1,10 @@
 <?php
 /**
- * Plugin Name:          DEXTORA
- * Plugin URI:           https://dextora.agency/
- * Description:          Core of the DEXTORA plugin family: shared admin, module catalog, settings, log and diagnostics.
+ * Plugin Name:          DEXTORA for WooCommerce
+ * Plugin URI:           https://github.com/DEXTORA/wp-plugins
+ * Description:          Free core for DEXTORA WooCommerce modules: dashboard, module catalog, encrypted settings, event log and Site Health diagnostics.
  * Version:              0.1.0
- * Requires at least:    6.5
+ * Requires at least:    6.6
  * Requires PHP:         7.4
  * Author:               DEXTORA
  * Author URI:           https://dextora.agency/

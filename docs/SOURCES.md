@@ -25,6 +25,10 @@ Test credentials published by providers are referenced by link only. They are no
 | S86 | Plugin Check and 2FA mandatory for new submissions (2024-10-01) | https://make.wordpress.org/plugins/2024/10/01/plugin-check-and-2fa-now-mandatory-for-new-plugin-submissions/ |
 | S91 | SVN access and SVN passwords | https://make.wordpress.org/meta/handbook/tutorials-guides/svn-access/ |
 | S95 | Reporting plugin security issues | https://developer.wordpress.org/plugins/wordpress-org/plugin-security/reporting-plugin-security-issues/ |
+| S145 | wordpress.org plugin directory search code (`class-plugin-search.php`): field boosts, update and Tested-up-to decay, installs, support, rating, locale weights (read 2026-12-14) | https://github.com/WordPress/wordpress.org/blob/trunk/wordpress.org/public_html/wp-content/plugins/plugin-directory/class-plugin-search.php |
+| S146 | Plugin translations on wordpress.org (readme and name are translatable; sub-projects Stable, Stable Readme, Development, Development Readme); Polyglots handbook for plugin authors (PTE requests) | https://make.wordpress.org/plugins/2015/09/01/plugin-translations-on-wordpress-org/ , https://make.wordpress.org/polyglots/handbook/plugin-theme-authors-guide/ |
+| S147 | GitHub: classifying a repository with topics (max. 20 topics, lower case, hyphens) | https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics |
+| S148 | FTC rule on consumer reviews and testimonials (16 CFR Part 465); FTC Endorsement Guides (16 CFR Part 255, review procurement); EU Directive 2019/2161 (fake reviews) | https://www.ftc.gov/legal-library/browse/rules/rule-use-consumer-reviews-testimonials , https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255 , https://eur-lex.europa.eu/eli/dir/2019/2161/oj |
 
 ## WooCommerce
 
@@ -56,6 +60,8 @@ Test credentials published by providers are referenced by link only. They are no
 | S26 | Supreme Court position, case No. 915/641/19 (invoice is not a primary document) — secondary report | https://news.dtkt.ua/law/jurisprudence/62706-ci-je-raxunok-na-oplatu-za-tovar-ci-poslugu-pervinnim-dokumentom-poziciia-vs |
 | S27 | Law of Ukraine No. 996-XIV, art. 9 | https://zakon.rada.gov.ua/laws/show/996-14 |
 | S30 | ITU E.164 national numbering plans (Ukraine: +380 + 9 digits; PDF fetch failed, length from index snippet — UNVERIFIED) | https://www.itu.int/oth/T0202 |
+| S31 | IBAN in Ukraine: NBU Board Resolution No. 162 of 28.12.2018 (IBAN by DSTU-N 7167:2010 / ISO 13616); NBU Q&A on IBAN (29 characters: `UA`, 2 check digits, 6-digit NBU id, 19-character account). The MOD 97-10 algorithm is from ISO 13616 / ISO 7064 (standards not readable by tools; the algorithm is checked against the valid IBANs of the NBU QR examples [S20]) | https://bank.gov.ua/admin_uploads/law/28122018_162.pdf , https://finliteracy.bank.gov.ua/admin_uploads/article/Q&A_IBAN.pdf |
+| S32 | RFC 4648 §5, Base64URL (alphabet `-` `_`, padding can be skipped) | https://www.rfc-editor.org/rfc/rfc4648 |
 
 ## PHP libraries and build tools
 
@@ -147,3 +153,36 @@ Test credentials published by providers are referenced by link only. They are no
 | S142 | LP-CRM API v2 | https://lp-crm.biz/api/ , https://lp-crm.biz/api/openapi.json |
 | S143 | Ringostat API: callback, forms integration, webhooks | https://help.ringostat.com/en/articles/6312685-api-ringostat-api-request-to-connect-2-numbers , https://help.ringostat.com/en/articles/6249426-advanced-integration-with-forms , https://help.ringostat.com/en/articles/6417559-webhooks-other-events |
 | S144 | Binotel API 4.0 sample code (vendor files mirrored in a third-party repo; official docs did not answer) — 3P | https://github.com/GregoryBiter/binotel-sdk-php |
+
+## Market study 2026-12-15 (UA competitors and search demand)
+
+Accessed on 2026-12-15. Used in [research/ua-competitors-2026-12-15.md](research/ua-competitors-2026-12-15.md), [research/ua-keyword-demand-2026-12-15.md](research/ua-keyword-demand-2026-12-15.md) and [ADR 0015](decisions/0015-module-order-by-demand-and-competition.md).
+
+| Id | Source | URL |
+|---|---|---|
+| S149 | wordpress.org plugin API data (2026-12-15): `query_plugins` (per_page 50, about 190 search terms in English and Ukrainian) and `plugin_information` for every slug in the competitor study | https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[search]=<term>&request[per_page]=50 , https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=<slug> |
+| S150 | morkva shop, product sitemap and product pages (UA Shipping Pro, Multi-FOP add-on, Checkbox Pro, Vchasno Kasa, Plata by Mono Extended Pro, LiqPay Extended Pro, IBAN Pro, UA Marketplaces Pro, Dilovod Integration, Sales Drive Extended Pro, KeyCRM Extended Pro, All Access) | https://morkva.co.ua/shop/ , https://morkva.co.ua/product-sitemap.xml , https://morkva.co.ua/shop/morkva-ua-shipping/ , https://morkva.co.ua/shop/multy-fop-add-on-dlya-ua-shipping-pro/ , https://morkva.co.ua/shop/woocommerce-checkbox-pro/ , https://morkva.co.ua/shop/vchasno-kasa/ , https://morkva.co.ua/shop/woocommerce-plata-by-mono-extended-pro/ , https://morkva.co.ua/shop/woocommerce-liqpay-extended-pro/ , https://morkva.co.ua/shop/woocommerce-iban-payment-method/ , https://morkva.co.ua/shop/ua-marketplaces-pro/ , https://morkva.co.ua/shop/woocommerce-dilovod-integration/ , https://morkva.co.ua/shop/woocommerce-sales-drive-extended/ , https://morkva.co.ua/shop/keycrm-extended/ , https://morkva.co.ua/shop/all-access/ |
+| S151 | CatCode llms.txt and module pages (All Access, Nova Poshta Premium, Ukrposhta, WayForPay, Instalments, PRRO Connector, Market Feeds, IBAN Smart Invoice, KeyCRM Sync, SalesDrive Sync, Fondy) | https://catcode.com.ua/llms.txt , https://catcode.com.ua/modules/all-access/ , https://catcode.com.ua/modules/nova-poshta-premium-for-woocommerce/ , https://catcode.com.ua/modules/ukrposhta-shipping-for-woocommerce/ , https://catcode.com.ua/modules/wayforpay-for-woocommerce/ , https://catcode.com.ua/modules/instalments-privatbank-mono-for-woocommerce/ , https://catcode.com.ua/modules/catcode-prro-connector/ , https://catcode.com.ua/modules/market-feeds-rozetka-prom-woocommerce/ , https://catcode.com.ua/modules/iban-smart-invoice/ , https://catcode.com.ua/modules/wp-keycrm-sync/ , https://catcode.com.ua/modules/salesdrive-sync-for-woocommerce/ , https://catcode.com.ua/modules/fondy-for-woocommerce/ |
+| S152 | UA Checkout (hosted checkout, Pro plan); ELEMENTARNO roadmap | https://ua-checkout.com/ , https://elementarno.codes/elementarno-ukraine-for-woocommerce/ |
+| S153 | WP Desk "OLX WooCommerce" | https://wpdesk.net/products/olx-woocommerce/ |
+| S154 | WSMS TurboSMS gateway page | https://wsms.io/gateways/turbosms/ |
+| S155 | No-code connectors: ApiX-Drive rates, Albato pricing | https://apix-drive.com/en/rates , https://albato.com/pricing |
+| S156 | KeyCRM: pricing, WooCommerce integration page, help article, official open-source WooCommerce plugin (GitLab) | https://keycrm.app/pricing , https://keycrm.app/integrations/woocommerce , https://help.keycrm.app/orders-from-your-sites/dobavlieniie-zakazov-iz-maghazina-na-wordpress , https://gitlab.com/GetBetter/keycrm-public/shopping-cart-plugins/woocommerce |
+| S157 | CodeCanyon search (nova poshta, novaposhta, ukrposhta, wayforpay, monobank, liqpay, privatbank, rozetka, prom.ua, keycrm, salesdrive, turbosms, kasta, olx, ukraine): 0 items | https://codecanyon.net/search/ |
+| S158 | Official payment plugins outside wordpress.org: WayForPay, Portmone | https://github.com/wayforpay/Word-Press-Woocommerce , https://github.com/Portmone/WordPress |
+| S159 | SalesDrive: WooCommerce integration (own plugin in the SalesDrive cabinet) | https://salesdrive.ua/blog/woocommerce-wordpress-integration-crm/ |
+| S160 | Checkbox: integrations for online stores; WooCommerce wiki page (recommends the morkva plugin) | https://checkbox.ua/integrations/internet-mahazynam/ , https://wiki.checkbox.ua/uk/integration/woocommerce |
+| S161 | Vchasno: PRRO integration with online-store CMS | https://vchasno.ua/intehratsiia-prro-z-cms-internet-mahazyniv/ |
+| S162 | Dilovod: integrations list; WordPress / WooCommerce help page | https://dilovod.ua/integratsii/ , https://help.dilovod.ua/uk/article/integraciya-z-wordpress-woocommerce-1vdsgjo/ |
+| S163 | SMS providers: TurboSMS integrations, AlphaSMS WooCommerce plugin, SMS Club WooCommerce page | https://turbosms.ua/gateway/integration.html , https://alphasms.ua/integration/e-commerce-cms/woo-commerce/ , https://smsclub.mobi/integration/woocommerce/ |
+| S164 | Binotel GetCall | https://www.binotel.com/getcall |
+| S165 | Yoast: changelogs (Yoast SEO pages 2, 3, /27.1/, /28.8/; Premium page 4; WooCommerce SEO RSS; AI Brand Insights), help "Block unwanted bots", AI Brand Insights and Yoast SEO AI+ announcements | https://developer.yoast.com/changelog/yoast-seo/ , https://developer.yoast.com/changelog/yoast-seo-premium/ , https://developer.yoast.com/changelog/woocommerce-seo/rss.xml , https://developer.yoast.com/changelog/ai-brand-insights/ , https://yoast.com/help/block-unwanted-bots/ , https://yoast.com/yoast-ai-brand-insights-october-1-2025/ , https://yoast.com/yoast-seo-ai-plus-april-7-2026/ |
+| S166 | Rank Math: free and PRO changelogs, AI Visibility, AI pricing, Analytics KB | https://rankmath.com/changelog/free/ , https://rankmath.com/changelog/pro/ , https://rankmath.com/ai-visibility/ , https://rankmath.com/ai/pricing/ , https://rankmath.com/kb/analytics/ |
+| S167 | AIOSEO: changelog, 4.8.0 crawl features, crawl cleanup docs, llms.txt generator, AI suite, AI Insights docs | https://aioseo.com/changelog/ , https://aioseo.com/introducing-aioseo-4-8-0-advanced-crawl-features , https://aioseo.com/docs/crawl-cleanup-best-practices/ , https://aioseo.com/features/llms-txt-generator/ , https://aioseo.com/features/ai-suite/ , https://aioseo.com/docs/using-ai-insights-to-research-brand-performance-in-ai-search/ |
+| S168 | SEOPress: free and PRO changelog; 9.5 release note | https://www.seopress.org/support/changelogs/seopress-free-pro/ , https://www.seopress.org/newsroom/product-news/seopress-9-5/ |
+| S169 | MonsterInsights: changelog; AI Traffic Report | https://www.monsterinsights.com/changelog/ , https://www.monsterinsights.com/introducing-the-ai-traffic-report/ |
+| S170 | Jetpack changelog; Site Kit releases | https://raw.githubusercontent.com/Automattic/jetpack/trunk/projects/plugins/jetpack/CHANGELOG.md , https://api.github.com/repos/google/site-kit-wp/releases |
+| S171 | WooCommerce changelog; order attribution tracking doc | https://raw.githubusercontent.com/woocommerce/woocommerce/trunk/changelog.txt , https://woocommerce.com/document/order-attribution-tracking/ |
+| S172 | Google Keyword Planner, location Ukraine, Google network, December 2025 – November 2026, read 2026-12-15. Ranges only (the account has no spend). Needs a Google Ads login. | https://ads.google.com/aw/keywordplanner/home |
+
+Not reachable on 2026-12-15: https://smartyparcel.com/pricing (no price in the response), https://limehippo.com/ (bot check), salesdrive.ua (HTTP 429).

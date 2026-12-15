@@ -111,6 +111,7 @@ Update these by hand. Update the version and the hash together.
 | `npm run lint` | JS and CSS lint |
 | `composer audit`, `npm audit --audit-level=high` | Dependency audits |
 | `composer check:licenses` | License allowlist |
+| `php bin/strauss.php plugins/<slug>` | Regenerate `plugins/<slug>/vendor-prefixed/` after a runtime dependency change (run `composer install --working-dir=packages/build/strauss` and `composer install --working-dir=plugins/<slug>` first; PHP ≥ 8.0). Commit the result. |
 | `npm run check:docs` or `node bin/check-user-docs.mjs` | Docs check |
 | `composer check:suppressions`, `composer check:workflows` | Suppressions and workflow lint |
 | `composer gate-proof` | Gate proof |

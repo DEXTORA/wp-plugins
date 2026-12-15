@@ -1,6 +1,6 @@
 ---
 title: "Install the DEXTORA core"
-description: "Install and activate the DEXTORA core plugin on WordPress 6.5 or later. Check the requirements before you start."
+description: "Install and activate the DEXTORA core plugin on WordPress 6.6 or later. Check the requirements before you start."
 order: 10
 updated: "2026-12-14"
 applies_to: "unreleased"
@@ -11,7 +11,7 @@ draft: true
 
 Make sure that the site has:
 
-- WordPress 6.5 or later.
+- WordPress 6.6 or later.
 - PHP 7.4 or later.
 - An administrator account (capability `manage_options`).
 

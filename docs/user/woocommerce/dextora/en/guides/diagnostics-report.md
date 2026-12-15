@@ -22,7 +22,7 @@ Each module adds its own checks. Each check gives `pass`, `warn` or `fail`, a sh
 
 ## Run the checks
 
-1. Go to **DEXTORA > Diagnostics**.
+1. Go to **DEXTORA > Log and diagnostics**.
 2. Read the check list.
 3. Open the fix link of each `fail` check.
 4. Do the fix.
@@ -32,14 +32,14 @@ Each module adds its own checks. Each check gives `pass`, `warn` or `fail`, a sh
 
 Some module checks call an external service, for example to test an API key. The core runs these checks only after your click.
 
-1. Go to **DEXTORA > Diagnostics**.
+1. Go to **DEXTORA > Log and diagnostics**.
 2. Click **Run remote checks**.
 
 ## Copy the support report
 
 The report has the versions, the active modules, the check results and the last 50 log lines. The log lines are redacted. Nothing goes out automatically.
 
-1. Go to **DEXTORA > Diagnostics**.
+1. Go to **DEXTORA > Log and diagnostics**.
 2. Click **Copy support report**.
 3. Paste the report into your support request.
 

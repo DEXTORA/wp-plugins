@@ -7,7 +7,7 @@
 | Requires Plugins | `dextora`, `woocommerce` |
 | Markets | `ua` |
 | Core API | `1.x` minimum |
-| Roadmap phase | 4 |
+| Roadmap phase | 7 (ADR 0015) |
 | Supports DEXTORA service | Online stores (order → payment → receipt → waybill → CRM): https://dextora.agency/en/services/online-stores/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
 | Threat model (G0) | [../threat-models/ua-delivery.md](../threat-models/ua-delivery.md) (draft, awaiting owner approval) |
 | Status | Draft |

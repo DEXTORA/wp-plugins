@@ -2,6 +2,8 @@
 node_modules/
 vendor/
 build/
+# Build tooling source (ARCHITECTURE.md §4), not build output.
+!/packages/build/
 dist/
 *.zip
 .env

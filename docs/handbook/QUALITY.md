@@ -95,6 +95,7 @@ Based on the Detailed Plugin Guidelines [S1], the readme standard [S4] and the P
 - [ ] Plugin Check "Plugin Repo" category: 0 errors [S86].
 - [ ] Name and slug start with DEXTORA; no third-party trademark first (guideline 17) [S1].
 - [ ] readme.txt: `Contributors` (wp.org user names), max 5 `Tags` (`woocommerce` allowed), `Requires at least`, `Tested up to`, `Requires PHP`, `Stable tag` (not `trunk`), `License`, short description ≤ 150 characters; size under 10 KB, old changelog in `changelog.txt` [S4].
+- [ ] readme.txt follows the discovery rules: [DISCOVERY.md §2](DISCOVERY.md#2-readmetxt-rules).
 - [ ] "External services" section: service, data, when, why, terms and privacy links (guidelines 6, 7) [S1].
 - [ ] Source of built JS included or linked; build tools documented (guideline 4) [S1].
 - [ ] No remote assets; no admin iframes; no update checks to other servers (guideline 8).

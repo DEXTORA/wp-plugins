@@ -5,7 +5,7 @@
 		{
 			"slug": "dextora-ua-b2b",
 			"id": "ua-b2b",
-			"name": "DEXTORA B2B for Ukraine",
+			"name": "DEXTORA B2B Invoices for WooCommerce",
 			"description": "Company buyers: tax code checks, invoices for bank transfer with the NBU payment QR code.",
 			"markets": [ "ua" ],
 			"category": "b2b",
@@ -50,7 +50,7 @@
 			"slug": "dextora-assistant",
 			"id": "assistant",
 			"name": "DEXTORA Assistant",
-			"description": "Connector between the site and the DEXTORA Assistant service.",
+			"description": "Free connector between the site and the paid DEXTORA Assistant service.",
 			"markets": [ "*" ],
 			"category": "assistant",
 			"platform": "wp",

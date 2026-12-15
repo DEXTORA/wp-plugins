@@ -1,0 +1,16 @@
+{
+    "name": "dextora/strauss-tools",
+    "description": "Strauss for the DEXTORA monorepo: prefixes the runtime dependencies of each plugin (QUALITY.md §2). Separate project: Strauss needs PHP >= 8.0, the plugins target PHP 7.4.",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require-dev": {
+        "brianhenryie/strauss": "0.32.0"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.16"
+        },
+        "allow-plugins": false,
+        "sort-packages": true
+    }
+}

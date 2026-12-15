@@ -7,7 +7,7 @@
 | Requires Plugins | `dextora`, `woocommerce` |
 | Markets | `ua` |
 | Core API | `1.0` minimum (+ minor additions if needed) |
-| Roadmap phase | 3 |
+| Roadmap phase | 4 (ADR 0015) |
 | Supports DEXTORA service | Payment integration: https://dextora.agency/en/services/integrations/payment-integration/ ([../handbook/BUSINESS-FIT.md](../handbook/BUSINESS-FIT.md)) |
 | Threat model (G0) | [../threat-models/ua-installments.md](../threat-models/ua-installments.md) (draft, awaiting owner approval) |
 | Status | Draft |
@@ -195,7 +195,7 @@ Request from A-Bank:
 9. Brand and legal rules for the widget and checkout text.
 10. Permission to publish an integration in a public GPL plugin.
 
-Until these arrive, A-Bank is not in v1 (ROADMAP phase 3 exit criterion 1).
+Until these arrive, A-Bank is not in v1 (ROADMAP phase 4 exit criterion 1).
 
 ## 8. Callbacks
 
