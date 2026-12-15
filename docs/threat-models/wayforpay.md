@@ -367,7 +367,7 @@ Template cases AC-1 … AC-5 map to the module cases: AC-1 → AC-WFP-01, AC-2 �
 | Spec changes made for this model | Spec §16 lists the open TODO(spec) items that block code |
 | Next review | Before code of §2.1 features (AUTH, recurring, widget); when a flow or an endpoint changes; before 1.0 (G4 external review) |
 
-## 9. Security requirements for phase 2 code
+## 9. Security requirements for phase 3 code
 
 | Id | Requirement | Test | Layer | Gate |
 |---|---|---|---|---|
