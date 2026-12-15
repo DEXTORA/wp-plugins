@@ -7,7 +7,7 @@
 
 declare( strict_types = 1 );
 
-foreach ( array( 'WC_Data', 'WC_Abstract_Order', 'WC_Order', 'WC_Order_Item', 'WC_Order_Item_Product', 'WC_Order_Item_Fee', 'WC_Product' ) as $dextora_class ) {
+foreach ( array( 'WC_Data', 'WC_Abstract_Order', 'WC_Order', 'WC_Order_Item', 'WC_Order_Item_Product', 'WC_Order_Item_Fee', 'WC_Order_Item_Shipping', 'WC_Product' ) as $dextora_class ) {
 	if ( ! class_exists( $dextora_class, false ) ) {
 		require_once __DIR__ . '/woocommerce/' . $dextora_class . '.php';
 	}

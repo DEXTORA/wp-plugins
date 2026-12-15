@@ -5,7 +5,8 @@
 	"plugins": [
 		"https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip",
 		"./plugins/dextora",
-		"./plugins/dextora-ua-b2b"
+		"./plugins/dextora-ua-b2b",
+		"./plugins/dextora-wayforpay"
 	],
 	"config": {
 		"WP_DEBUG": true,

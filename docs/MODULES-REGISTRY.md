@@ -27,7 +27,7 @@ DEXTORA service pages (checked in the production sitemap on 2026-12-14):
 |---|---|---|---|---|---|---|---|
 | `dextora` | DEXTORA (core) | `*` | Spec | 1 | n/a (platform) | n/a | Online stores |
 | `dextora-ua-b2b` | DEXTORA B2B for Ukraine | `ua` | Spec (v1.0); EDRPOU autofill in v1.x | 2 | Nothing exists for a UA invoice with EDRPOU fields; NBU QR alone in two new freemium gateways with 0 installs [S149] | NBU QR rules public [S20]; autofill APIs paid [S124] | ERP/accounting |
-| `dextora-wayforpay` | DEXTORA Payments for WayForPay | `ua` | Spec | 3 | Weak free (best: 30 installs); official plugin outdated, GitHub only, no HPOS or blocks [S149][S158] | Yes [S40] | Payments |
+| `dextora-wayforpay` | DEXTORA WayForPay for WooCommerce | `ua` | In development (0.1.0) | 3 | Weak free (best: 30 installs); official plugin outdated, GitHub only, no HPOS or blocks [S149][S158] | Yes [S40] | Payments |
 | `dextora-ua-installments` | DEXTORA Installments for Ukraine | `ua` | Spec | 4 | Weak free: CatCode has all 3 banks with HPOS and blocks, but 0 installs; paid 990 UAH/yr [S149][S151] | PrivatBank yes (Google Doc), monobank yes, A-Bank no [S51][S52][S55] | Payments |
 | `dextora-ua-prro` | DEXTORA PRRO for Ukraine | `ua` | Spec | 5 | Freemium leader (morkva Checkbox, 400 installs, UKTZED codes paid, recommended by Checkbox); a free multi-provider plugin with UKTZED exists, 0 installs [S149][S150][S160] | See spec | Payments; ERP/accounting |
 | `dextora-ua-iban-payments` | DEXTORA IBAN Payments for Ukraine | `ua` | Spec | 6 | Only paid (auto-confirm) [S149][S151] | monobank personal API yes; PrivatBank Autoclient docs only as unofficial copy [S120][S121] | Payments |

@@ -22,14 +22,17 @@
     "autoload": {
         "psr-4": {
             "Dextora\\Core\\": "plugins/dextora/src/",
-            "Dextora\\B2B\\": "plugins/dextora-ua-b2b/src/"
+            "Dextora\\B2B\\": "plugins/dextora-ua-b2b/src/",
+            "Dextora\\WayForPay\\": "plugins/dextora-wayforpay/src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
             "Dextora\\Core\\Tests\\Unit\\": "plugins/dextora/tests/unit/",
             "Dextora\\B2B\\Tests\\Unit\\": "plugins/dextora-ua-b2b/tests/unit/",
-            "Dextora\\B2B\\Tests\\Integration\\": "plugins/dextora-ua-b2b/tests/integration/"
+            "Dextora\\B2B\\Tests\\Integration\\": "plugins/dextora-ua-b2b/tests/integration/",
+            "Dextora\\WayForPay\\Tests\\Unit\\": "plugins/dextora-wayforpay/tests/unit/",
+            "Dextora\\WayForPay\\Tests\\Integration\\": "plugins/dextora-wayforpay/tests/integration/"
         }
     },
     "config": {

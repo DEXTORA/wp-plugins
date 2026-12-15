@@ -40,6 +40,9 @@ tests_add_filter(
 		if ( is_readable( $plugins . '/dextora-ua-b2b/dextora-ua-b2b.php' ) ) {
 			require_once $plugins . '/dextora-ua-b2b/dextora-ua-b2b.php';
 		}
+		if ( is_readable( $plugins . '/dextora-wayforpay/dextora-wayforpay.php' ) ) {
+			require_once $plugins . '/dextora-wayforpay/dextora-wayforpay.php';
+		}
 		require_once $plugins . '/dextora/dextora.php';
 	}
 );

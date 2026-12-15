@@ -13,7 +13,7 @@ Status values: **In development** = code in this repo, not released; **Spec** = 
 |---|---|---|---|---|
 | DEXTORA for WooCommerce | `dextora` | Core: module catalog, settings framework, encrypted secrets, event log, diagnostics, onboarding, opt-in telemetry, shared PHP library | 1 | 0.1.0 release candidate (admin UI, core API 1.0) |
 | DEXTORA B2B Invoices for WooCommerce | `dextora-ua-b2b` | EDRPOU / RNOKPP fields with checksums, company name, +380 phone check, invoice PDF with the NBU payment QR code | 2 | Spec (threat model approved, user docs draft) |
-| DEXTORA Payments for WayForPay | `dextora-wayforpay` | WayForPay gateway: hosted page, callbacks, refunds, HPOS, block checkout | 3 | Spec |
+| DEXTORA WayForPay for WooCommerce | `dextora-wayforpay` | WayForPay gateway: hosted payment page, signed callbacks, refunds, status checks, HPOS, block checkout | 3 | In development (0.1.0 test release, threat model approved) |
 | DEXTORA Installments for Ukraine | `dextora-ua-installments` | PrivatBank "Оплата частинами", monobank "Покупка частинами", A-Bank (when the API is available) | 4 | Spec |
 | DEXTORA PRRO for Ukraine | `dextora-ua-prro` | Fiscal receipts through Checkbox and Vchasno.Kasa; UKTZED and tax codes free | 5 | Spec |
 | DEXTORA IBAN Payments for Ukraine | `dextora-ua-iban-payments` | Bank transfer by invoice and NBU QR; automatic order confirmation from the monobank or PrivatBank statement | 6 | Spec |
@@ -59,6 +59,7 @@ Source of the plugin section on dextora.agency: `/<lang>/plugins/<platform>/<slu
 | [docs/user/platforms.json](docs/user/platforms.json) | Platforms: WooCommerce (active); Shopify, Horoshop, PrestaShop, Magento (planned) |
 | [docs/user/woocommerce/dextora/](docs/user/woocommerce/dextora/) | Core: starter pages (draft) |
 | [docs/user/woocommerce/dextora-ua-b2b/](docs/user/woocommerce/dextora-ua-b2b/) | B2B Invoices for WooCommerce: starter pages (draft) |
+| [docs/user/woocommerce/dextora-wayforpay/](docs/user/woocommerce/dextora-wayforpay/) | WayForPay for WooCommerce: pages for the 0.1.0 test release |
 
 Check: `node bin/check-user-docs.mjs` (CI job "Docs check"). This repo holds code for WooCommerce only. The code location for other platforms is open ([docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) C7).
 

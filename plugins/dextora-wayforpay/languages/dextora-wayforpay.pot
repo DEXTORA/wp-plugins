@@ -1,0 +1,634 @@
+# Copyright (C) 2026 DEXTORA
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: DEXTORA WayForPay for WooCommerce 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dextora-wayforpay\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T00:23:08+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: dextora-wayforpay\n"
+
+#. Plugin Name of the plugin
+#: dextora-wayforpay.php:3
+#: src/Manifest.php:47
+#: src/Privacy/Privacy.php:85
+msgid "DEXTORA WayForPay for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: dextora-wayforpay.php:4
+msgid "https://github.com/DEXTORA/wp-plugins"
+msgstr ""
+
+#. Description of the plugin
+#: dextora-wayforpay.php:5
+msgid "WayForPay payment gateway for WooCommerce: hosted payment page, signed server callbacks, refunds and status checks. Classic and block checkout, HPOS."
+msgstr ""
+
+#. Author of the plugin
+#: dextora-wayforpay.php:10
+msgid "DEXTORA"
+msgstr ""
+
+#. Author URI of the plugin
+#: dextora-wayforpay.php:11
+msgid "https://dextora.agency/"
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:34
+msgid "The merchant account or the secret key of the current mode is missing. The payment method is hidden at checkout."
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:37
+msgid "Merchant account, secret key, test mode and payment options:"
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:37
+msgid "DEXTORA > Modules > WayForPay"
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:38
+msgid "Callback URL (serviceUrl). The module sends it with each payment; you do not need to enter it in the WayForPay merchant cabinet:"
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:41
+msgid "Last callbacks"
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:43
+#: src/Diagnostics.php:98
+msgid "No callbacks yet."
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:48
+msgid "Time"
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:48
+msgid "Order"
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:48
+#: src/Admin/OrderBox.php:63
+msgid "Status"
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:48
+msgid "Signature"
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:53
+msgid "valid"
+msgstr ""
+
+#: src/Admin/GatewayScreen.php:53
+msgid "invalid"
+msgstr ""
+
+#. translators: %d: number of failed signature checks.
+#: src/Admin/GatewayScreen.php:57
+#, php-format
+msgid "Signature failures in the last 24 hours: %d"
+msgstr ""
+
+#: src/Admin/Notices.php:33
+msgid "WayForPay test mode is on. Only shop staff see the WayForPay payment method, and payments use the test merchant. Turn off test mode in DEXTORA > Modules > WayForPay before you take real orders."
+msgstr ""
+
+#: src/Admin/OrderBox.php:44
+msgid "WayForPay"
+msgstr ""
+
+#: src/Admin/OrderBox.php:56
+msgid "This order is not paid with WayForPay."
+msgstr ""
+
+#: src/Admin/OrderBox.php:61
+msgid "Reference"
+msgstr ""
+
+#: src/Admin/OrderBox.php:62
+msgid "Mode"
+msgstr ""
+
+#: src/Admin/OrderBox.php:62
+msgid "Test"
+msgstr ""
+
+#: src/Admin/OrderBox.php:62
+msgid "Live"
+msgstr ""
+
+#: src/Admin/OrderBox.php:64
+msgid "Reason code"
+msgstr ""
+
+#: src/Admin/OrderBox.php:65
+msgid "Card"
+msgstr ""
+
+#: src/Admin/OrderBox.php:66
+msgid "Payment system"
+msgstr ""
+
+#: src/Admin/OrderBox.php:67
+msgid "Fee"
+msgstr ""
+
+#: src/Admin/OrderBox.php:80
+msgid "The result of a refund is unknown. Click \"Check status\" before you refund again."
+msgstr ""
+
+#: src/Admin/OrderBox.php:85
+msgid "Last events"
+msgstr ""
+
+#: src/Admin/OrderBox.php:95
+msgid "Check status"
+msgstr ""
+
+#: src/Admin/OrderBox.php:96
+msgid "Open log"
+msgstr ""
+
+#: src/Admin/OrderBox.php:126
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: src/Admin/OrderBox.php:132
+msgid "Order not found."
+msgstr ""
+
+#: src/Admin/OrderBox.php:159
+msgid "WayForPay status checked. See the order notes."
+msgstr ""
+
+#: src/Admin/OrderBox.php:160
+msgid "WayForPay does not know this payment reference. The customer did not open the payment page, or the payment was made in another mode."
+msgstr ""
+
+#: src/Admin/OrderBox.php:161
+msgid "The status check failed. See DEXTORA > Log and diagnostics."
+msgstr ""
+
+#: src/Diagnostics.php:34
+msgid "Merchant account and secret key are set"
+msgstr ""
+
+#: src/Diagnostics.php:35
+msgid "Live mode is on"
+msgstr ""
+
+#: src/Diagnostics.php:36
+msgid "Store currency is supported"
+msgstr ""
+
+#: src/Diagnostics.php:37
+msgid "Callback signatures in the last 24 hours"
+msgstr ""
+
+#: src/Diagnostics.php:38
+msgid "WayForPay accepts the signature of this shop"
+msgstr ""
+
+#: src/Diagnostics.php:39
+msgid "The callback URL is not cached"
+msgstr ""
+
+#: src/Diagnostics.php:54
+msgid "Enter the merchant login and the secret key of the current mode. Until then the payment method is hidden at checkout."
+msgstr ""
+
+#: src/Diagnostics.php:68
+msgid "Test mode is on. Customers do not see the payment method. Turn off test mode before you take real orders."
+msgstr ""
+
+#: src/Diagnostics.php:83
+msgid "The store currency is not in the list \"Currencies\" of the module. The payment method is hidden at checkout."
+msgstr ""
+
+#. translators: %s: date and time.
+#: src/Diagnostics.php:100
+#, php-format
+msgid "Last callback: %s."
+msgstr ""
+
+#. translators: %d: count.
+#: src/Diagnostics.php:104
+#, php-format
+msgid "Signature failures: %d. Check that the secret key in the module is the same as in the WayForPay merchant cabinet."
+msgstr ""
+
+#: src/Diagnostics.php:125
+msgid "Credentials are missing."
+msgstr ""
+
+#: src/Diagnostics.php:134
+msgid "WayForPay did not accept the signature, or did not answer. Check the merchant login and the secret key. See DEXTORA > Log and diagnostics."
+msgstr ""
+
+#: src/Diagnostics.php:159
+msgid "The callback URL did not answer with the module answer. Exclude the URL with \"wc-api=dextora_wayforpay\" from page caches, CDN caches and firewall rules."
+msgstr ""
+
+#: src/Front/PayPage.php:69
+msgid "This payment link is not valid."
+msgstr ""
+
+#: src/Front/PayPage.php:74
+msgid "The payment cannot start now. Try again later."
+msgstr ""
+
+#: src/Front/PayPage.php:127
+#: src/SettingsSchema.php:91
+msgid "Payment"
+msgstr ""
+
+#: src/Front/PayPage.php:135
+msgid "You are going to the WayForPay payment page."
+msgstr ""
+
+#: src/Front/PayPage.php:136
+msgid "Continue to payment"
+msgstr ""
+
+#: src/Front/ReturnPage.php:53
+msgid "Payment confirmed. Thank you!"
+msgstr ""
+
+#: src/Front/ReturnPage.php:54
+msgid "The payment did not go through. You can try again from your account or choose another payment method."
+msgstr ""
+
+#: src/Front/ReturnPage.php:55
+msgid "We have not received the payment confirmation yet. We will confirm your order by e-mail."
+msgstr ""
+
+#: src/Front/ReturnPage.php:59
+msgid "Payment is processing. This page updates in a few seconds."
+msgstr ""
+
+#: src/Front/ReturnPage.php:99
+msgid "Too many requests."
+msgstr ""
+
+#: src/Front/ReturnPage.php:109
+msgid "Not found."
+msgstr ""
+
+#: src/Gateway/BlocksSupport.php:77
+#: src/Gateway/WayForPayGateway.php:61
+msgid "Card, Apple Pay, Google Pay (WayForPay)"
+msgstr ""
+
+#: src/Gateway/BlocksSupport.php:79
+#: src/Gateway/WayForPayGateway.php:75
+msgid "Pay with WayForPay"
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:32
+msgid "WayForPay (DEXTORA)"
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:33
+msgid "The customer pays on the WayForPay payment page: cards, Apple Pay, Google Pay and other methods of your WayForPay account. Set the merchant account and the secret key in DEXTORA > Modules."
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:52
+msgid "Enable"
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:54
+msgid "Enable WayForPay payments"
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:58
+msgid "Title"
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:60
+msgid "Name of the payment method at checkout."
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:65
+msgid "Description"
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:67
+msgid "Text under the payment method at checkout."
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:68
+msgid "You pay on the secure WayForPay payment page. This site does not see your card details."
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:72
+msgid "Order button text"
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:74
+msgid "Text of the order button when this payment method is selected."
+msgstr ""
+
+#: src/Gateway/WayForPayGateway.php:156
+msgid "Too many payment attempts. Wait 10 minutes and try again."
+msgstr ""
+
+#. translators: %s: request id.
+#: src/Gateway/WayForPayGateway.php:209
+#, php-format
+msgid "The payment cannot start now. Choose another payment method or try again later. Request id: %s"
+msgstr ""
+
+#: src/Manifest.php:124
+msgid "DEXTORA WayForPay for WooCommerce needs the DEXTORA core plugin. Install and activate \"DEXTORA\"."
+msgstr ""
+
+#. translators: 1: reason code, 2: reason text from WayForPay.
+#: src/Payments/PaymentStarter.php:138
+#, php-format
+msgid "WayForPay declined the payment request: code %1$s %2$s."
+msgstr ""
+
+#. translators: %s: payment reference.
+#: src/Payments/PaymentStarter.php:194
+#, php-format
+msgid "WayForPay payment started. Reference %s."
+msgstr ""
+
+#: src/Payments/PaymentStarter.php:196
+#: src/Payments/StatusApplier.php:309
+msgid "TEST"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Payments/PurchaseBuilder.php:110
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#: src/Payments/RefundService.php:77
+msgid "You do not have permission to refund this order."
+msgstr ""
+
+#: src/Payments/RefundService.php:82
+msgid "This order was not paid with WayForPay."
+msgstr ""
+
+#: src/Payments/RefundService.php:92
+msgid "The refund amount is not valid for this order."
+msgstr ""
+
+#: src/Payments/RefundService.php:95
+msgid "The WayForPay payment reference of this order is missing."
+msgstr ""
+
+#: src/Payments/RefundService.php:98
+msgid "The result of an earlier refund is unknown. Click \"Check status\" in the WayForPay box before you try again."
+msgstr ""
+
+#: src/Payments/RefundService.php:104
+msgid "WayForPay credentials are missing."
+msgstr ""
+
+#: src/Payments/RefundService.php:108
+msgid "Another payment action for this order is running. Try again in one minute."
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Payments/RefundService.php:134
+#, php-format
+msgid "Refund for order #%s"
+msgstr ""
+
+#: src/Payments/RefundService.php:162
+msgid "Unknown result, check status before retry."
+msgstr ""
+
+#. translators: 1: amount, 2: currency, 3: user id, 4: request id.
+#: src/Payments/RefundService.php:172
+#, php-format
+msgid "WayForPay accepted the refund of %1$s %2$s, but it is in processing: the shop balance at WayForPay is too low. Check the refund in the merchant cabinet. User #%3$s, request %4$s."
+msgstr ""
+
+#. translators: 1: amount, 2: currency, 3: user id, 4: request id.
+#: src/Payments/RefundService.php:174
+#, php-format
+msgid "Refunded %1$s %2$s via WayForPay. User #%3$s, request %4$s."
+msgstr ""
+
+#. translators: 1: reason code, 2: reason text.
+#: src/Payments/RefundService.php:203
+#, php-format
+msgid "WayForPay declined the refund: code %1$s %2$s"
+msgstr ""
+
+#: src/Payments/StatusApplier.php:174
+msgid "WayForPay: amount mismatch. The paid amount or currency differs from the order. The payment is not confirmed. Check the payment in the WayForPay merchant cabinet."
+msgstr ""
+
+#: src/Payments/StatusApplier.php:181
+msgid "WayForPay: duplicate payment. The order is already paid. Refund the extra payment manually in the WayForPay merchant cabinet."
+msgstr ""
+
+#: src/Payments/StatusApplier.php:187
+msgid "WayForPay: payment for an earlier payment attempt of this order. Check the payment in the WayForPay merchant cabinet, then complete the order manually."
+msgstr ""
+
+#: src/Payments/StatusApplier.php:193
+msgid "WayForPay: late payment. The order was failed or cancelled before; check the stock."
+msgstr ""
+
+#: src/Payments/StatusApplier.php:193
+msgid "WayForPay: payment approved."
+msgstr ""
+
+#: src/Payments/StatusApplier.php:226
+msgid "WayForPay: the full amount is refunded."
+msgstr ""
+
+#: src/Payments/StatusApplier.php:234
+msgid "WayForPay reports a refund. The order status does not change; the module checks the refunded amount."
+msgstr ""
+
+#: src/Payments/StatusApplier.php:248
+msgid "Anti-fraud check of WayForPay."
+msgstr ""
+
+#. translators: 1: WayForPay status, 2: reason code, 3: reason text, 4: payment reference, 5: source (callback or status check), 6: request id.
+#: src/Payments/StatusApplier.php:297
+#, php-format
+msgid "WayForPay status: %1$s (code %2$s %3$s). Reference %4$s, source: %5$s, request %6$s."
+msgstr ""
+
+#: src/Payments/StatusApplier.php:302
+msgid "status check"
+msgstr ""
+
+#: src/Payments/StatusApplier.php:302
+msgid "callback"
+msgstr ""
+
+#: src/Privacy/Privacy.php:42
+msgid "Card (masked, WayForPay)"
+msgstr ""
+
+#: src/Privacy/Privacy.php:43
+msgid "Payment system (WayForPay)"
+msgstr ""
+
+#: src/Privacy/Privacy.php:93
+msgid "When you pay with WayForPay, we send your order number, the amount, the currency, the product names, prices and quantities, your name, e-mail and phone number to WayForPay (WAYFORPAY LLC, Ukraine) to process the payment. You enter your card details only on the WayForPay payment page; this site does not receive them. From WayForPay we store with your order the payment status, the masked card number (for example 4111******1111) and the payment system."
+msgstr ""
+
+#: src/SettingsSchema.php:42
+msgid "Merchant account"
+msgstr ""
+
+#: src/SettingsSchema.php:49
+msgid "Test mode"
+msgstr ""
+
+#: src/SettingsSchema.php:50
+msgid "Payments use the test merchant. Only shop staff (manage_woocommerce) see the payment method at checkout."
+msgstr ""
+
+#: src/SettingsSchema.php:56
+msgid "Merchant login (live)"
+msgstr ""
+
+#: src/SettingsSchema.php:57
+msgid "The \"Merchant login\" from the WayForPay merchant cabinet (Store settings)."
+msgstr ""
+
+#: src/SettingsSchema.php:63
+msgid "Secret key (live)"
+msgstr ""
+
+#: src/SettingsSchema.php:64
+msgid "The \"Merchant secret key\" from the WayForPay merchant cabinet. You can also set DEXTORA_WAYFORPAY_SECRET_KEY in wp-config.php."
+msgstr ""
+
+#: src/SettingsSchema.php:69
+msgid "Merchant login (test)"
+msgstr ""
+
+#: src/SettingsSchema.php:70
+msgid "Use the public test merchant from the WayForPay documentation (wiki.wayforpay.com, page \"Test details\"), or your own test store."
+msgstr ""
+
+#: src/SettingsSchema.php:76
+msgid "Secret key (test)"
+msgstr ""
+
+#: src/SettingsSchema.php:77
+msgid "The secret key of the test merchant. The public test key is not secret: never use it for real orders."
+msgstr ""
+
+#: src/SettingsSchema.php:82
+msgid "Merchant domain"
+msgstr ""
+
+#: src/SettingsSchema.php:83
+msgid "The domain of the store as in the WayForPay merchant cabinet. Empty: the domain of this site."
+msgstr ""
+
+#: src/SettingsSchema.php:96
+msgid "Currencies"
+msgstr ""
+
+#: src/SettingsSchema.php:97
+msgid "The payment method shows only for orders in these currencies. Select only the currencies that your WayForPay account accepts."
+msgstr ""
+
+#: src/SettingsSchema.php:108
+msgid "Order status after payment"
+msgstr ""
+
+#: src/SettingsSchema.php:109
+msgid "\"Processing\" or \"Completed\". WooCommerce can complete orders with only virtual products by itself."
+msgstr ""
+
+#: src/SettingsSchema.php:116
+msgid "Send the order items to WayForPay"
+msgstr ""
+
+#: src/SettingsSchema.php:117
+msgid "The payment page shows the items. When the items do not add up to the order total (discounts, rounding), the module sends one line \"Order #N\"."
+msgstr ""
+
+#: src/SettingsSchema.php:123
+msgid "Payment page language"
+msgstr ""
+
+#: src/SettingsSchema.php:125
+msgid "Same as the site (Ukrainian or English, else automatic)"
+msgstr ""
+
+#: src/SettingsSchema.php:126
+msgid "Ukrainian"
+msgstr ""
+
+#: src/SettingsSchema.php:127
+msgid "English"
+msgstr ""
+
+#: src/SettingsSchema.php:128
+msgid "Automatic (browser language)"
+msgstr ""
+
+#: src/SettingsSchema.php:135
+msgid "Payment link lifetime (seconds)"
+msgstr ""
+
+#: src/SettingsSchema.php:136
+msgid "0: the WayForPay default."
+msgstr ""
+
+#: src/SettingsSchema.php:144
+msgid "Check unpaid orders after (minutes)"
+msgstr ""
+
+#: src/SettingsSchema.php:145
+msgid "When no callback came, the module asks WayForPay for the status after this time, then after 2 and 24 hours."
+msgstr ""
+
+#: src/SettingsSchema.php:154
+msgid "Refunds"
+msgstr ""
+
+#: src/SettingsSchema.php:159
+msgid "Only administrators can refund through WayForPay"
+msgstr ""
+
+#: src/SettingsSchema.php:160
+msgid "Off: shop managers can refund too."
+msgstr ""
+
+#: src/SettingsSchema.php:167
+msgid "Callback"
+msgstr ""
+
+#: src/SettingsSchema.php:172
+msgid "Callback URL (serviceUrl)"
+msgstr ""
+
+#: src/SettingsSchema.php:173
+msgid "The module sends this URL with each payment. Exclude it from page caches and firewalls."
+msgstr ""
+
+#: src/SettingsSchema.php:191
+msgid "This value is not valid."
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Support/Notify.php:33
+#, php-format
+msgid "DEXTORA WayForPay: check order #%s"
+msgstr ""

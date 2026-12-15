@@ -275,6 +275,78 @@
 				"long_description_html": ""
 			},
 			"args": 2
+		},
+		{
+			"name": "woocommerce_payment_complete_order_status",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters the order status after payment_complete(): status, order id, order.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 3
+		},
+		{
+			"name": "woocommerce_api_dextora_wayforpay",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "WooCommerce API request \"?wc-api=dextora_wayforpay\" (WayForPay serviceUrl callback).",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 0
+		},
+		{
+			"name": "woocommerce_thankyou_dextora_wayforpay",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Thank-you page of the WayForPay payment method: order id.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "woocommerce_update_options_payment_gateways_dextora_wayforpay",
+			"file": "woocommerce",
+			"type": "action",
+			"doc": {
+				"description": "Saves the WayForPay gateway settings.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 0
+		},
+		{
+			"name": "woocommerce_privacy_export_order_personal_data_props",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters the order props of the personal data export.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
+		},
+		{
+			"name": "woocommerce_privacy_export_order_personal_data_prop",
+			"file": "woocommerce",
+			"type": "filter",
+			"doc": {
+				"description": "Filters one order prop value of the personal data export: value, prop, order.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 3
 		}
 	]
 }

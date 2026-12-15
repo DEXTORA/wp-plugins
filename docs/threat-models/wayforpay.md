@@ -1,4 +1,4 @@
-# Threat model: DEXTORA Payments for WayForPay (`dextora-wayforpay`)
+# Threat model: DEXTORA WayForPay for WooCommerce (`dextora-wayforpay`)
 
 <!--
 Gate G0 (handbook/SECURITY.md §3). Written before any code of the module.
@@ -14,7 +14,7 @@ Update this file when a data flow, an endpoint or an external service changes. T
 | Scope | v1 scope of [../modules/wayforpay.md](../modules/wayforpay.md) §2–§13: hosted payment page (redirect), classic and block checkout, serviceUrl callback, status map, refunds, CHECK_STATUS (admin click and scheduled job), test mode. Out of scope: §2.1 (AUTH/settle, recurring, saved cards, widget, invoices, P2P, payouts) |
 | Related | [core.md](core.md) (core threat model), [../handbook/SECURITY.md](../handbook/SECURITY.md) (G2 payment callback suite, G4), [../handbook/MODULE-API.md](../handbook/MODULE-API.md), ADR [0004](../decisions/0004-security-gates.md), [0006](../decisions/0006-module-order.md), [0010](../decisions/0010-geo-markets-in-slugs-and-catalog.md) |
 
-Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md). "UNVERIFIED" marks a statement about WordPress, WooCommerce or WayForPay that has no source id yet. "TODO(spec)" marks an open item in the module spec ([../modules/wayforpay.md §16](../modules/wayforpay.md#16-open-todospec-items-that-block-code)).
+Source ids `[Sx]` point to [../SOURCES.md](../SOURCES.md). "UNVERIFIED" marks a statement about WordPress, WooCommerce or WayForPay that has no source id yet. "TODO(spec)" marks an open item in the module spec ([../modules/wayforpay.md §16](../modules/wayforpay.md#16-todospec-items-status-after-the-sandbox-check-2026-12-15)).
 
 Rating scale, id scheme and layers are the same as in [core.md](core.md). Ids here: `SR-WFP-nn`, `AC-WFP-nn`, `T-WFP-nn`, `RR-WFP-nn`.
 
@@ -361,8 +361,8 @@ Template cases AC-1 … AC-5 map to the module cases: AC-1 → AC-WFP-01, AC-2 �
 
 | Item | Value |
 |---|---|
-| Approval | Pending: owner or named security reviewer (SECURITY.md §3) |
-| Pull request | Pending |
+| Approval | Owner, 2026-12-15 (G0). Defaults marked "proposal" accepted; recorded in [../modules/wayforpay.md §14](../modules/wayforpay.md#14-owner-decisions-2026-12-15) |
+| Pull request | #8 (model), code: `feat/wayforpay` |
 | G0 status | Approved by the owner on 2026-12-15 (defaults marked "proposal" accepted) |
 | Spec changes made for this model | Spec §16 lists the open TODO(spec) items that block code |
 | Next review | Before code of §2.1 features (AUTH, recurring, widget); when a flow or an endpoint changes; before 1.0 (G4 external review) |
@@ -410,7 +410,7 @@ Template cases AC-1 … AC-5 map to the module cases: AC-1 → AC-WFP-01, AC-2 �
 
 ## 10. Open TODO(spec) items that block code
 
-These items are listed in [../modules/wayforpay.md §16](../modules/wayforpay.md#16-open-todospec-items-that-block-code). Code that depends on an item waits until the item is closed with a source.
+These items are listed in [../modules/wayforpay.md §16](../modules/wayforpay.md#16-todospec-items-status-after-the-sandbox-check-2026-12-15). Status 2026-12-15: W-1 and W-7 closed; W-2, W-4, W-5, W-6 partly closed by the public sandbox; W-3 open. Each open part has a fail-closed default in the spec §16.
 
 | Id | Item | Blocks |
 |---|---|---|

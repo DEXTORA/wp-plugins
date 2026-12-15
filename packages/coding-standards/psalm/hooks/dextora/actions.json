@@ -83,6 +83,30 @@
 				"long_description_html": ""
 			},
 			"args": 2
+		},
+		{
+			"name": "dextora_wayforpay_check_status",
+			"file": "plugins/dextora-wayforpay/src/Payments/StatusChecker.php",
+			"type": "action",
+			"doc": {
+				"description": "Scheduled WayForPay CHECK_STATUS (Action Scheduler): order id.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 1
+		},
+		{
+			"name": "dextora_wayforpay_payment_approved",
+			"file": "plugins/dextora-wayforpay/src/Payments/StatusApplier.php",
+			"type": "action",
+			"doc": {
+				"description": "Fires after a WayForPay payment completes an order: order, redacted event data.",
+				"long_description": "",
+				"tags": [],
+				"long_description_html": ""
+			},
+			"args": 2
 		}
 	]
 }
